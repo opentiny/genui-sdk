@@ -11,15 +11,12 @@ export function isAngularComponentType(value: unknown): value is Type<unknown> {
 }
 
 /**
- * 把 roots 按顺序嵌套到内容外层：
+ * 把 roots 按顺序嵌套到内容外层：roots = [A, B]、内容 = C，得到 A > B > C。
  *
- *   roots = [A, B]，content = C
- *   => A > B > C
- *
- * 先把内容投影到最内层 root，再把内层 root 的 host 投影到外层 root。
- * 倒序创建可以保证每层投影时，下一层已经存在。
- *
- * 约束：root 组件需要有一个默认的 `<ng-content>` 来承接下一层或内容。
+ * - root 组件模板需要一个默认的 `<ng-content>` 承接下一层或内容；
+ * - root 引用不变时跳过，变化时销毁旧树重新嵌套；销毁前先把内容槽移回宿主，
+ *   避免内容随 root 视图一起被移除；
+ * - 倒序创建：创建每一层时，下一层（或内容槽）已经存在，才能投影进去。
  */
 export class GenuiRuntimeRootsRenderer {
   private renderedRoots: Type<unknown>[] = [];
@@ -35,15 +32,12 @@ export class GenuiRuntimeRootsRenderer {
       return;
     }
 
-    this.clear();
+    // 先把内容槽移回 ConfigProvider 宿主，再销毁动态组件，避免内容随 root host 一起被移除。
+    this.host.appendChild(this.contentSlot);
+    this.rootHost.clear();
     this.renderedRoots = [...roots];
 
-    if (!this.renderedRoots.length) {
-      return;
-    }
-
     let projectableNodes: Node[][] = [[this.contentSlot]];
-
     for (let index = this.renderedRoots.length - 1; index >= 0; index -= 1) {
       const componentRef = this.rootHost.createComponent(this.renderedRoots[index], {
         projectableNodes,
@@ -54,14 +48,7 @@ export class GenuiRuntimeRootsRenderer {
   }
 
   destroy(): void {
-    this.clear();
-  }
-
-  private clear(): void {
-    // 先把内容槽移回 ConfigProvider 宿主，再销毁动态组件，避免内容随 root host 一起被移除。
-    this.host.appendChild(this.contentSlot);
-    this.rootHost.clear();
-    this.renderedRoots = [];
+    this.render([]);
   }
 }
 
