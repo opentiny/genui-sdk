@@ -24,21 +24,36 @@ npx genui-sdk-server -p 3000
 
 # Custom env file
 npx genui-sdk-server -e .env.production
+
+# Specify materials by package name (the /meta subpath is tried first)
+npx genui-sdk-server -m @opentiny/genui-sdk-materials-react-antd
+
+# Specify materials by file path (module or .json)
+npx genui-sdk-server -m ./my-materials.mjs
+
+# Pick a named export, e.g. the Vue mini set
+npx genui-sdk-server -m @opentiny/genui-sdk-materials-vue-opentiny-vue/meta --materials-export miniMaterialsMeta
 ```
+
+> Without `--materials`, the CLI uses the built-in default materials (Vue → OpenTiny Vue, Angular → OpenTiny Angular). Pass `--materials` whenever the frontend replaces its materials (React, Vue Element Plus, the mini set, custom materials, etc.).
+>
+> `--materials <source>` accepts either a package name (e.g. `@opentiny/genui-sdk-materials-react-antd`, resolved from the current working directory; a bare package name first tries `<package>/meta`) or a path to a module/JSON file that exports the materials metadata. `--materials-export <name>` selects the named export to read (default `materialsMeta`).
 
 ### Programmatic
 
 ```typescript
 import { startServer, equipChatCompletions } from '@opentiny/genui-sdk-server';
-import { materialsMeta } from '@opentiny/genui-sdk-materials-vue-element-plus/meta';
+import { materialsMeta } from '@opentiny/genui-sdk-materials-vue-opentiny-vue/meta';
 import express from 'express';
 
-// Option 1: Use startServer (includes default route /chat/completions)
+// materialsMeta must match the materials injected by the frontend GenuiConfigProvider.
+// Built-in defaults: Vue -> OpenTiny Vue, Angular -> OpenTiny Angular.
+// Any other materials (React, Vue Element Plus, the mini set, custom) must be passed explicitly.
 startServer({
   port: 3100,
   baseURL: 'https://api.openai.com/v1',
   apiKey: 'your-api-key',
-  materialsMeta, // optional: fix materials at startup
+  materialsMeta,
 });
 
 // Option 2: Custom Express app

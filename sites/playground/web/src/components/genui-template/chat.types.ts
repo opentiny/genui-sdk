@@ -1,10 +1,14 @@
 
 import type { IStreamDelta } from '@opentiny/genui-sdk-core';
+import type { ComposerSegment } from './schema-composer';
 
 export interface LLMConfig {
   model: string;
   temperature: number;
 }
+
+/** 模板会话顶层消息类型：context-compress 为压缩摘要，其余为正常对话 */
+export type { ContextCompressMessageType } from './template-chat-utils/context-message';
 
 export interface ISchemaCardMessageItem {
   type: 'schema-card';
@@ -64,6 +68,12 @@ export interface IMarkdownMessageItem {
   cardId: string;
 }
 
+export interface ITemplateUserMessageItem {
+  type: 'template-user';
+  segments: ComposerSegment[];
+  content?: string;
+}
+
 export interface ICustomMessageItem {
   type: string;
   content: any;
@@ -75,6 +85,7 @@ export type IMessageItem =
   | IJsonPatchMessageItem
   | ISchemaCardMessageItem
   | ISchemaManualMessageItem
+  | ITemplateUserMessageItem
   | ICustomMessageItem;
 
 export interface IChatMessage {
