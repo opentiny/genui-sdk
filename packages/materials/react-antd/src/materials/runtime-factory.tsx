@@ -6,6 +6,14 @@ import enUSModule from 'antd/locale/en_US.js';
 import esESModule from 'antd/locale/es_ES.js';
 import frFRModule from 'antd/locale/fr_FR.js';
 import ptBRModule from 'antd/locale/pt_BR.js';
+import dayjs from 'dayjs';
+// 注册 dayjs 语言包：antd 的 ConfigProvider 只覆盖组件文案，DatePicker / Calendar 等
+// 日期面板的星期、月份文案读取的是 dayjs 全局 locale，必须一并注册才能跟随切换。
+// 'en' 是 dayjs 内置默认语言，无需导入。
+import 'dayjs/locale/zh-cn';
+import 'dayjs/locale/es';
+import 'dayjs/locale/fr';
+import 'dayjs/locale/pt-br';
 import {
   getSystemColorScheme,
   type ILocaleDescriptor,
@@ -42,7 +50,7 @@ function resolveThemeDescriptor(theme: string, systemColorScheme: ThemeColorSche
 
 /**
  * 未显式传入 `locale`（`undefined`）时回退到默认语言包 `zh_CN`。
- * 这里的 locale 只作用于 root 内的 ConfigProvider 作用域，不会影响宿主应用。
+ * 回退只作用于 root 内的 ConfigProvider 作用域；dayjs 全局语言不受回退影响（见 apply 内说明）。
  */
 function resolveLocale(locale: string | undefined): ILocaleDescriptor & { pack: Locale } {
   return locales.find((item) => item.id === locale) ?? locales[0];
@@ -75,6 +83,10 @@ export const runtimeFactory: MaterialsRuntimeFactory = () => {
 
       colorScheme = themeDescriptor.colorScheme ?? 'light';
       locale = localeDescriptor.pack;
+      // 语言包自带的 `locale` 字段就是 dayjs 的语言名（如 zh_CN → 'zh-cn'）。
+      if (config.locale !== undefined) {
+        dayjs.locale(localeDescriptor.pack.locale);
+      }
 
       return {
         theme: themeDescriptor,
