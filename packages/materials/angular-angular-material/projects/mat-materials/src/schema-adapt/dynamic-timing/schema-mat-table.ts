@@ -63,16 +63,12 @@ const DECLARED_COLUMNS = Symbol('genuiDeclaredColumns');
 const LAST_WRITTEN_COLUMNS = Symbol('genuiLastWrittenColumns');
 const READY_COLUMNS_KEY = Symbol('genuiReadyColumnsKey');
 const STAMPED_TEMPLATES = Symbol('genuiStampedTemplates');
-/** Force clear+recreate stamps (skip TemplateRef-identity early return). */
-const FORCE_STAMP = Symbol('genuiForceStamp');
-/** After the cell TemplateRef list changes, remount for a bounded number of frames so
- *  schema children that land on the next ticks are picked up. Empty cell text is not a
- *  reason to keep remounting — a chip or a still-streaming Text node stays empty and
- *  would otherwise reset this budget on every CD. */
-const STAMP_SETTLE_FRAMES = Symbol('genuiStampSettleFrames');
-const STAMP_SETTLE_BUDGET = 64;
+/** Missing outlet or an empty cell view container may retry, then stop. Never refilled while the miss continues. */
+const STAMP_RETRY_BUDGET = 8;
 
 const ROW_DEF_BY_VIEW = new WeakMap<object, unknown>();
+const MISSING_OUTLET_RETRY = new WeakMap<object, number>();
+const EMPTY_VC_RETRY = new WeakMap<object, number>();
 const ROW_HOST_SELECTOR = [
   'tr[mat-header-row]',
   'tr[mat-row]',
@@ -221,11 +217,26 @@ function stampedTemplatesMatch(
   return true;
 }
 
+/** @returns true while this miss may still be retried. The counter is not refilled. */
+function allowCappedRetry(bucket: WeakMap<object, number>, rowView: object): boolean {
+  const left = bucket.get(rowView);
+  if (left === undefined) {
+    bucket.set(rowView, STAMP_RETRY_BUDGET - 1);
+    return true;
+  }
+  if (left <= 0) {
+    return false;
+  }
+  bucket.set(rowView, left - 1);
+  return true;
+}
+
 function stampCellsIntoOutlet(
-  table: MatTableRenderHost & { [STAMP_SETTLE_FRAMES]?: number; [FORCE_STAMP]?: boolean },
+  table: MatTableRenderHost,
   rowDef: unknown,
   context: object,
   cellOutlet: CellOutletHost | null,
+  rowView: object,
 ): void {
   if (!cellOutlet) {
     return;
@@ -238,18 +249,14 @@ function stampCellsIntoOutlet(
   }
   const outlet = cellOutlet as CellOutletHost & { [STAMPED_TEMPLATES]?: unknown[] };
   const vc = outlet._viewContainer;
-  const force = !!table[FORCE_STAMP] || (table[STAMP_SETTLE_FRAMES] ?? 0) > 0;
-  const templatesMatch = stampedTemplatesMatch(outlet, templates);
-  // Same TemplateRef list: the embedded view's schema bindings update on detectChanges.
-  // Remount only while a column-set change is still settling, and only for a fixed budget.
-  if (!force && vc.length === templates.length && templatesMatch) {
-    for (let i = 0; i < vc.length; i++) {
-      (vc.get(i) as EmbeddedViewRef<object> | null)?.detectChanges();
-    }
+  // Descendant elements (chip, streamed schema children, text) update through the
+  // cell view's own change detection. Remounting on that count never converges:
+  // the fresh view is smaller, the next pass grows it, and markForCheck loops.
+  if (stampedTemplatesMatch(outlet, templates) && vc.length === templates.length) {
     return;
   }
-  if (!templatesMatch && vc.length > 0) {
-    table[STAMP_SETTLE_FRAMES] = STAMP_SETTLE_BUDGET;
+  if (vc.length === 0 && templates.length > 0 && !allowCappedRetry(EMPTY_VC_RETRY, rowView)) {
+    return;
   }
   vc.clear();
   for (const cellTemplate of templates) {
@@ -257,6 +264,9 @@ function stampCellsIntoOutlet(
     cellView.detectChanges();
   }
   outlet[STAMPED_TEMPLATES] = templates;
+  if (vc.length > 0) {
+    EMPTY_VC_RETRY.delete(rowView);
+  }
   table._changeDetectorRef.markForCheck();
 }
 
@@ -277,7 +287,12 @@ function restampOutletRows(
     if (!rowDef) {
       continue;
     }
-    stampCellsIntoOutlet(table, rowDef, view.context as object, cellOutletForRowView(view));
+    const cellOutlet = cellOutletForRowView(view);
+    if (!cellOutlet) {
+      allowCappedRetry(MISSING_OUTLET_RETRY, view);
+      continue;
+    }
+    stampCellsIntoOutlet(table, rowDef, view.context as object, cellOutlet, view);
   }
 }
 
@@ -299,32 +314,13 @@ function findRowViewByContext(
 
 type SchemaMatTableHost = MatTableRenderHost & {
   [READY_COLUMNS_KEY]?: string;
-  [STAMP_SETTLE_FRAMES]?: number;
-  [FORCE_STAMP]?: boolean;
 };
 
-/**
- * Drain a bounded remount budget after the column set changes. Do not refill it
- * because a cell has no text yet — that never converges while a column is still streaming.
- */
+/** Pick up structural stamp changes after ContentChildren stop dirtying `_render`. */
 function schemaMatTableDoCheck(table: SchemaMatTableHost): void {
-  const rowDef = table._rowDefs?.[0];
-  const headerDef = table._headerRowDefs?.[0];
-  if (!rowDef && !headerDef) {
-    return;
-  }
-  if ((table[STAMP_SETTLE_FRAMES] ?? 0) <= 0) {
-    return;
-  }
-  table[FORCE_STAMP] = true;
-  try {
-    restampOutletRows(table, table._rowOutlet);
-    restampOutletRows(table, table._headerRowOutlet);
-    restampOutletRows(table, table._footerRowOutlet);
-  } finally {
-    table[FORCE_STAMP] = false;
-  }
-  table[STAMP_SETTLE_FRAMES]! -= 1;
+  restampOutletRows(table, table._rowOutlet);
+  restampOutletRows(table, table._headerRowOutlet);
+  restampOutletRows(table, table._footerRowOutlet);
 }
 
 export class SchemaMatTable<T = unknown> extends MatTable<T> {}
@@ -371,25 +367,15 @@ tableProto._render = function (this: SchemaMatTableHost): void {
   if (!headerDefs.length && !rowDefs.length && !footerDefs.length) {
     return;
   }
-  const needRestamp = columnsGrew || renderedColumnsChanged;
-  if (needRestamp) {
-    this[STAMP_SETTLE_FRAMES] = STAMP_SETTLE_BUDGET;
-  }
-  // Always attempt stamp: remounts when settle/force; otherwise no-ops when refs match.
-  this[FORCE_STAMP] = needRestamp || (this[STAMP_SETTLE_FRAMES] ?? 0) > 0;
-  try {
-    restampOutletRows(this, this._rowOutlet);
-    restampOutletRows(this, this._headerRowOutlet);
-    restampOutletRows(this, this._footerRowOutlet);
-  } finally {
-    this[FORCE_STAMP] = false;
-  }
+  restampOutletRows(this, this._rowOutlet);
+  restampOutletRows(this, this._headerRowOutlet);
+  restampOutletRows(this, this._footerRowOutlet);
   const headerVc = this._headerRowOutlet?.viewContainer;
   const headerMissing = headerReady.length > 0 && headerDefs.length > 0 && !headerVc?.length;
   // Force official header/footer rebuild whenever columns grow or were empty —
   // not only when the outlet is vacant (empty first paint already consumed
   // `_headerRowDefChanged` and can leave native `<thead>` at display:none).
-  if (needRestamp || headerMissing) {
+  if (columnsGrew || renderedColumnsChanged || headerMissing) {
     if (headerDefs.length > 0) {
       this._headerRowDefChanged = true;
     }
@@ -421,6 +407,7 @@ tableProto._renderRow = function (
     rowDef,
     context,
     cellOutletForRowView(view),
+    view,
   );
   return view;
 };
@@ -434,7 +421,7 @@ tableProto._renderCellTemplateForItem = function (this: MatTableRenderHost, rowD
   }
   ROW_DEF_BY_VIEW.set(view, rowDef);
   view.detectChanges();
-  stampCellsIntoOutlet(this, rowDef, context, cellOutletForRowView(view));
+  stampCellsIntoOutlet(this, rowDef, context, cellOutletForRowView(view), view);
 };
 
 tableProto._getRenderedRows = function (
