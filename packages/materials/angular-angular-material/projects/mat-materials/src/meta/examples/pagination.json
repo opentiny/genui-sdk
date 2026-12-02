@@ -3,33 +3,26 @@
     "currentPage": 0,
     "pageSize": 5,
     "total": 13,
-    "list": [
-      {
-        "name": "张三",
-        "department": "研发部"
-      },
-      {
-        "name": "李四",
-        "department": "研发部"
-      },
-      {
-        "name": "王五",
-        "department": "人事部"
-      },
-      {
-        "name": "赵六",
-        "department": "财务部"
-      },
-      {
-        "name": "钱七",
-        "department": "市场部"
-      }
+    "members": [
+      { "name": "张三", "department": "研发部" },
+      { "name": "李四", "department": "研发部" },
+      { "name": "王五", "department": "人事部" },
+      { "name": "赵六", "department": "财务部" },
+      { "name": "钱七", "department": "市场部" },
+      { "name": "孙八", "department": "研发部" },
+      { "name": "周九", "department": "设计部" },
+      { "name": "吴十", "department": "市场部" },
+      { "name": "郑一", "department": "人事部" },
+      { "name": "冯二", "department": "财务部" },
+      { "name": "陈三", "department": "研发部" },
+      { "name": "褚四", "department": "设计部" },
+      { "name": "卫五", "department": "市场部" }
     ]
   },
   "methods": {
     "onPageChange": {
       "type": "JSFunction",
-      "value": "function onPageChange(event) { this.state.currentPage = event.pageIndex; console.log(event) }"
+      "value": "function onPageChange(event) { this.state.currentPage = event.pageIndex; this.state.pageSize = event.pageSize; }"
     }
   },
   "componentName": "Page",
@@ -64,28 +57,23 @@
               "children": [
                 {
                   "componentName": "MatListItem",
+                  "loop": {
+                    "type": "JSExpression",
+                    "value": "this.state.members.slice(this.state.currentPage * this.state.pageSize, this.state.currentPage * this.state.pageSize + this.state.pageSize)"
+                  },
+                  "loopArgs": ["item", "index"],
                   "props": {},
-                  "children": "张三 · 研发部"
-                },
-                {
-                  "componentName": "MatListItem",
-                  "props": {},
-                  "children": "李四 · 研发部"
-                },
-                {
-                  "componentName": "MatListItem",
-                  "props": {},
-                  "children": "王五 · 人事部"
-                },
-                {
-                  "componentName": "MatListItem",
-                  "props": {},
-                  "children": "赵六 · 财务部"
-                },
-                {
-                  "componentName": "MatListItem",
-                  "props": {},
-                  "children": "钱七 · 市场部"
+                  "children": [
+                    {
+                      "componentName": "Text",
+                      "props": {
+                        "text": {
+                          "type": "JSExpression",
+                          "value": "item.name + ' · ' + item.department"
+                        }
+                      }
+                    }
+                  ]
                 }
               ]
             }
@@ -110,11 +98,7 @@
                   "type": "JSExpression",
                   "value": "this.state.currentPage"
                 },
-                "pageSizeOptions": [
-                  5,
-                  10,
-                  20
-                ],
+                "pageSizeOptions": [5, 10, 20],
                 "showFirstLastButtons": true,
                 "onPage": {
                   "type": "JSExpression",
