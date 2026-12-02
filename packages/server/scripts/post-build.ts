@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, copyFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -57,3 +57,8 @@ writeFileSync(outputPackageJsonPath, JSON.stringify(outputPackageJson, null, 2) 
 const readmePath = join(__dirname, '../README.md');
 const outputReadmePath = join(outputDir, 'README.md');
 copyFileSync(readmePath, outputReadmePath);
+
+// 复制常驻 CLI 包装入口 bin/cli.js 到 output（发布后的包根）。
+const outputBinDir = join(outputDir, 'bin');
+mkdirSync(outputBinDir, { recursive: true });
+copyFileSync(join(__dirname, '../bin/cli.js'), join(outputBinDir, 'cli.js'));
