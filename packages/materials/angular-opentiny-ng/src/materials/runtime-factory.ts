@@ -1,5 +1,21 @@
-import type { ILocaleDescriptor, MaterialsRuntimeFactory } from '@opentiny/genui-sdk-core';
+import type { ILocaleDescriptor, IThemeDescriptor, MaterialsRuntimeFactory } from '@opentiny/genui-sdk-core';
 import { TiLocale } from '@opentiny/ng';
+import themePurpleCss from '@opentiny/ng-themes/theme-purple.css?raw';
+import { applyThemeStyle } from './theme-styles';
+
+const themes: IThemeDescriptor[] = [
+  { id: 'light', colorScheme: 'light' },
+  { id: 'purple', colorScheme: 'light' },
+];
+
+// light 是 CE styles.css 内联的默认主题（theme-default.css），无需覆盖，置空即可
+const themeCssMap: Record<string, string> = {
+  purple: themePurpleCss,
+};
+
+function resolveTheme(theme: string): IThemeDescriptor {
+  return themes.find((item) => item.id === theme) ?? themes[0];
+}
 
 const locales: Array<ILocaleDescriptor & { pack: string }> = [
   { id: 'zh_CN', pack: 'zh-CN' },
@@ -32,9 +48,13 @@ function setLocale(locale: string | undefined): ILocaleDescriptor | undefined {
  */
 export const runtimeFactory: MaterialsRuntimeFactory = () => {
   return {
+    themes,
     locales,
     apply(config) {
-      return { locale: setLocale(config.locale) };
+      const themeDescriptor = resolveTheme(config.theme);
+      // 未声明的主题 id（如 dark / auto）回退 light，即清除覆盖、恢复默认主题
+      applyThemeStyle(themeCssMap[themeDescriptor.id] ?? null);
+      return { theme: themeDescriptor, locale: setLocale(config.locale) };
     },
   };
 };
