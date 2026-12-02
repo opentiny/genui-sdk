@@ -16,7 +16,7 @@
 - **类型**: `string`
 - **必填**: 否
 - **默认值**: `undefined`（不主动调用 runtime）
-- **说明**: 主题标识。传入后会与 `locale` 一起交给物料声明的 `runtimeFactory`，由其 `apply()` 执行主题切换。Angular 物料目前不处理主题。
+- **说明**: 主题标识。传入后会与 `locale` 一起交给物料声明的 `runtimeFactory`，由其 `apply()` 执行主题切换。Angular OpenTiny NG 物料支持 `light` / `purple`（TinyNG 品牌色主题）：`light` 为默认主题，`purple` 通过注入作用域化的主题 CSS 变量生效，切换主题即时生效、无需重建渲染子树。
 
 ### locale
 
@@ -122,7 +122,7 @@ export class GenuiExample {
 - root 引用不变时不会重建；root 变化时会销毁旧 root 并重新嵌套；
 - 非 Angular root 会被忽略，并在控制台输出警告。
 
-当前 Angular OpenTiny NG 物料**不返回 root**，只处理全局 locale；其他物料返回 Angular root 后会自动生效。
+当前 Angular OpenTiny NG 物料**不返回 root**，只处理主题 CSS 与全局 locale；其他物料返回 Angular root 后会自动生效。
 
 ## 嵌套使用
 

@@ -16,7 +16,7 @@
 - **Type**: `string`
 - **Required**: No
 - **Default**: `undefined` (runtime is not invoked)
-- **Description**: Theme identifier. When provided, it is passed to the materials `runtimeFactory` together with `locale`, and its `apply()` performs the switch. Angular materials do not handle themes yet.
+- **Description**: Theme identifier. When provided, it is passed to the materials `runtimeFactory` together with `locale`, and its `apply()` performs the switch. Angular OpenTiny NG materials support `light` / `purple` (TinyNG brand themes): `light` is the default theme, while `purple` takes effect by injecting scoped theme CSS variables. Switching themes applies immediately and does not rebuild the rendered subtree.
 
 ### locale
 
@@ -122,7 +122,7 @@ export class GenuiExample {
 - An unchanged root reference is not recreated; a changed root destroys the old tree and nests again;
 - Non-Angular roots are ignored with a console warning.
 
-The current Angular OpenTiny NG materials **do not return a root** and only handle global locale. Other materials that return an Angular root will work automatically.
+The current Angular OpenTiny NG materials **do not return a root** and only handle theme CSS and global locale. Other materials that return an Angular root will work automatically.
 
 ## Nesting
 
