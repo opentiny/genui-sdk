@@ -1947,7 +1947,8 @@ const pickSnippetGroups = (groupNames) =>
       children: g.children.filter((child) => {
         const name = child.snippetName;
         if (groupNames.includes('basic') || groupNames.includes('form')) {
-          return BASE_COMPONENTS.has(name);
+          // MatFormFieldInput 是 snippet id，schema 用的是 MatFormField / MatLabel / input。
+          return BASE_COMPONENTS.has(name) || name === 'MatFormFieldInput';
         }
         if (groupNames.includes('layout') || groupNames.includes('navigation')) {
           return PLUS_LAYOUT_COMPONENTS.has(name);

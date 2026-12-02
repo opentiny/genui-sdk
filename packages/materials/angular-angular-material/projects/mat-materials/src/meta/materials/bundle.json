@@ -4709,6 +4709,47 @@
           "children": [
             {
               "name": {
+                "zh_CN": "输入框"
+              },
+              "icon": "input",
+              "screenshot": "",
+              "snippetName": "MatFormFieldInput",
+              "schema": {
+                "componentName": "MatFormField",
+                "props": {
+                  "appearance": "outline"
+                },
+                "children": [
+                  {
+                    "componentName": "MatLabel",
+                    "props": {},
+                    "children": "姓名"
+                  },
+                  {
+                    "componentName": "input",
+                    "props": {
+                      "matInput": true,
+                      "placeholder": "请输入姓名",
+                      "ngModel": {
+                        "type": "JSExpression",
+                        "model": true,
+                        "value": "this.state.name"
+                      }
+                    },
+                    "directives": [
+                      {
+                        "directiveName": "ngModel"
+                      },
+                      {
+                        "directiveName": "matInput"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "name": {
                 "zh_CN": "下拉选择器"
               },
               "icon": "select",
