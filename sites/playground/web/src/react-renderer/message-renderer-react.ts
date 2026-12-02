@@ -1,6 +1,7 @@
 import { defineAsyncComponent, h } from 'vue';
 import { cardIdSymbol, GenuiChat } from '@opentiny/genui-sdk-vue';
 import { repairJson, RepairJsonState } from '@opentiny/genui-sdk-core';
+import { locale } from '../i18n';
 
 type GenuiChatInstance = InstanceType<typeof GenuiChat>;
 
@@ -36,7 +37,7 @@ function bindCardIdToAction<T extends { execute: (params: any, context: Record<s
   };
 }
 
-export function getMessageRendererReact(instance: GenuiChatInstance) {
+export function getMessageRendererReact(instance: GenuiChatInstance, getTheme: () => string) {
   return (schemaCardProps) => {
     const schema = parseSchema(schemaCardProps.content);
     if (!schema) {
@@ -56,6 +57,8 @@ export function getMessageRendererReact(instance: GenuiChatInstance) {
         },
         rendererId: cardId,
         rendererState: schemaCardProps.state,
+        theme: getTheme(),
+        locale: locale.value,
         key: cardId,
       }),
     ]);

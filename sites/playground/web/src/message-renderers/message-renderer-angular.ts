@@ -21,7 +21,10 @@ function bindCardIdToAction<T extends { execute: (params: any, context: Record<s
   };
 }
 
-export function getMessageRendererAngular(instance: InstanceType<typeof GenuiChat>) {
+export function getMessageRendererAngular(
+  instance: InstanceType<typeof GenuiChat>,
+  getTheme: () => string,
+) {
   return (schemaCardProps) => {
     const props = instance.getProps();
     const { continueChatAction, saveStateAction } = instance;
@@ -38,6 +41,7 @@ export function getMessageRendererAngular(instance: InstanceType<typeof GenuiCha
         generating: instance.lastSchemaCardId === schemaCardProps.id ? instance.generating : false,
         customActions,
         locale: locale.value,
+        theme: getTheme(),
         key: schemaCardProps.id,
       }),
     );

@@ -20,6 +20,8 @@ const props = defineProps<{
   requiredCompleteFieldSelectors?: string[];
   /** Playground / GenUI locale (zh_CN / en_US); remount CE when it changes */
   locale?: string;
+  /** Playground / GenUI theme; TinyNG materials runtime applies it by injecting scoped theme CSS */
+  theme?: string;
 }>();
 
 /**

@@ -24,7 +24,7 @@ export const ReactHost = forwardRef<
 
     return React.createElement(
       GenuiConfigProvider,
-      { materials: reactMaterials },
+      { materials: reactMaterials, theme: props.theme, locale: props.locale },
       React.createElement(GenuiRenderer, {
         ref: (instance: SchemaRendererHandle | null) => {
           rendererRef.current = instance;
