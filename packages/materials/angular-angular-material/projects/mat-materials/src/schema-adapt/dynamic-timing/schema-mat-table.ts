@@ -71,6 +71,8 @@ const FORCE_STAMP = Symbol('genuiForceStamp');
  *  would otherwise reset this budget on every CD. */
 const STAMP_SETTLE_FRAMES = Symbol('genuiStampSettleFrames');
 const STAMP_SETTLE_BUDGET = 64;
+
+const ROW_DEF_BY_VIEW = new WeakMap<object, unknown>();
 const ROW_HOST_SELECTOR = [
   'tr[mat-header-row]',
   'tr[mat-row]',
@@ -261,17 +263,21 @@ function stampCellsIntoOutlet(
 function restampOutletRows(
   table: MatTableRenderHost,
   outlet: { viewContainer: ViewContainerRef } | undefined,
-  rowDef: unknown,
 ): void {
   const vc = outlet?.viewContainer;
-  if (!vc || !rowDef) {
+  if (!vc) {
     return;
   }
   for (let i = 0; i < vc.length; i++) {
     const view = vc.get(i) as EmbeddedViewRef<object> | null;
-    if (view) {
-      stampCellsIntoOutlet(table, rowDef, view.context as object, cellOutletForRowView(view));
+    if (!view) {
+      continue;
     }
+    const rowDef = ROW_DEF_BY_VIEW.get(view);
+    if (!rowDef) {
+      continue;
+    }
+    stampCellsIntoOutlet(table, rowDef, view.context as object, cellOutletForRowView(view));
   }
 }
 
@@ -312,9 +318,9 @@ function schemaMatTableDoCheck(table: SchemaMatTableHost): void {
   }
   table[FORCE_STAMP] = true;
   try {
-    restampOutletRows(table, table._rowOutlet, rowDef);
-    restampOutletRows(table, table._headerRowOutlet, headerDef);
-    restampOutletRows(table, table._footerRowOutlet, table._footerRowDefs?.[0]);
+    restampOutletRows(table, table._rowOutlet);
+    restampOutletRows(table, table._headerRowOutlet);
+    restampOutletRows(table, table._footerRowOutlet);
   } finally {
     table[FORCE_STAMP] = false;
   }
@@ -372,9 +378,9 @@ tableProto._render = function (this: SchemaMatTableHost): void {
   // Always attempt stamp: remounts when settle/force; otherwise no-ops when refs match.
   this[FORCE_STAMP] = needRestamp || (this[STAMP_SETTLE_FRAMES] ?? 0) > 0;
   try {
-    restampOutletRows(this, this._rowOutlet, this._rowDefs[0]);
-    restampOutletRows(this, this._headerRowOutlet, this._headerRowDefs[0]);
-    restampOutletRows(this, this._footerRowOutlet, this._footerRowDefs[0]);
+    restampOutletRows(this, this._rowOutlet);
+    restampOutletRows(this, this._headerRowOutlet);
+    restampOutletRows(this, this._footerRowOutlet);
   } finally {
     this[FORCE_STAMP] = false;
   }
@@ -408,6 +414,7 @@ tableProto._renderRow = function (
   context: object = {},
 ): EmbeddedViewRef<object> {
   const view = outlet.viewContainer.createEmbeddedView(rowDef.template as never, context, index);
+  ROW_DEF_BY_VIEW.set(view, rowDef);
   view.detectChanges();
   stampCellsIntoOutlet(
     this as MatTableRenderHost,
@@ -425,6 +432,7 @@ tableProto._renderCellTemplateForItem = function (this: MatTableRenderHost, rowD
   if (!view) {
     return;
   }
+  ROW_DEF_BY_VIEW.set(view, rowDef);
   view.detectChanges();
   stampCellsIntoOutlet(this, rowDef, context, cellOutletForRowView(view));
 };
