@@ -4981,6 +4981,58 @@
               }
             }
           ]
+        },
+        {
+          "group": "layout",
+          "label": {
+            "zh_CN": "布局组件"
+          },
+          "children": [
+            {
+              "name": {
+                "zh_CN": "卡片"
+              },
+              "icon": "card",
+              "screenshot": "",
+              "snippetName": "MatCard",
+              "schema": {
+                "componentName": "MatCard",
+                "props": {
+                  "appearance": "outlined"
+                },
+                "children": [
+                  {
+                    "componentName": "MatCardHeader",
+                    "props": {},
+                    "children": [
+                      {
+                        "componentName": "MatCardTitle",
+                        "props": {},
+                        "children": "卡片标题"
+                      },
+                      {
+                        "componentName": "MatCardSubtitle",
+                        "props": {},
+                        "children": "卡片副标题"
+                      }
+                    ]
+                  },
+                  {
+                    "componentName": "MatCardContent",
+                    "props": {},
+                    "children": [
+                      {
+                        "componentName": "Text",
+                        "props": {
+                          "text": "卡片内容"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       ],
       "blocks": []

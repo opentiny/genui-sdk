@@ -1966,6 +1966,12 @@ const pickSnippetGroups = (groupNames) =>
 
 const OUT_DIR = path.resolve(__dirname, '../projects/mat-materials/src/meta/materials');
 
+const cardSnippets = {
+  group: 'layout',
+  label: { zh_CN: '布局组件' },
+  children: snippets.find((g) => g.group === 'layout')?.children.filter((c) => c.snippetName === 'MatCard') ?? [],
+};
+
 const tableSnippets = {
   group: 'data-display',
   label: { zh_CN: '数据展示' },
@@ -1981,6 +1987,7 @@ const outputs = [
       pickComponents(BASE_COMPONENTS),
       [
         ...pickSnippetGroups(['basic', 'form']),
+        ...(cardSnippets.children.length ? [cardSnippets] : []),
         ...(tableSnippets.children.length ? [tableSnippets] : []),
       ],
     ),
