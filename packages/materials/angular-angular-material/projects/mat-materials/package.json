@@ -3,6 +3,7 @@
   "version": "0.0.1",
   "description": "ng-packagr build project for GenUI Angular Material materials (intermediate, not published)",
   "private": true,
+  "type": "module",
   "license": "MIT",
   "peerDependencies": {
     "@angular/core": "^20.3.0"
