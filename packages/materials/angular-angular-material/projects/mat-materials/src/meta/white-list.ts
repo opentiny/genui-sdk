@@ -44,6 +44,7 @@ export const baseWhiteList = [
   'MatCell',
   'MatFooterCell',
   'ng-container',
+  'NgTemplate',
   ...NATIVE_AND_BUILTIN,
 ];
 
