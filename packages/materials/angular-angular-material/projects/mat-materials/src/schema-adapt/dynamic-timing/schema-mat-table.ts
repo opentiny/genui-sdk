@@ -1,0 +1,459 @@
+import { CdkCellOutlet } from '@angular/cdk/table';
+import { ɵgetDirectives, type EmbeddedViewRef, type ViewContainerRef } from '@angular/core';
+import {
+  MatFooterRow,
+  MatHeaderRow,
+  MatRow,
+  MatTable,
+} from '@angular/material/table';
+
+/**
+ * 原因 B：动态渲染不抛错但行为错。
+ * 官方假设：首次 `_render` 时 row/column def 已在；row view `rootNodes[0]` 是行宿主；
+ * 单元格 stamp 用 process-wide `CdkCellOutlet.mostRecentCellOutlet`。
+ * schema 时序：子节点晚到，首帧 defs 为空；NgTemplate 根是 comment；多表会串 outlet。
+ *
+ * 原因 F：流式时 `rowDef.columns` 仍含未注册列名，官方 `_addStickyColumnStyles`
+ * `columnDefs.map(d => d.sticky)` 在 prod（不抛 unknown column）读到 undefined 崩掉。
+ * 缺列时跳过本帧 sticky，且不得写回 `rowDef.columns`（否则会滤空列导致表不渲染）。
+ *
+ * 私有方法只挂在本子类 prototype 上，不改 MatTable.prototype。
+ *
+ * 原因 E：原生 table 布局。preferNativeHtmlTableHost 只改这些子类的 ɵcmp 副本。
+ */
+type CellOutletHost = { _viewContainer: ViewContainerRef };
+
+type ColumnDefLike = {
+  headerCell?: { template?: unknown };
+  cell?: { template?: unknown };
+  footerCell?: { template?: unknown };
+};
+
+type RowKind = 'header' | 'data' | 'footer';
+
+type MatTableRenderHost = {
+  _render: () => void;
+  _cacheRowDefs: () => void;
+  _cacheColumnDefs: () => void;
+  _columnDefsByName?: {
+    forEach: (fn: (col: ColumnDefLike, id: string) => void) => void;
+    get: (id: string) => ColumnDefLike | undefined;
+  };
+  _headerRowDefs: unknown[];
+  _footerRowDefs: unknown[];
+  _rowDefs: unknown[];
+  _headerRowDefChanged?: boolean;
+  _footerRowDefChanged?: boolean;
+  _getCellTemplates: (rowDef: unknown) => unknown[];
+  _headerRowOutlet?: { viewContainer: ViewContainerRef };
+  _footerRowOutlet?: { viewContainer: ViewContainerRef };
+  _rowOutlet?: { viewContainer: ViewContainerRef };
+  _changeDetectorRef: { markForCheck: () => void };
+  _addStickyColumnStyles?: (rows: HTMLElement[], rowDef: unknown) => void;
+  updateStickyHeaderRowStyles?: () => void;
+  updateStickyFooterRowStyles?: () => void;
+};
+
+type RowDefDifferHost = {
+  columns?: unknown;
+};
+
+const DECLARED_COLUMNS = Symbol('genuiDeclaredColumns');
+/** Columns last written by syncRowDefColumns. Equal to the value read back means the binding did not change. */
+const LAST_WRITTEN_COLUMNS = Symbol('genuiLastWrittenColumns');
+const READY_COLUMNS_KEY = Symbol('genuiReadyColumnsKey');
+const STAMPED_TEMPLATES = Symbol('genuiStampedTemplates');
+/** Missing outlet or an empty cell view container may retry, then stop. Never refilled while the miss continues. */
+const STAMP_RETRY_BUDGET = 8;
+
+const ROW_DEF_BY_VIEW = new WeakMap<object, unknown>();
+const MISSING_OUTLET_RETRY = new WeakMap<object, number>();
+const EMPTY_VC_RETRY = new WeakMap<object, number>();
+const ROW_HOST_SELECTOR = [
+  'tr[mat-header-row]',
+  'tr[mat-row]',
+  'tr[mat-footer-row]',
+  'mat-header-row',
+  'mat-row',
+  'mat-footer-row',
+  'tr.mat-mdc-header-row',
+  'tr.mat-mdc-row',
+  'tr.mat-mdc-footer-row',
+].join(',');
+
+function isRowHostElement(node: Node | null | undefined): node is HTMLElement {
+  return !!node && node.nodeType === Node.ELEMENT_NODE && (node as HTMLElement).matches(ROW_HOST_SELECTOR);
+}
+
+function findRenderedRowElement(viewRef: EmbeddedViewRef<object>): HTMLElement | null {
+  for (const node of viewRef.rootNodes) {
+    if (isRowHostElement(node)) {
+      return node;
+    }
+    if (node?.nodeType === Node.ELEMENT_NODE) {
+      const nested = (node as HTMLElement).querySelector(ROW_HOST_SELECTOR);
+      if (nested) {
+        return nested as HTMLElement;
+      }
+    }
+  }
+  const parent = viewRef.rootNodes.find((n) => n?.parentNode)?.parentNode;
+  if (parent) {
+    for (const child of Array.from(parent.childNodes) as Node[]) {
+      if (isRowHostElement(child)) {
+        return child;
+      }
+    }
+  }
+  return null;
+}
+
+function coerceColumnList(value: unknown): unknown[] {
+  if (Array.isArray(value)) {
+    return value;
+  }
+  if (value == null || value === '') {
+    return [];
+  }
+  if (typeof value === 'string') {
+    return value.split(/[\s,]+/).filter(Boolean);
+  }
+  return [];
+}
+
+function sameColumnList(a: readonly string[], b: readonly string[] | undefined): boolean {
+  if (!b || a.length !== b.length) {
+    return false;
+  }
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] !== b[i]) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function readyColumnIds(table: MatTableRenderHost, kind: RowKind): string[] {
+  const ids: string[] = [];
+  table._columnDefsByName?.forEach((col, id) => {
+    const slot = kind === 'header' ? col?.headerCell : kind === 'footer' ? col?.footerCell : col?.cell;
+    if (slot?.template) {
+      ids.push(String(id));
+    }
+  });
+  return ids;
+}
+
+function syncRowDefColumns(rowDef: unknown, readyIds: string[]): void {
+  const def = rowDef as RowDefDifferHost & {
+    [DECLARED_COLUMNS]?: string[];
+    [LAST_WRITTEN_COLUMNS]?: string[];
+  };
+  const current = coerceColumnList(def.columns).map(String);
+  // Matching the list we wrote last time means Angular did not apply a new binding.
+  // A shorter list or a new order is an external binding and replaces the declared columns.
+  if (!sameColumnList(current, def[LAST_WRITTEN_COLUMNS])) {
+    def[DECLARED_COLUMNS] = current;
+  }
+  const declared = def[DECLARED_COLUMNS] ?? [];
+  const readySet = new Set(readyIds);
+  const next = declared.filter((id) => readySet.has(id));
+  def.columns = next;
+  def[LAST_WRITTEN_COLUMNS] = next.slice();
+}
+
+function findCdkCellOutletOnNode(node: Node | null | undefined): CdkCellOutlet | null {
+  if (!node) {
+    return null;
+  }
+  try {
+    for (const dir of ɵgetDirectives(node as Element) ?? []) {
+      if (dir instanceof CdkCellOutlet) {
+        return dir;
+      }
+    }
+  } catch {
+    // Comment / text nodes throw.
+  }
+  return null;
+}
+
+function cellOutletForRowView(view: EmbeddedViewRef<object> | null | undefined): CellOutletHost | null {
+  if (!view) {
+    return null;
+  }
+  const rowEl = findRenderedRowElement(view);
+  const fromRow = findCdkCellOutletOnNode(rowEl)
+    ?? (rowEl
+      ? Array.from(rowEl.childNodes)
+          .map((node) => findCdkCellOutletOnNode(node))
+          .find((dir): dir is CdkCellOutlet => !!dir)
+      : null);
+  if (fromRow) {
+    return fromRow as unknown as CellOutletHost;
+  }
+  for (const node of view.rootNodes) {
+    const fromRoot = findCdkCellOutletOnNode(node);
+    if (fromRoot) {
+      return fromRoot as unknown as CellOutletHost;
+    }
+  }
+  return null;
+}
+
+function stampedTemplatesMatch(
+  cellOutlet: CellOutletHost & { [STAMPED_TEMPLATES]?: unknown[] },
+  templates: unknown[],
+): boolean {
+  const prev = cellOutlet[STAMPED_TEMPLATES];
+  if (!prev || prev.length !== templates.length) {
+    return false;
+  }
+  for (let i = 0; i < templates.length; i++) {
+    if (prev[i] !== templates[i]) {
+      return false;
+    }
+  }
+  return true;
+}
+
+/** @returns true while this miss may still be retried. The counter is not refilled. */
+function allowCappedRetry(bucket: WeakMap<object, number>, rowView: object): boolean {
+  const left = bucket.get(rowView);
+  if (left === undefined) {
+    bucket.set(rowView, STAMP_RETRY_BUDGET - 1);
+    return true;
+  }
+  if (left <= 0) {
+    return false;
+  }
+  bucket.set(rowView, left - 1);
+  return true;
+}
+
+function stampCellsIntoOutlet(
+  table: MatTableRenderHost,
+  rowDef: unknown,
+  context: object,
+  cellOutlet: CellOutletHost | null,
+  rowView: object,
+): void {
+  if (!cellOutlet) {
+    return;
+  }
+  let templates: unknown[];
+  try {
+    templates = table._getCellTemplates(rowDef) ?? [];
+  } catch {
+    return;
+  }
+  const outlet = cellOutlet as CellOutletHost & { [STAMPED_TEMPLATES]?: unknown[] };
+  const vc = outlet._viewContainer;
+  // Descendant elements (chip, streamed schema children, text) update through the
+  // cell view's own change detection. Remounting on that count never converges:
+  // the fresh view is smaller, the next pass grows it, and markForCheck loops.
+  if (stampedTemplatesMatch(outlet, templates) && vc.length === templates.length) {
+    return;
+  }
+  if (vc.length === 0 && templates.length > 0 && !allowCappedRetry(EMPTY_VC_RETRY, rowView)) {
+    return;
+  }
+  vc.clear();
+  for (const cellTemplate of templates) {
+    const cellView = vc.createEmbeddedView(cellTemplate as never, context);
+    cellView.detectChanges();
+  }
+  outlet[STAMPED_TEMPLATES] = templates;
+  if (vc.length > 0) {
+    EMPTY_VC_RETRY.delete(rowView);
+  }
+  table._changeDetectorRef.markForCheck();
+}
+
+function restampOutletRows(
+  table: MatTableRenderHost,
+  outlet: { viewContainer: ViewContainerRef } | undefined,
+): void {
+  const vc = outlet?.viewContainer;
+  if (!vc) {
+    return;
+  }
+  for (let i = 0; i < vc.length; i++) {
+    const view = vc.get(i) as EmbeddedViewRef<object> | null;
+    if (!view) {
+      continue;
+    }
+    const rowDef = ROW_DEF_BY_VIEW.get(view);
+    if (!rowDef) {
+      continue;
+    }
+    const cellOutlet = cellOutletForRowView(view);
+    if (!cellOutlet) {
+      allowCappedRetry(MISSING_OUTLET_RETRY, view);
+      continue;
+    }
+    stampCellsIntoOutlet(table, rowDef, view.context as object, cellOutlet, view);
+  }
+}
+
+function findRowViewByContext(
+  vc: ViewContainerRef | undefined,
+  context: object,
+): EmbeddedViewRef<object> | null {
+  if (!vc) {
+    return null;
+  }
+  for (let i = 0; i < vc.length; i++) {
+    const view = vc.get(i) as EmbeddedViewRef<object> | null;
+    if (view && view.context === context) {
+      return view;
+    }
+  }
+  return null;
+}
+
+type SchemaMatTableHost = MatTableRenderHost & {
+  [READY_COLUMNS_KEY]?: string;
+};
+
+/** Pick up structural stamp changes after ContentChildren stop dirtying `_render`. */
+function schemaMatTableDoCheck(table: SchemaMatTableHost): void {
+  restampOutletRows(table, table._rowOutlet);
+  restampOutletRows(table, table._headerRowOutlet);
+  restampOutletRows(table, table._footerRowOutlet);
+}
+
+export class SchemaMatTable<T = unknown> extends MatTable<T> {}
+
+const tableProto = SchemaMatTable.prototype as any;
+const officialTable = MatTable.prototype as any;
+
+// Hook AfterContentChecked (MatTable already has it) so settle remounts run every CD
+// even when nested schema under TemplateRef does not dirty ContentChildren / `_render`.
+const officialAfterContentChecked = officialTable.ngAfterContentChecked as
+  | ((this: unknown) => void)
+  | undefined;
+tableProto.ngAfterContentChecked = function (this: SchemaMatTableHost): void {
+  officialAfterContentChecked?.call(this);
+  schemaMatTableDoCheck(this);
+};
+
+tableProto._render = function (this: SchemaMatTableHost): void {
+  this._cacheRowDefs();
+  this._cacheColumnDefs();
+  const headerReady = readyColumnIds(this, 'header');
+  const dataReady = readyColumnIds(this, 'data');
+  const footerReady = readyColumnIds(this, 'footer');
+  const readyKey = `${headerReady.join('\0')}\n${dataReady.join('\0')}\n${footerReady.join('\0')}`;
+  const columnsGrew = !!this[READY_COLUMNS_KEY] && this[READY_COLUMNS_KEY] !== readyKey;
+  this[READY_COLUMNS_KEY] = readyKey;
+  const headerDefs = this._headerRowDefs ?? [];
+  const rowDefs = this._rowDefs ?? [];
+  const footerDefs = this._footerRowDefs ?? [];
+  let renderedColumnsChanged = false;
+  const syncDefs = (defs: unknown[], readyIds: string[]): void => {
+    for (const def of defs) {
+      const before = coerceColumnList((def as RowDefDifferHost).columns).join('\0');
+      syncRowDefColumns(def, readyIds);
+      const after = coerceColumnList((def as RowDefDifferHost).columns).join('\0');
+      if (before !== after) {
+        renderedColumnsChanged = true;
+      }
+    }
+  };
+  syncDefs(headerDefs, headerReady);
+  syncDefs(rowDefs, dataReady);
+  syncDefs(footerDefs, footerReady);
+  if (!headerDefs.length && !rowDefs.length && !footerDefs.length) {
+    return;
+  }
+  restampOutletRows(this, this._rowOutlet);
+  restampOutletRows(this, this._headerRowOutlet);
+  restampOutletRows(this, this._footerRowOutlet);
+  const headerVc = this._headerRowOutlet?.viewContainer;
+  const headerMissing = headerReady.length > 0 && headerDefs.length > 0 && !headerVc?.length;
+  // Force official header/footer rebuild whenever columns grow or were empty —
+  // not only when the outlet is vacant (empty first paint already consumed
+  // `_headerRowDefChanged` and can leave native `<thead>` at display:none).
+  if (columnsGrew || renderedColumnsChanged || headerMissing) {
+    if (headerDefs.length > 0) {
+      this._headerRowDefChanged = true;
+    }
+    if (footerDefs.length > 0) {
+      this._footerRowDefChanged = true;
+    }
+  }
+  officialTable._render.call(this);
+  if (headerReady.length > 0 && headerDefs.length > 0) {
+    this.updateStickyHeaderRowStyles?.();
+  }
+  if (footerReady.length > 0 && footerDefs.length > 0) {
+    this.updateStickyFooterRowStyles?.();
+  }
+};
+
+tableProto._renderRow = function (
+  this: unknown,
+  outlet: { viewContainer: ViewContainerRef },
+  rowDef: { template: unknown },
+  index: number,
+  context: object = {},
+): EmbeddedViewRef<object> {
+  const view = outlet.viewContainer.createEmbeddedView(rowDef.template as never, context, index);
+  ROW_DEF_BY_VIEW.set(view, rowDef);
+  view.detectChanges();
+  stampCellsIntoOutlet(
+    this as MatTableRenderHost,
+    rowDef,
+    context,
+    cellOutletForRowView(view),
+    view,
+  );
+  return view;
+};
+
+tableProto._renderCellTemplateForItem = function (this: MatTableRenderHost, rowDef: unknown, context: object): void {
+  const view = findRowViewByContext(this._rowOutlet?.viewContainer, context)
+    ?? findRowViewByContext(this._headerRowOutlet?.viewContainer, context)
+    ?? findRowViewByContext(this._footerRowOutlet?.viewContainer, context);
+  if (!view) {
+    return;
+  }
+  ROW_DEF_BY_VIEW.set(view, rowDef);
+  view.detectChanges();
+  stampCellsIntoOutlet(this, rowDef, context, cellOutletForRowView(view), view);
+};
+
+tableProto._getRenderedRows = function (
+  this: unknown,
+  rowOutlet: { viewContainer: ViewContainerRef },
+): HTMLElement[] {
+  const renderedRows: HTMLElement[] = [];
+  const vc = rowOutlet.viewContainer;
+  for (let i = 0; i < vc.length; i++) {
+    const viewRef = vc.get(i) as EmbeddedViewRef<object> | null;
+    const rowEl = viewRef && findRenderedRowElement(viewRef);
+    if (rowEl) {
+      renderedRows.push(rowEl);
+    }
+  }
+  return renderedRows;
+};
+
+tableProto._addStickyColumnStyles = function (
+  this: MatTableRenderHost,
+  rows: HTMLElement[],
+  rowDef: unknown,
+): void {
+  const map = this._columnDefsByName;
+  const names = coerceColumnList((rowDef as RowDefDifferHost | undefined)?.columns);
+  // Incomplete column set → skip sticky this frame only. Do not mutate rowDef.columns.
+  if (!map || names.some((id) => !map.get(String(id)))) {
+    return;
+  }
+  officialTable._addStickyColumnStyles.call(this, rows, rowDef);
+};
+
+export class SchemaMatHeaderRow extends MatHeaderRow {}
+export class SchemaMatRow extends MatRow {}
+export class SchemaMatFooterRow extends MatFooterRow {}

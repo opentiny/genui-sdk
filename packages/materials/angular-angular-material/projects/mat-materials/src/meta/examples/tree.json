@@ -1,0 +1,101 @@
+{
+  "state": {
+    "nodes": [
+      {
+        "name": "研发",
+        "children": [
+          { "name": "前端" },
+          { "name": "后端" }
+        ]
+      },
+      {
+        "name": "设计",
+        "children": [
+          { "name": "视觉" }
+        ]
+      }
+    ]
+  },
+  "methods": {
+    "childrenAccessor": {
+      "type": "JSFunction",
+      "value": "function childrenAccessor(node) { return node.children || []; }"
+    }
+  },
+  "componentName": "Page",
+  "props": {
+    "style": "width: 100%; padding: 24px;"
+  },
+  "children": [
+    {
+      "componentName": "MatCard",
+      "props": {
+        "appearance": "outlined"
+      },
+      "children": [
+        {
+          "componentName": "MatCardHeader",
+          "props": {},
+          "children": [
+            {
+              "componentName": "MatCardTitle",
+              "props": {},
+              "children": "组织树"
+            }
+          ]
+        },
+        {
+          "componentName": "MatCardContent",
+          "props": {},
+          "children": [
+            {
+              "componentName": "MatTree",
+              "props": {
+                "dataSource": {
+                  "type": "JSExpression",
+                  "value": "this.state.nodes"
+                },
+                "childrenAccessor": {
+                  "type": "JSExpression",
+                  "value": "this.childrenAccessor"
+                }
+              },
+              "children": [
+                {
+                  "componentName": "NgTemplate",
+                  "directives": [
+                    {
+                      "directiveName": "matTreeNodeDef"
+                    }
+                  ],
+                  "props": {
+                    "let": {
+                      "node": "$implicit"
+                    }
+                  },
+                  "children": [
+                    {
+                      "componentName": "MatTreeNode",
+                      "props": {},
+                      "children": [
+                        {
+                          "componentName": "Text",
+                          "props": {
+                            "text": {
+                              "type": "JSExpression",
+                              "value": "node.name"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
