@@ -53,7 +53,6 @@ type MatTableRenderHost = {
 
 type RowDefDifferHost = {
   columns?: unknown;
-  _columnsDiffer?: { diff: (value: unknown) => unknown };
 };
 
 const DECLARED_COLUMNS = Symbol('genuiDeclaredColumns');
@@ -143,7 +142,7 @@ function readyColumnIds(table: MatTableRenderHost): string[] {
   return ids;
 }
 
-function syncRowDefColumns(rowDef: unknown, readyIds: string[], resetDiffer: boolean): void {
+function syncRowDefColumns(rowDef: unknown, readyIds: string[]): void {
   const def = rowDef as RowDefDifferHost & {
     [DECLARED_COLUMNS]?: string[];
     [LAST_WRITTEN_COLUMNS]?: string[];
@@ -157,12 +156,8 @@ function syncRowDefColumns(rowDef: unknown, readyIds: string[], resetDiffer: boo
   const declared = def[DECLARED_COLUMNS] ?? [];
   const readySet = new Set(readyIds);
   const next = declared.filter((id) => readySet.has(id));
-  const columnsChanged = next.join('\0') !== current.join('\0');
   def.columns = next;
   def[LAST_WRITTEN_COLUMNS] = next.slice();
-  if (resetDiffer || columnsChanged) {
-    def._columnsDiffer = undefined;
-  }
 }
 
 function findCdkCellOutletOnNode(node: Node | null | undefined): CdkCellOutlet | null {
@@ -336,7 +331,7 @@ tableProto._render = function (this: SchemaMatTableHost): void {
   let renderedColumnsChanged = false;
   for (const def of allRowDefs) {
     const before = coerceColumnList((def as RowDefDifferHost).columns).join('\0');
-    syncRowDefColumns(def, ready, columnsGrew);
+    syncRowDefColumns(def, ready);
     const after = coerceColumnList((def as RowDefDifferHost).columns).join('\0');
     if (before !== after) {
       renderedColumnsChanged = true;
