@@ -57,6 +57,8 @@ type RowDefDifferHost = {
 };
 
 const DECLARED_COLUMNS = Symbol('genuiDeclaredColumns');
+/** Columns last written by syncRowDefColumns. Equal to the value read back means the binding did not change. */
+const LAST_WRITTEN_COLUMNS = Symbol('genuiLastWrittenColumns');
 const READY_COLUMNS_KEY = Symbol('genuiReadyColumnsKey');
 const STAMPED_TEMPLATES = Symbol('genuiStampedTemplates');
 /** Force clear+recreate stamps (skip TemplateRef-identity early return). */
@@ -119,6 +121,18 @@ function coerceColumnList(value: unknown): unknown[] {
   return [];
 }
 
+function sameColumnList(a: readonly string[], b: readonly string[] | undefined): boolean {
+  if (!b || a.length !== b.length) {
+    return false;
+  }
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] !== b[i]) {
+      return false;
+    }
+  }
+  return true;
+}
+
 function readyColumnIds(table: MatTableRenderHost): string[] {
   const ids: string[] = [];
   table._columnDefsByName?.forEach((col, id) => {
@@ -130,30 +144,23 @@ function readyColumnIds(table: MatTableRenderHost): string[] {
 }
 
 function syncRowDefColumns(rowDef: unknown, readyIds: string[], resetDiffer: boolean): void {
-  const def = rowDef as RowDefDifferHost & { [DECLARED_COLUMNS]?: string[] };
+  const def = rowDef as RowDefDifferHost & {
+    [DECLARED_COLUMNS]?: string[];
+    [LAST_WRITTEN_COLUMNS]?: string[];
+  };
   const current = coerceColumnList(def.columns).map(String);
-  const declared = def[DECLARED_COLUMNS] ?? [];
-  const declaredBefore = declared.join('\0');
-  const declaredSet = new Set(declared);
-  // `displayedColumns` streams as a growing array; first paint may only see ["name"].
-  // Do not freeze that snapshot. Refresh when binding brings new ids. Ignore shrinks
-  // from our own ready-filter writes (subset of declared).
-  const isSubsetOfDeclared =
-    declared.length > 0 &&
-    current.length <= declared.length &&
-    current.every((id) => declaredSet.has(id));
-  if (!declared.length && current.length) {
-    def[DECLARED_COLUMNS] = current;
-  } else if (current.length && !isSubsetOfDeclared) {
+  // Matching the list we wrote last time means Angular did not apply a new binding.
+  // A shorter list or a new order is an external binding and replaces the declared columns.
+  if (!sameColumnList(current, def[LAST_WRITTEN_COLUMNS])) {
     def[DECLARED_COLUMNS] = current;
   }
-  const finalDeclared = def[DECLARED_COLUMNS] ?? [];
+  const declared = def[DECLARED_COLUMNS] ?? [];
   const readySet = new Set(readyIds);
-  const next = (finalDeclared.length ? finalDeclared : readyIds).filter((id) => readySet.has(id));
-  const declaredGrew = declaredBefore !== finalDeclared.join('\0');
+  const next = declared.filter((id) => readySet.has(id));
   const columnsChanged = next.join('\0') !== current.join('\0');
   def.columns = next;
-  if (resetDiffer || declaredGrew || columnsChanged) {
+  def[LAST_WRITTEN_COLUMNS] = next.slice();
+  if (resetDiffer || columnsChanged) {
     def._columnsDiffer = undefined;
   }
 }
