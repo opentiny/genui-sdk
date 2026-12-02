@@ -1512,7 +1512,7 @@
           },
           "component": "MatTree",
           "icon": "tree",
-          "description": "树形结构宿主；节点展开仍依赖数据源与节点模板",
+          "description": "树形结构宿主。节点模板用 NgTemplate + matTreeNodeDef；数据源需 childrenAccessor 或 levelAccessor",
           "doc_url": "https://material.angular.dev/components/tree/overview",
           "screenshot": "",
           "tags": "tree,数据",
@@ -1565,10 +1565,10 @@
             "slots": {
               "default": {
                 "label": {
-                  "zh_CN": "树节点"
+                  "zh_CN": "节点模板"
                 },
                 "description": {
-                  "zh_CN": "放置 MatTreeNode 等"
+                  "zh_CN": "NgTemplate 上挂 matTreeNodeDef，内放 MatTreeNode"
                 }
               }
             }

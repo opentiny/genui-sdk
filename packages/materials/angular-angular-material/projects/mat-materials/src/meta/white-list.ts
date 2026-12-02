@@ -109,4 +109,5 @@ export const proWhiteList = [
   'MatSortHeader',
   'MatTree',
   'MatTreeNode',
+  'MatTreeNodeDef',
 ];
