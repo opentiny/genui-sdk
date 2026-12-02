@@ -16,5 +16,5 @@
     },
     "types": []
   },
-  "include": ["./*.ts", "../projects/mat-materials/src/meta/**/*.ts"]
+  "include": ["./*.ts"]
 }
