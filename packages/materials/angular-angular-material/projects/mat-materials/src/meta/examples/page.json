@@ -490,7 +490,7 @@
                                     "style": "font-weight: 500;",
                                     "text": {
                                       "type": "JSExpression",
-                                      "value": "this.refs.slider != null ? this.refs.slider.value : this.state.formData.score"
+                                      "value": "this.state.formData.score"
                                     }
                                   }
                                 }
@@ -512,11 +512,6 @@
                                   "props": {
                                     "matSliderThumb": true,
                                     "name": "score",
-                                    "ref": {
-                                      "type": "JSExpression",
-                                      "value": "this.refs.slider"
-                                    },
-                                    "refName": "slider",
                                     "ngModel": {
                                       "type": "JSExpression",
                                       "model": true,

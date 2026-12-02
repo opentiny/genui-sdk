@@ -1609,7 +1609,7 @@ const snippets = [
                   props: {
                     text: {
                       type: 'JSExpression',
-                      value: 'this.refs.slider != null ? this.refs.slider.value : this.state.sliderValue',
+                      value: 'this.state.sliderValue',
                     },
                   },
                 },
@@ -1629,8 +1629,6 @@ const snippets = [
                   componentName: 'input',
                   props: {
                     matSliderThumb: true,
-                    ref: { type: 'JSExpression', value: 'this.refs.slider' },
-                    refName: 'slider',
                     ngModel: { type: 'JSExpression', model: true, value: 'this.state.sliderValue' },
                   },
                 },
