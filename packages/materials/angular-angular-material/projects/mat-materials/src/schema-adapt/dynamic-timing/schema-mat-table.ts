@@ -275,6 +275,22 @@ function restampOutletRows(
   }
 }
 
+function findRowViewByContext(
+  vc: ViewContainerRef | undefined,
+  context: object,
+): EmbeddedViewRef<object> | null {
+  if (!vc) {
+    return null;
+  }
+  for (let i = 0; i < vc.length; i++) {
+    const view = vc.get(i) as EmbeddedViewRef<object> | null;
+    if (view && view.context === context) {
+      return view;
+    }
+  }
+  return null;
+}
+
 type SchemaMatTableHost = MatTableRenderHost & {
   [READY_COLUMNS_KEY]?: string;
   [STAMP_SETTLE_FRAMES]?: number;
@@ -403,11 +419,13 @@ tableProto._renderRow = function (
 };
 
 tableProto._renderCellTemplateForItem = function (this: MatTableRenderHost, rowDef: unknown, context: object): void {
-  const vc = this._rowOutlet?.viewContainer;
-  const view = vc?.length
-    ? (vc.get(vc.length - 1) as EmbeddedViewRef<object> | null)
-    : null;
-  view?.detectChanges();
+  const view = findRowViewByContext(this._rowOutlet?.viewContainer, context)
+    ?? findRowViewByContext(this._headerRowOutlet?.viewContainer, context)
+    ?? findRowViewByContext(this._footerRowOutlet?.viewContainer, context);
+  if (!view) {
+    return;
+  }
+  view.detectChanges();
   stampCellsIntoOutlet(this, rowDef, context, cellOutletForRowView(view));
 };
 
