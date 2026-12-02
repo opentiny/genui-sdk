@@ -18,10 +18,11 @@ import {
 } from '@angular/material/list';
 import { MatSidenav, MatSidenavContainer, MatSidenavContent } from '@angular/material/sidenav';
 import { MatStep, MatStepper } from '@angular/material/stepper';
-import { MatTab, MatTabGroup, MatTabNav, MatTabNavPanel } from '@angular/material/tabs';
+import { MatTab, MatTabGroup, MatTabNavPanel } from '@angular/material/tabs';
 import { MatTimepicker, MatTimepickerToggle } from '@angular/material/timepicker';
 import { MatToolbar } from '@angular/material/toolbar';
 import { SchemaMatTabLink } from '../../schema-adapt/dynamic-crash/schema-mat-tab-link';
+import { SchemaMatTabNav } from '../../schema-adapt/dynamic-crash/schema-mat-tab-nav';
 import { matNativeElementComponentFactory, preferElementAttributeHost } from '../native-element';
 
 /** plus：布局壳 + 导航 + 表单增强（Datepicker / Autocomplete / Stepper） */
@@ -46,7 +47,7 @@ export const layoutComponents: Record<string, Type<any>> = {
   MatExpansionPanelActionRow: matNativeElementComponentFactory('mat-action-row'),
   MatTabs: MatTabGroup,
   MatTab,
-  MatTabNav,
+  MatTabNav: SchemaMatTabNav,
   MatTabLink: preferElementAttributeHost(SchemaMatTabLink, 'a', 'mat-tab-link'),
   MatTabNavPanel,
   MatAutocomplete,

@@ -2381,7 +2381,7 @@
           },
           "component": "MatTabNav",
           "icon": "tab-nav",
-          "description": "基于路由/链接的标签导航栏（mat-tab-nav-bar）",
+          "description": "基于链接的标签导航栏（mat-tab-nav-bar）。tabPanel 绑定旁边的 MatTabNavPanel 实例，不会自动接上",
           "doc_url": "https://material.angular.dev/components/tabs/overview",
           "screenshot": "",
           "tags": "tabs,导航",
@@ -2436,6 +2436,27 @@
                   "zh_CN": "基础属性"
                 },
                 "content": [
+                  {
+                    "property": "tabPanel",
+                    "label": {
+                      "text": {
+                        "zh_CN": "关联面板"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "MatTabNavPanel 实例（常用 ref / JSExpression）"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "string",
+                    "widget": {
+                      "component": "InputConfigurator",
+                      "props": {}
+                    }
+                  },
                   {
                     "property": "color",
                     "label": {
