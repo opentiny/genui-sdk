@@ -1135,7 +1135,7 @@ const components = [
     isContainer: true,
     properties: [
       boolProp('disabled', '禁用', '是否禁用整组碎片'),
-      strProp('role', 'ARIA 角色', '无障碍角色，默认 listbox'),
+      strProp('role', 'ARIA 角色', '非空时默认 presentation，为空则省略'),
     ],
     slots: defaultSlot('碎片列表', '放置 MatChip 子节点'),
   }),

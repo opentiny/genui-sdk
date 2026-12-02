@@ -95,7 +95,7 @@
                       }
                     },
                     "description": {
-                      "zh_CN": "无障碍角色，默认 listbox"
+                      "zh_CN": "非空时默认 presentation，为空则省略"
                     },
                     "required": false,
                     "readOnly": false,
