@@ -1,3 +1,4 @@
+import '../../schema-adapt/register-schema-types';
 import { Type } from '@angular/core';
 import { MatAutocompleteTrigger } from '@angular/material/autocomplete';
 import { MatDatepickerInput } from '@angular/material/datepicker';
@@ -15,8 +16,8 @@ import {
   MatListItemTitle,
 } from '@angular/material/list';
 import { MatStepperNext, MatStepperPrevious } from '@angular/material/stepper';
-import { MatTimepickerInput } from '@angular/material/timepicker';
 import { MatExpansionPanelParentBridge } from '../../schema-adapt/host-inject/mat-expansion-panel-parent.bridge';
+import { SchemaMatTimepickerInput } from '../../schema-adapt/dynamic-crash/schema-mat-timepicker-input';
 import type { AutoApplyDirectivePattern } from '../types';
 
 export { MatExpansionPanelParentBridge } from '../../schema-adapt/host-inject/mat-expansion-panel-parent.bridge';
@@ -35,7 +36,7 @@ export const layoutDirectives: Record<string, Type<any>> = {
   matListItemMeta: MatListItemMeta,
   matAutocomplete: MatAutocompleteTrigger,
   matDatepicker: MatDatepickerInput,
-  matTimepicker: MatTimepickerInput,
+  matTimepicker: SchemaMatTimepickerInput,
   matStepperNext: MatStepperNext,
   matStepperPrevious: MatStepperPrevious,
 };

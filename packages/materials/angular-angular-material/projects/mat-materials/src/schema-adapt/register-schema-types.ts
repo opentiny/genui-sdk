@@ -3,6 +3,7 @@ import { MatFormField } from '@angular/material/form-field';
 import { MatRadioGroup } from '@angular/material/radio';
 import { MatSlider } from '@angular/material/slider';
 import { MatTabLink, MatTabNav } from '@angular/material/tabs';
+import { MatTimepickerInput } from '@angular/material/timepicker';
 import {
   MatFooterRow,
   MatFooterRowDef,
@@ -19,6 +20,10 @@ import { SchemaMatHeaderRowDef, SchemaMatFooterRowDef, SchemaMatRowDef } from '.
 import { SchemaMatSlider } from './dynamic-crash/schema-mat-slider';
 import { SchemaMatTabLink } from './dynamic-crash/schema-mat-tab-link';
 import { SchemaMatTabNav } from './dynamic-crash/schema-mat-tab-nav';
+import {
+  installSchemaMatTimepickerInputHostGuard,
+  SchemaMatTimepickerInput,
+} from './dynamic-crash/schema-mat-timepicker-input';
 import { SchemaMatTextColumn } from './dynamic-crash/schema-mat-text-column';
 import { SchemaMatButtonToggle } from './dynamic-timing/schema-mat-button-toggle';
 import { SchemaMatButtonToggleGroup } from './dynamic-timing/schema-mat-button-toggle-group';
@@ -47,6 +52,8 @@ adoptStandaloneType(SchemaMatFooterRow, MatFooterRow);
 adoptStandaloneType(SchemaMatTextColumn, MatTextColumn);
 adoptStandaloneType(SchemaMatTabLink, MatTabLink);
 adoptStandaloneType(SchemaMatTabNav, MatTabNav);
+adoptStandaloneType(SchemaMatTimepickerInput, MatTimepickerInput);
+installSchemaMatTimepickerInputHostGuard();
 adoptStandaloneType(SchemaMatHeaderRowDef, MatHeaderRowDef);
 adoptStandaloneType(SchemaMatRowDef, MatRowDef);
 adoptStandaloneType(SchemaMatFooterRowDef, MatFooterRowDef);
