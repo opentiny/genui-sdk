@@ -10,6 +10,7 @@ import { MatRadioGroup } from '@angular/material/radio';
  * 反选时若 `group.value === radio.value` 会 `selected = null`，进而
  * `value = null` 把刚 writeValue 进去的值清掉，state 仍是 green UI 却空着。
  * 改为直接写 `_checked`，并在 QueryList.changes / hostBindings 时按 `_value` 补差。
+ * 同值的 radio 只留一个存活实例：`_checked` 与 `_selected` 都指向它，其余写 false。
  *
  * DI：adoptStandaloneType 把官方 token alias 到本类。
  * DoCheck 不会跑（ɵdir 来自官方，无 DoCheck flag），改挂 hostBindings。
@@ -72,27 +73,18 @@ function applyMatRadioSelection(group: any): void {
   if (radioSelectionMatches(group)) {
     return;
   }
-  const raw = group._value;
-  let nextSelected: any = null;
-  const apply = (radio: any) => {
+  const chosen = desiredRadio(group);
+  eachRadio(list, (radio) => {
     // Direct `_checked` only — never `checked` setter / radioDispatcher.notify
     // (both can `selected = null` → wipe `_value` while ngModel state stays).
-    const should = raw === radio.value;
+    const should = radio === chosen;
     if (radio._checked !== should) {
       radio._checked = should;
       radio._changeDetector?.markForCheck?.();
     }
-    if (should) {
-      nextSelected = radio;
-    }
-  };
-  if (typeof list.forEach === 'function') {
-    list.forEach(apply);
-  } else {
-    Array.from(list).forEach(apply);
-  }
+  });
   // Assign field directly — `selected` setter would write `value = null` when clearing.
-  group._selected = nextSelected;
+  group._selected = chosen;
   group._markRadiosForCheck?.();
 }
 
@@ -101,25 +93,44 @@ function radioSelectionMatches(group: any): boolean {
   if (!list?.length) {
     return false;
   }
-  const raw = group._value;
-  let selected: any = null;
+  const chosen = desiredRadio(group);
   let matches = true;
-  const check = (radio: any) => {
-    const should = raw === radio.value;
-    if (!!radio._checked !== should) {
+  eachRadio(list, (radio) => {
+    if (!!radio._checked !== (radio === chosen)) {
       matches = false;
     }
-    if (should) {
-      selected = radio;
+  });
+  return matches && group._selected === chosen;
+}
+
+/**
+ * One live radio for the current value. Duplicate values must not all stay checked.
+ * Keep `_selected` when that instance is still in the list so the two checks agree.
+ */
+function desiredRadio(group: any): any {
+  const list = group?._radios;
+  const raw = group?._value;
+  const current = group?._selected;
+  let currentAlive = false;
+  let first: any = null;
+  eachRadio(list, (radio) => {
+    if (radio.value !== raw) {
+      return;
     }
-  };
-  if (typeof list.forEach === 'function') {
-    list.forEach(check);
-  } else {
-    Array.from(list).forEach(check);
+    if (radio === current) {
+      currentAlive = true;
+    }
+    if (!first) {
+      first = radio;
+    }
+  });
+  return currentAlive ? current : first;
+}
+
+function eachRadio(list: any, fn: (radio: any) => void): void {
+  if (typeof list?.forEach === 'function') {
+    list.forEach(fn);
+    return;
   }
-  if (group._selected !== selected) {
-    matches = false;
-  }
-  return matches;
+  Array.from(list ?? []).forEach(fn);
 }
