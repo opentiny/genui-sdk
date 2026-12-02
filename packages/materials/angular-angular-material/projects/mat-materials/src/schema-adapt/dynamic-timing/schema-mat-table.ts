@@ -26,7 +26,10 @@ type CellOutletHost = { _viewContainer: ViewContainerRef };
 type ColumnDefLike = {
   headerCell?: { template?: unknown };
   cell?: { template?: unknown };
+  footerCell?: { template?: unknown };
 };
+
+type RowKind = 'header' | 'data' | 'footer';
 
 type MatTableRenderHost = {
   _render: () => void;
@@ -132,10 +135,11 @@ function sameColumnList(a: readonly string[], b: readonly string[] | undefined):
   return true;
 }
 
-function readyColumnIds(table: MatTableRenderHost): string[] {
+function readyColumnIds(table: MatTableRenderHost, kind: RowKind): string[] {
   const ids: string[] = [];
   table._columnDefsByName?.forEach((col, id) => {
-    if (col?.headerCell?.template && col?.cell?.template) {
+    const slot = kind === 'header' ? col?.headerCell : kind === 'footer' ? col?.footerCell : col?.cell;
+    if (slot?.template) {
       ids.push(String(id));
     }
   });
@@ -319,25 +323,30 @@ tableProto.ngAfterContentChecked = function (this: SchemaMatTableHost): void {
 tableProto._render = function (this: SchemaMatTableHost): void {
   this._cacheRowDefs();
   this._cacheColumnDefs();
-  const ready = readyColumnIds(this);
-  const readyKey = ready.join('\0');
+  const headerReady = readyColumnIds(this, 'header');
+  const dataReady = readyColumnIds(this, 'data');
+  const footerReady = readyColumnIds(this, 'footer');
+  const readyKey = `${headerReady.join('\0')}\n${dataReady.join('\0')}\n${footerReady.join('\0')}`;
   const columnsGrew = !!this[READY_COLUMNS_KEY] && this[READY_COLUMNS_KEY] !== readyKey;
   this[READY_COLUMNS_KEY] = readyKey;
-  const allRowDefs = [
-    ...(this._headerRowDefs ?? []),
-    ...(this._rowDefs ?? []),
-    ...(this._footerRowDefs ?? []),
-  ];
+  const headerDefs = this._headerRowDefs ?? [];
+  const rowDefs = this._rowDefs ?? [];
+  const footerDefs = this._footerRowDefs ?? [];
   let renderedColumnsChanged = false;
-  for (const def of allRowDefs) {
-    const before = coerceColumnList((def as RowDefDifferHost).columns).join('\0');
-    syncRowDefColumns(def, ready);
-    const after = coerceColumnList((def as RowDefDifferHost).columns).join('\0');
-    if (before !== after) {
-      renderedColumnsChanged = true;
+  const syncDefs = (defs: unknown[], readyIds: string[]): void => {
+    for (const def of defs) {
+      const before = coerceColumnList((def as RowDefDifferHost).columns).join('\0');
+      syncRowDefColumns(def, readyIds);
+      const after = coerceColumnList((def as RowDefDifferHost).columns).join('\0');
+      if (before !== after) {
+        renderedColumnsChanged = true;
+      }
     }
-  }
-  if (!allRowDefs.length) {
+  };
+  syncDefs(headerDefs, headerReady);
+  syncDefs(rowDefs, dataReady);
+  syncDefs(footerDefs, footerReady);
+  if (!headerDefs.length && !rowDefs.length && !footerDefs.length) {
     return;
   }
   const needRestamp = columnsGrew || renderedColumnsChanged;
@@ -354,26 +363,23 @@ tableProto._render = function (this: SchemaMatTableHost): void {
     this[FORCE_STAMP] = false;
   }
   const headerVc = this._headerRowOutlet?.viewContainer;
-  const headerMissing =
-    ready.length > 0 &&
-    (this._headerRowDefs?.length ?? 0) > 0 &&
-    !(headerVc?.length);
+  const headerMissing = headerReady.length > 0 && headerDefs.length > 0 && !headerVc?.length;
   // Force official header/footer rebuild whenever columns grow or were empty —
   // not only when the outlet is vacant (empty first paint already consumed
   // `_headerRowDefChanged` and can leave native `<thead>` at display:none).
   if (needRestamp || headerMissing) {
-    if ((this._headerRowDefs?.length ?? 0) > 0) {
+    if (headerDefs.length > 0) {
       this._headerRowDefChanged = true;
     }
-    if ((this._footerRowDefs?.length ?? 0) > 0) {
+    if (footerDefs.length > 0) {
       this._footerRowDefChanged = true;
     }
   }
   officialTable._render.call(this);
-  if (ready.length > 0 && (this._headerRowDefs?.length ?? 0) > 0) {
+  if (headerReady.length > 0 && headerDefs.length > 0) {
     this.updateStickyHeaderRowStyles?.();
   }
-  if (ready.length > 0 && (this._footerRowDefs?.length ?? 0) > 0) {
+  if (footerReady.length > 0 && footerDefs.length > 0) {
     this.updateStickyFooterRowStyles?.();
   }
 };
