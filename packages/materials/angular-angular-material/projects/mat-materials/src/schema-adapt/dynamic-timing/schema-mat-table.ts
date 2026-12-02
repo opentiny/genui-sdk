@@ -61,8 +61,10 @@ const READY_COLUMNS_KEY = Symbol('genuiReadyColumnsKey');
 const STAMPED_TEMPLATES = Symbol('genuiStampedTemplates');
 /** Force clear+recreate stamps (skip TemplateRef-identity early return). */
 const FORCE_STAMP = Symbol('genuiForceStamp');
-/** After ready columns change / sparse cells, remount stamps across DoCheck frames so
- *  late matCellDef schema children (e.g. Text under position) can land. */
+/** After the cell TemplateRef list changes, remount for a bounded number of frames so
+ *  schema children that land on the next ticks are picked up. Empty cell text is not a
+ *  reason to keep remounting — a chip or a still-streaming Text node stays empty and
+ *  would otherwise reset this budget on every CD. */
 const STAMP_SETTLE_FRAMES = Symbol('genuiStampSettleFrames');
 const STAMP_SETTLE_BUDGET = 64;
 const ROW_HOST_SELECTOR = [
@@ -211,41 +213,6 @@ function stampedTemplatesMatch(
   return true;
 }
 
-function viewLooksEmpty(view: EmbeddedViewRef<object>): boolean {
-  for (const node of view.rootNodes) {
-    if (!node) {
-      continue;
-    }
-    if (node.nodeType === Node.TEXT_NODE && (node.textContent ?? '').trim()) {
-      return false;
-    }
-    if (node.nodeType === Node.ELEMENT_NODE) {
-      const el = node as HTMLElement;
-      if ((el.innerText ?? '').trim() || el.querySelector('img,svg,input,button,a')) {
-        return false;
-      }
-    }
-  }
-  return true;
-}
-
-function outletHasSparseStamps(cellOutlet: CellOutletHost | null): boolean {
-  if (!cellOutlet) {
-    return true;
-  }
-  const vc = cellOutlet._viewContainer;
-  if (!vc.length) {
-    return true;
-  }
-  for (let i = 0; i < vc.length; i++) {
-    const view = vc.get(i) as EmbeddedViewRef<object> | null;
-    if (!view || viewLooksEmpty(view)) {
-      return true;
-    }
-  }
-  return false;
-}
-
 function stampCellsIntoOutlet(
   table: MatTableRenderHost & { [STAMP_SETTLE_FRAMES]?: number; [FORCE_STAMP]?: boolean },
   rowDef: unknown,
@@ -265,9 +232,8 @@ function stampCellsIntoOutlet(
   const vc = outlet._viewContainer;
   const force = !!table[FORCE_STAMP] || (table[STAMP_SETTLE_FRAMES] ?? 0) > 0;
   const templatesMatch = stampedTemplatesMatch(outlet, templates);
-  // Same TemplateRef identity + length can still be stale: column becomes "ready" as
-  // soon as matCellDef TemplateRef exists, while td/Text under it may still be streaming.
-  // Force/settle always remount; otherwise skip when refs match.
+  // Same TemplateRef list: the embedded view's schema bindings update on detectChanges.
+  // Remount only while a column-set change is still settling, and only for a fixed budget.
   if (!force && vc.length === templates.length && templatesMatch) {
     for (let i = 0; i < vc.length; i++) {
       (vc.get(i) as EmbeddedViewRef<object> | null)?.detectChanges();
@@ -310,29 +276,14 @@ type SchemaMatTableHost = MatTableRenderHost & {
 };
 
 /**
- * Remount cell stamps on every CD while settling. Settle is driven by DoCheck
- * (not only `_render`) so late Text under the last column still gets picked up
- * after ContentChildren stop dirtying the table.
+ * Drain a bounded remount budget after the column set changes. Do not refill it
+ * because a cell has no text yet — that never converges while a column is still streaming.
  */
 function schemaMatTableDoCheck(table: SchemaMatTableHost): void {
   const rowDef = table._rowDefs?.[0];
   const headerDef = table._headerRowDefs?.[0];
   if (!rowDef && !headerDef) {
     return;
-  }
-  const rowVc = table._rowOutlet?.viewContainer;
-  let sparse = false;
-  if (rowVc?.length && rowDef) {
-    for (let i = 0; i < rowVc.length; i++) {
-      const view = rowVc.get(i) as EmbeddedViewRef<object> | null;
-      if (outletHasSparseStamps(cellOutletForRowView(view))) {
-        sparse = true;
-        break;
-      }
-    }
-  }
-  if (sparse) {
-    table[STAMP_SETTLE_FRAMES] = Math.max(table[STAMP_SETTLE_FRAMES] ?? 0, STAMP_SETTLE_BUDGET);
   }
   if ((table[STAMP_SETTLE_FRAMES] ?? 0) <= 0) {
     return;
