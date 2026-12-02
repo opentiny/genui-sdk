@@ -14,7 +14,7 @@
     "start": "concurrently \"pnpm start:server\" \"pnpm start:app\"",
     "prebuild": "ng build --project genui-renderer",
     "build": "ng build --project renderer-use",
-    "prebuild:lib": "pnpm -F @opentiny/genui-sdk-core build && pnpm -F @opentiny/tiny-schema-renderer-ng build:lib && pnpm -F @opentiny/genui-sdk-materials-angular-opentiny-ng build",
+    "prebuild:lib": "pnpm -F @opentiny/genui-sdk-core build && pnpm -F @opentiny/tiny-schema-renderer-ng build:lib && pnpm -F @opentiny/genui-sdk-materials-angular-opentiny-ng build && pnpm -F @opentiny/genui-sdk-materials-angular-angular-material build",
     "build:lib": "ng build --project genui-renderer",
     "postbuild:lib": "vite build --config ./build-from-dist/vite.config.lib.ts",
     "prebuild:element": "pnpm build:lib",
