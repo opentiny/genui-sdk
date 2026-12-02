@@ -1789,7 +1789,7 @@ const snippets = [
               componentName: 'MatChip',
               props: { removable: true },
               children: [
-                'GenUI',
+                { componentName: 'Text', props: { text: 'GenUI' } },
                 {
                   componentName: 'MatIcon',
                   props: { matChipRemove: true },

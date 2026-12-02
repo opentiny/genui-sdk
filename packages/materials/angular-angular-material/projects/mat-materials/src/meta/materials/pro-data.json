@@ -1686,7 +1686,12 @@
                       "removable": true
                     },
                     "children": [
-                      "GenUI",
+                      {
+                        "componentName": "Text",
+                        "props": {
+                          "text": "GenUI"
+                        }
+                      },
                       {
                         "componentName": "MatIcon",
                         "props": {
