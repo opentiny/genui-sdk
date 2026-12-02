@@ -1268,7 +1268,7 @@ const components = [
     nameZh: '数据表格',
     icon: 'table',
     description:
-      'Material 数据表格。列：ng-container+matColumnDef（可 sticky/stickyEnd）+ NgTemplate 单元格；行：matHeaderRowDef/matRowDef/matFooterRowDef（可 *Sticky）与 matNoDataRow；也可用 MatTextColumn。',
+      'Material 数据表格。children 顺序：先 matHeaderRowDef/matRowDef/matFooterRowDef/matNoDataRow，再 ng-container+matColumnDef（可 sticky/stickyEnd）+ NgTemplate 单元格；也可用 MatTextColumn。',
     docUrl: 'https://material.angular.dev/components/table/overview',
     groupName: '数据展示',
     keywords: 'table,表格',
