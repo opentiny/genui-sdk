@@ -2,6 +2,7 @@ import { MatButtonToggle, MatButtonToggleGroup } from '@angular/material/button-
 import { MatFormField } from '@angular/material/form-field';
 import { MatRadioGroup } from '@angular/material/radio';
 import { MatSlider } from '@angular/material/slider';
+import { MatTabLink } from '@angular/material/tabs';
 import {
   MatFooterRow,
   MatFooterRowDef,
@@ -16,6 +17,7 @@ import { adoptStandaloneType } from './adopt-standalone-type';
 import { SchemaMatFormField } from './dynamic-crash/schema-mat-form-field';
 import { SchemaMatHeaderRowDef, SchemaMatFooterRowDef, SchemaMatRowDef } from './dynamic-crash/schema-mat-row-defs';
 import { SchemaMatSlider } from './dynamic-crash/schema-mat-slider';
+import { SchemaMatTabLink } from './dynamic-crash/schema-mat-tab-link';
 import { SchemaMatTextColumn } from './dynamic-crash/schema-mat-text-column';
 import { SchemaMatButtonToggle } from './dynamic-timing/schema-mat-button-toggle';
 import { SchemaMatButtonToggleGroup } from './dynamic-timing/schema-mat-button-toggle-group';
@@ -42,6 +44,7 @@ adoptStandaloneType(SchemaMatHeaderRow, MatHeaderRow);
 adoptStandaloneType(SchemaMatRow, MatRow);
 adoptStandaloneType(SchemaMatFooterRow, MatFooterRow);
 adoptStandaloneType(SchemaMatTextColumn, MatTextColumn);
+adoptStandaloneType(SchemaMatTabLink, MatTabLink);
 adoptStandaloneType(SchemaMatHeaderRowDef, MatHeaderRowDef);
 adoptStandaloneType(SchemaMatRowDef, MatRowDef);
 adoptStandaloneType(SchemaMatFooterRowDef, MatFooterRowDef);

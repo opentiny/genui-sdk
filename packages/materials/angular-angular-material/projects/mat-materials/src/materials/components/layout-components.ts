@@ -1,3 +1,4 @@
+import '../../schema-adapt/register-schema-types';
 import { Type } from '@angular/core';
 import { MatAutocomplete } from '@angular/material/autocomplete';
 import {
@@ -17,10 +18,11 @@ import {
 } from '@angular/material/list';
 import { MatSidenav, MatSidenavContainer, MatSidenavContent } from '@angular/material/sidenav';
 import { MatStep, MatStepper } from '@angular/material/stepper';
-import { MatTab, MatTabGroup, MatTabLink, MatTabNav, MatTabNavPanel } from '@angular/material/tabs';
+import { MatTab, MatTabGroup, MatTabNav, MatTabNavPanel } from '@angular/material/tabs';
 import { MatTimepicker, MatTimepickerToggle } from '@angular/material/timepicker';
 import { MatToolbar } from '@angular/material/toolbar';
-import { matNativeElementComponentFactory } from '../native-element';
+import { SchemaMatTabLink } from '../../schema-adapt/dynamic-crash/schema-mat-tab-link';
+import { matNativeElementComponentFactory, preferElementAttributeHost } from '../native-element';
 
 /** plus：布局壳 + 导航 + 表单增强（Datepicker / Autocomplete / Stepper） */
 export const layoutComponents: Record<string, Type<any>> = {
@@ -45,7 +47,7 @@ export const layoutComponents: Record<string, Type<any>> = {
   MatTabs: MatTabGroup,
   MatTab,
   MatTabNav,
-  MatTabLink,
+  MatTabLink: preferElementAttributeHost(SchemaMatTabLink, 'a', 'mat-tab-link'),
   MatTabNavPanel,
   MatAutocomplete,
   MatDatepicker,

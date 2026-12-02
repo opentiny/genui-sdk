@@ -53,3 +53,21 @@ export function preferNativeHtmlTableHost<T>(component: Type<T>): Type<T> {
   (component as Type<T> & { ɵcmp: unknown }).ɵcmp = cmp;
   return component;
 }
+
+/**
+ * Attribute-only selectors make `createComponent` use `<div>` (`selectors[0][0]` is empty).
+ * Clone ɵcmp and set `element[attr]` so the host is that element. Call after adoptStandaloneType.
+ * Does not change the official def.
+ */
+export function preferElementAttributeHost<T>(component: Type<T>, element: string, attr: string): Type<T> {
+  const typed = component as Type<T> & { ɵcmp?: { selectors?: unknown; type?: unknown } };
+  const def = typed.ɵcmp;
+  if (!def) {
+    return component;
+  }
+  const cmp = Object.create(def);
+  cmp.selectors = [[element, attr, '']];
+  cmp.type = component;
+  typed.ɵcmp = cmp;
+  return component;
+}

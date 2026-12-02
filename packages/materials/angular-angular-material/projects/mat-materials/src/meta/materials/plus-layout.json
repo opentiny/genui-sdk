@@ -2520,7 +2520,7 @@
           },
           "component": "MatTabLink",
           "icon": "tab-link",
-          "description": "标签导航栏中的单个链接",
+          "description": "标签导航栏中的链接。宿主是 a[mat-tab-link]，href 才能导航",
           "doc_url": "https://material.angular.dev/components/tabs/overview",
           "screenshot": "",
           "tags": "tabs,导航",
@@ -2575,6 +2575,27 @@
                   "zh_CN": "基础属性"
                 },
                 "content": [
+                  {
+                    "property": "href",
+                    "label": {
+                      "text": {
+                        "zh_CN": "链接"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "导航地址。宿主为 <a>，作为原生属性写入"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "string",
+                    "widget": {
+                      "component": "InputConfigurator",
+                      "props": {}
+                    }
+                  },
                   {
                     "property": "active",
                     "label": {
