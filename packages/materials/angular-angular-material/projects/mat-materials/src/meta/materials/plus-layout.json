@@ -627,16 +627,16 @@
                       }
                     },
                     "description": {
-                      "zh_CN": "行高（可用数字或比例字符串如 1:1）"
+                      "zh_CN": "数字表示像素（如 100），比例用字符串（如 1:1），也可用 fit"
                     },
                     "required": false,
                     "readOnly": false,
                     "disabled": false,
                     "cols": 12,
                     "labelPosition": "left",
-                    "type": "number",
+                    "type": "number | string",
                     "widget": {
-                      "component": "NumberConfigurator",
+                      "component": "InputConfigurator",
                       "props": {}
                     },
                     "defaultValue": 100

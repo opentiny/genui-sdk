@@ -704,7 +704,12 @@ const components = [
     isLayout: true,
     properties: [
       numProp('cols', '列数', '网格列数', { defaultValue: 2 }),
-      numProp('rowHeight', '行高', '行高（可用数字或比例字符串如 1:1）', { defaultValue: 100 }),
+      {
+        ...strProp('rowHeight', '行高', '数字表示像素（如 100），比例用字符串（如 1:1），也可用 fit', {
+          defaultValue: 100,
+        }),
+        type: 'number | string',
+      },
       numProp('gutterSize', '间距', '格子间距（px）'),
     ],
     slots: defaultSlot('网格内容', '放置多个 MatGridTile'),
