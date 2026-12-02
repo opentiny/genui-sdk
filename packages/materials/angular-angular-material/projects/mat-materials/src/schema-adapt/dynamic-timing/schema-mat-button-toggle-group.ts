@@ -7,7 +7,10 @@ import { MatButtonToggleGroup } from '@angular/material/button-toggle';
  * `_syncButtonToggle(..., false)`（checked setter、ngOnDestroy）会把还该选中的项摘掉。
  * 勾选 UI 读 `_isSelected`，CSS 对 `.mat-button-toggle-checked` 做 width 动画，所以会闪。
  *
- * 空列表时官方还会 valueChange.emit(undefined) 写回 ngModel。
+ * 用户点击只补 `valueChange`（官方 `_emitChangeEvent` 不发它，`[(value)]` 不更新）。
+ * `_onTouched` 留给 `_onButtonClick`，这里再调会一次点击触发两次。
+ * `undefined` 表示模型还没写过；toggle 已在场时 `null` / `''` 表示清空。
+ * 值还是 `null` / `undefined` / `''` 的 toggle 先不摘勾，具体值对不上模型时再摘。
  *
  * DI：adoptStandaloneType 把官方 token alias 到本类。
  * @Directive 仅满足 NG2007；selector/providers 由 adoptStandaloneType 换成官方 ɵdir。
@@ -18,10 +21,8 @@ import { MatButtonToggleGroup } from '@angular/material/button-toggle';
 })
 export class SchemaMatButtonToggleGroup extends MatButtonToggleGroup {
   override writeValue(value: any): void {
-    if (sameToggleValue(getMatButtonToggleRawValue(this), value)) {
-      if (selectionAlreadyMatches(this, value)) {
-        return;
-      }
+    if (sameToggleValue(getMatButtonToggleRawValue(this), value) && selectionAlreadyMatches(this, value)) {
+      return;
     }
     (this as any)._rawValue = value;
     applyMatButtonToggleSelection(this, value);
@@ -76,6 +77,9 @@ Object.defineProperty(SchemaMatButtonToggleGroup.prototype, 'value', {
   const model = (this as any)._selectionModel;
   const selected = !!model?.isSelected?.(toggle);
   if (!!select === selected && !!toggle._checked === !!select) {
+    if (isUserInput) {
+      emitUserToggleChange(this, toggle);
+    }
     return;
   }
   if (!this.multiple && select && this.selected && this.selected !== toggle) {
@@ -94,10 +98,19 @@ Object.defineProperty(SchemaMatButtonToggleGroup.prototype, 'value', {
   }
   toggle._changeDetectorRef?.markForCheck?.();
   if (isUserInput) {
-    (this as any)._emitChangeEvent?.(toggle);
-    (this as any)._onTouched?.();
+    emitUserToggleChange(this, toggle);
+  }
+  if (!this.multiple) {
+    syncRovingTabIndex(this);
   }
 };
+
+function emitUserToggleChange(group: any, toggle: any): void {
+  group._emitChangeEvent?.(toggle);
+  const next = group.value;
+  group.__genuiAppliedRaw = snapshotRaw(next);
+  group.valueChange?.emit?.(next);
+}
 
 function shouldKeepToggleSelected(group: any, toggle: { value?: unknown }): boolean {
   const raw = getMatButtonToggleRawValue(group);
@@ -111,13 +124,14 @@ function shouldKeepToggleSelected(group: any, toggle: { value?: unknown }): bool
 }
 
 function sameToggleValue(a: unknown, b: unknown): boolean {
-  if (Object.is(a, b)) {
-    return true;
-  }
   if (Array.isArray(a) && Array.isArray(b)) {
     return a.length === b.length && a.every((item, i) => Object.is(item, b[i]));
   }
-  return false;
+  return Object.is(a, b);
+}
+
+function snapshotRaw(raw: unknown): unknown {
+  return Array.isArray(raw) ? raw.slice() : raw;
 }
 
 function getMatButtonToggleRawValue(group: any): unknown {
@@ -130,14 +144,61 @@ function getMatButtonToggleRawValue(group: any): unknown {
   return group.value;
 }
 
+/** `undefined` means the model has not been written. `null` and `''` clear once toggles exist. */
 function wantedValues(group: any, raw: unknown): Set<unknown> | null {
-  if (raw === undefined || raw === null || raw === '') {
+  if (raw === undefined) {
     return null;
+  }
+  if (raw === null || raw === '') {
+    return new Set();
   }
   if (group.multiple) {
     return new Set(Array.isArray(raw) ? raw : []);
   }
   return new Set([raw]);
+}
+
+function valueStillStreaming(value: unknown): boolean {
+  return value === undefined || value === null || value === '';
+}
+
+function eachToggle(list: any, fn: (toggle: any) => void): void {
+  if (typeof list.forEach === 'function') {
+    list.forEach(fn);
+    return;
+  }
+  Array.from(list).forEach(fn);
+}
+
+/** Single-select roving tabindex: the selected enabled toggle is 0, otherwise the first enabled one. */
+function syncRovingTabIndex(group: any): void {
+  if (group.multiple) {
+    return;
+  }
+  const list = group?._buttonToggles;
+  if (!list?.length) {
+    return;
+  }
+  let selectedEnabled: any = null;
+  let firstEnabled: any = null;
+  eachToggle(list, (toggle) => {
+    if (toggle.disabled) {
+      return;
+    }
+    if (!firstEnabled) {
+      firstEnabled = toggle;
+    }
+    if (group._selectionModel?.isSelected?.(toggle)) {
+      selectedEnabled = toggle;
+    }
+  });
+  const focusable = selectedEnabled ?? firstEnabled;
+  eachToggle(list, (toggle) => {
+    const next = toggle === focusable ? 0 : -1;
+    if (toggle.tabIndex !== next) {
+      toggle.tabIndex = next;
+    }
+  });
 }
 
 /** Patch selection in place. Never clear-all — the checkmark binds to `_isSelected`. */
@@ -151,37 +212,55 @@ function applyMatButtonToggleSelection(group: any, raw: unknown): void {
     return;
   }
   if (selectionAlreadyMatches(group, raw)) {
-    group.__genuiAppliedRaw = raw;
+    group.__genuiAppliedRaw = snapshotRaw(raw);
+    syncRovingTabIndex(group);
     return;
   }
-  const rawChanged = !sameToggleValue(group.__genuiAppliedRaw, raw);
   const model = group._selectionModel;
-  const apply = (toggle: any) => {
-    const next = wanted.has(toggle.value);
-    const selected = !!model?.isSelected?.(toggle);
-    if (next) {
-      toggle._checked = true;
-    }
-    if (!model) {
+  const seen = new Set<unknown>();
+  eachToggle(list, (toggle) => {
+    if (leaveStreamingToggle(wanted, toggle)) {
       return;
     }
-    if (next && !selected) {
-      model.select(toggle);
+    const next = isDesiredToggle(group, wanted, toggle, seen);
+    const selected = !!model?.isSelected?.(toggle);
+    if (next) {
+      if (toggle._checked === true && selected) {
+        return;
+      }
+      toggle._checked = true;
+      if (model && !selected) {
+        model.select(toggle);
+      }
       toggle._changeDetectorRef?.markForCheck?.();
-    } else if (!next && selected && rawChanged) {
-      // Group value actually moved. If raw is unchanged, a child `value` that is
-      // still streaming may temporarily miss `wanted` — do not drop the check.
-      toggle._checked = false;
-      model.deselect(toggle);
-      toggle._changeDetectorRef?.markForCheck?.();
+      return;
     }
-  };
-  if (typeof list.forEach === 'function') {
-    list.forEach(apply);
-  } else {
-    Array.from(list).forEach(apply);
+    if (toggle._checked === false && !selected) {
+      return;
+    }
+    toggle._checked = false;
+    model?.deselect?.(toggle);
+    toggle._changeDetectorRef?.markForCheck?.();
+  });
+  group.__genuiAppliedRaw = snapshotRaw(raw);
+  syncRovingTabIndex(group);
+}
+
+/** Model wants a concrete value, but this toggle's own value has not arrived yet. */
+function leaveStreamingToggle(wanted: Set<unknown>, toggle: any): boolean {
+  return wanted.size > 0 && valueStillStreaming(toggle.value) && !wanted.has(toggle.value);
+}
+
+/** Single mode keeps the first toggle for a value. Later duplicates are cleared. */
+function isDesiredToggle(group: any, wanted: Set<unknown>, toggle: any, seen: Set<unknown>): boolean {
+  if (!wanted.has(toggle.value)) {
+    return false;
   }
-  group.__genuiAppliedRaw = raw;
+  if (group.multiple || !seen.has(toggle.value)) {
+    seen.add(toggle.value);
+    return true;
+  }
+  return false;
 }
 
 function selectionAlreadyMatches(group: any, raw: unknown): boolean {
@@ -191,18 +270,17 @@ function selectionAlreadyMatches(group: any, raw: unknown): boolean {
     return false;
   }
   const model = group._selectionModel;
+  const seen = new Set<unknown>();
   let matches = true;
-  const check = (toggle: any) => {
-    const next = wanted.has(toggle.value);
+  eachToggle(list, (toggle) => {
+    if (leaveStreamingToggle(wanted, toggle)) {
+      return;
+    }
+    const next = isDesiredToggle(group, wanted, toggle, seen);
     const selected = !!model?.isSelected?.(toggle);
-    if (toggle._checked !== next || selected !== next) {
+    if (!!toggle._checked !== next || selected !== next) {
       matches = false;
     }
-  };
-  if (typeof list.forEach === 'function') {
-    list.forEach(check);
-  } else {
-    Array.from(list).forEach(check);
-  }
+  });
   return matches;
 }
