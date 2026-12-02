@@ -4407,6 +4407,146 @@
           "id": 71,
           "version": "20.2.14",
           "name": {
+            "zh_CN": "表头单元格"
+          },
+          "component": "MatHeaderCell",
+          "icon": "table-cell",
+          "description": "表头单元格宿主（th + matHeaderCell），放在 matHeaderCellDef 的 NgTemplate 内",
+          "doc_url": "https://material.angular.dev/components/table/overview",
+          "screenshot": "",
+          "tags": "table,数据",
+          "keywords": "header-cell,表头",
+          "dev_mode": "proCode",
+          "npm": {
+            "package": "@angular/material",
+            "exportName": "MatHeaderCell",
+            "destructuring": false
+          },
+          "group": "数据展示",
+          "category": "angular-material",
+          "configure": {
+            "loop": true,
+            "condition": true,
+            "styles": true,
+            "isContainer": true,
+            "isModal": false,
+            "isPopper": false,
+            "nestingRule": {
+              "childWhitelist": "",
+              "parentWhitelist": "",
+              "descendantBlacklist": "",
+              "ancestorWhitelist": ""
+            },
+            "isNullNode": false,
+            "isLayout": false,
+            "rootSelector": "",
+            "shortcuts": {
+              "properties": []
+            },
+            "contextMenu": {
+              "actions": [
+                "copy",
+                "remove",
+                "insert",
+                "updateAttr",
+                "bindEvent",
+                "createBlock"
+              ],
+              "disable": []
+            },
+            "invalidity": [],
+            "clickCapture": true,
+            "framework": "Angular"
+          },
+          "schema": {
+            "properties": [],
+            "events": {},
+            "slots": {
+              "default": {
+                "label": {
+                  "zh_CN": "单元格内容"
+                },
+                "description": {
+                  "zh_CN": "表头文案"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 72,
+          "version": "20.2.14",
+          "name": {
+            "zh_CN": "数据单元格"
+          },
+          "component": "MatCell",
+          "icon": "table-cell",
+          "description": "数据单元格宿主（td + matCell），放在 matCellDef 的 NgTemplate 内",
+          "doc_url": "https://material.angular.dev/components/table/overview",
+          "screenshot": "",
+          "tags": "table,数据",
+          "keywords": "cell,单元格",
+          "dev_mode": "proCode",
+          "npm": {
+            "package": "@angular/material",
+            "exportName": "MatCell",
+            "destructuring": false
+          },
+          "group": "数据展示",
+          "category": "angular-material",
+          "configure": {
+            "loop": true,
+            "condition": true,
+            "styles": true,
+            "isContainer": true,
+            "isModal": false,
+            "isPopper": false,
+            "nestingRule": {
+              "childWhitelist": "",
+              "parentWhitelist": "",
+              "descendantBlacklist": "",
+              "ancestorWhitelist": ""
+            },
+            "isNullNode": false,
+            "isLayout": false,
+            "rootSelector": "",
+            "shortcuts": {
+              "properties": []
+            },
+            "contextMenu": {
+              "actions": [
+                "copy",
+                "remove",
+                "insert",
+                "updateAttr",
+                "bindEvent",
+                "createBlock"
+              ],
+              "disable": []
+            },
+            "invalidity": [],
+            "clickCapture": true,
+            "framework": "Angular"
+          },
+          "schema": {
+            "properties": [],
+            "events": {},
+            "slots": {
+              "default": {
+                "label": {
+                  "zh_CN": "单元格内容"
+                },
+                "description": {
+                  "zh_CN": "单元格文案"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 73,
+          "version": "20.2.14",
+          "name": {
             "zh_CN": "表尾单元格"
           },
           "component": "MatFooterCell",
