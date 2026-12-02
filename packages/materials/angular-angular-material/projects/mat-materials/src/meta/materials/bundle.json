@@ -4197,7 +4197,7 @@
                       }
                     },
                     "description": {
-                      "zh_CN": "从行数据取值的字段名或访问器"
+                      "zh_CN": "直接取字段只设 name；dataAccessor 只接受函数"
                     },
                     "required": false,
                     "readOnly": false,
