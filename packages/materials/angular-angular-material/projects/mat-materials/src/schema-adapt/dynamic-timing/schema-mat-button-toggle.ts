@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { MatButtonToggle } from '@angular/material/button-toggle';
+import { reapplyMatButtonToggleSelection } from './schema-mat-button-toggle-group';
 
 /**
  * 原因：流式重建时官方 ngOnDestroy 会 `_syncButtonToggle(this, false)`。
@@ -14,6 +15,11 @@ import { MatButtonToggle } from '@angular/material/button-toggle';
   template: '',
 })
 export class SchemaMatButtonToggle extends MatButtonToggle {
+  override ngOnInit(): void {
+    installLateValueSetter(this);
+    super.ngOnInit();
+  }
+
   override ngOnDestroy(): void {
     const group = this.buttonToggleGroup as any;
     const raw = group?._rawValue !== undefined ? group._rawValue : group?._value;
@@ -33,4 +39,33 @@ export class SchemaMatButtonToggle extends MatButtonToggle {
     }
     super.ngOnDestroy();
   }
+}
+
+/**
+ * `value` 是官方类字段，第一次写入时组里的选择可能已经跑过，
+ * 而 `leaveStreamingToggle` 会跳过当时还没有具体值的按钮。
+ * 换成实例 setter 后，具体值晚到再让组按当前模型重选一次。
+ */
+function installLateValueSetter(toggle: SchemaMatButtonToggle): void {
+  const existing = Object.getOwnPropertyDescriptor(toggle, 'value');
+  if (existing?.set) {
+    return;
+  }
+  let stored = toggle.value;
+  Object.defineProperty(toggle, 'value', {
+    configurable: true,
+    enumerable: true,
+    get: () => stored,
+    set: (next: unknown) => {
+      if (Object.is(stored, next)) {
+        return;
+      }
+      stored = next;
+      const group = toggle.buttonToggleGroup;
+      if (!group || next === undefined || next === null || next === '') {
+        return;
+      }
+      reapplyMatButtonToggleSelection(group);
+    },
+  });
 }

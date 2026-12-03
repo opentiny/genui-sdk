@@ -144,6 +144,11 @@ function getMatButtonToggleRawValue(group: any): unknown {
   return group.value;
 }
 
+/** Re-run selection after a child toggle receives a concrete value. */
+export function reapplyMatButtonToggleSelection(group: MatButtonToggleGroup): void {
+  applyMatButtonToggleSelection(group, getMatButtonToggleRawValue(group));
+}
+
 /** `undefined` means the model has not been written. `null` and `''` clear once toggles exist. */
 function wantedValues(group: any, raw: unknown): Set<unknown> | null {
   if (raw === undefined) {
@@ -208,7 +213,9 @@ function applyMatButtonToggleSelection(group: any, raw: unknown): void {
     return;
   }
   const wanted = wantedValues(group, raw);
+  // `undefined` means the model has not been written. Still leave exactly one toggle tabbable.
   if (!wanted) {
+    syncRovingTabIndex(group);
     return;
   }
   if (selectionAlreadyMatches(group, raw)) {
