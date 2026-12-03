@@ -86,6 +86,8 @@ function isRowHostElement(node: Node | null | undefined): node is HTMLElement {
 }
 
 function findRenderedRowElement(viewRef: EmbeddedViewRef<object>): HTMLElement | null {
+  // Sibling rows share the outlet parent. The first row host under that parent
+  // belongs to another view, so a restamp would paint every row onto the first one.
   for (const node of viewRef.rootNodes) {
     if (isRowHostElement(node)) {
       return node;
@@ -94,14 +96,6 @@ function findRenderedRowElement(viewRef: EmbeddedViewRef<object>): HTMLElement |
       const nested = (node as HTMLElement).querySelector(ROW_HOST_SELECTOR);
       if (nested) {
         return nested as HTMLElement;
-      }
-    }
-  }
-  const parent = viewRef.rootNodes.find((n) => n?.parentNode)?.parentNode;
-  if (parent) {
-    for (const child of Array.from(parent.childNodes) as Node[]) {
-      if (isRowHostElement(child)) {
-        return child;
       }
     }
   }
