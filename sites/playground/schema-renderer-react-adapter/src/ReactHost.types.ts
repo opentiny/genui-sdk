@@ -1,10 +1,6 @@
 import type { IRendererProps } from '@opentiny/genui-sdk-react';
 
-/**
- * 运行时配置由 GenuiConfigProvider 消费：
- * - theme：物料运行时据此切换组件库主题（如 antd 明暗算法）。
- * - locale：物料运行时据此切换组件库语言（zh_CN / en_US 等）。
- */
+/** theme / locale 由 GenuiConfigProvider 透传给物料运行时，切换组件库主题与语言 */
 export type ReactHostContentProps = IRendererProps & {
   theme?: string;
   locale?: string;

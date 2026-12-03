@@ -114,11 +114,7 @@ const chatConfig = reactive(
 const modelData = ref([]);
 const modelFeatures = ref({});
 
-/**
- * 主题按框架独立记忆：物料运行时对未声明的主题 id 会回退到系统深浅色
- * （例如 Angular 的 purple 传给 antd 运行时会跟随系统变色），
- * 各框架卡片只跟随自己的主题，互不影响。
- */
+/** 主题按框架独立记忆：未声明的主题 id 会回退系统深浅色（如 purple 传给 antd 会跟随系统变色），各框架互不影响 */
 const themeByFramework = reactive({
   Vue: resolveSupportedTheme(
     cacheThemeByFramework?.Vue ?? cacheTheme,
@@ -143,6 +139,9 @@ const setTheme = (value) => {
     themeByFramework[framework.value] = value;
   }
 };
+
+/** 聊天区跟随激活框架的主题；purple 不被 TinyVue/EP 认识，映射为 light 防止回退系统深浅色 */
+const chatAreaTheme = computed(() => (theme.value === 'purple' ? 'light' : theme.value));
 
 let latestModelFeaturesRequest = 0;
 
@@ -287,7 +286,7 @@ watch(chat, (instance) => {
     );
     instance.setResponseHandlers(newResponseHandlers);
 
-    // 卡片渲染器只读取所属技术栈的主题：切 Angular 主题不会影响 React / Vue 卡片，反之亦然
+    // 卡片渲染器只读取所属技术栈的主题，各框架互不影响
     instance.setMessageRenderer('schema-card-angular', getMessageRendererAngular(instance, () => themeByFramework.Angular));
     instance.setMessageRenderer('schema-card-react', getMessageRendererReact(instance, () => themeByFramework.React));
   }
@@ -331,6 +330,7 @@ const playgroundContext = {
   setFramework,
   theme,
   themeByFramework,
+  chatAreaTheme,
   url,
   messages,
   roles,

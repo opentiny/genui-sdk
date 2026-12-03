@@ -32,10 +32,7 @@ const componentLibModel = computed({
   set: (val) => setComponentLib(val),
 });
 
-// 切换框架 / 组件库后，若当前主题不被新技术栈支持，回退到默认主题，避免缓存残留
-// （如 Vue 的 lite + Angular）导致没有主题卡片被选中。
-// 主题按框架独立记忆，prop 在父级重渲染后才指向新框架的主题，
-// 因此回调必须 post 到渲染之后执行，否则会用旧框架的主题误判并覆盖新框架的记忆值。
+// 切换框架/组件库后把不被支持的主题收敛到默认主题；flush: 'post' 确保读到的是新框架的 prop，避免旧值覆盖记忆
 watch(
   () => [framework.value, componentLib.value],
   () => {

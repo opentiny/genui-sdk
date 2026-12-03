@@ -43,14 +43,13 @@ const resolveStyleVars = (theme) => {
 };
 
 const themeStyleVars = computed(() => resolveStyleVars(props.theme));
-// 跟随系统：同一骨架沿对角线一分为二，浅色在上、深色在下，表达「随系统在明暗之间切换」
 const autoLightStyleVars = computed(() => resolveStyleVars('light'));
 const autoDarkStyleVars = computed(() => resolveStyleVars('dark'));
 const isAutoTheme = computed(() => props.theme === 'auto');
 </script>
 
 <template>
-  <!-- 跟随系统：两层同布局骨架沿对角线切割，无需图片即可表达 auto 语义 -->
+  <!-- 跟随系统：两层骨架沿对角线对半切，浅色在上、深色在下 -->
   <div v-if="isAutoTheme" class="theme-card__preview theme-card__preview--auto">
     <div class="theme-card__preview-half theme-card__preview-half--light" :style="autoLightStyleVars">
       <ThemePreviewContent />

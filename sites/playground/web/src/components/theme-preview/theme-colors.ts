@@ -47,10 +47,7 @@ export const THEME_PREVIEW_COLOR_PRESETS = {
     senderBorder: '#333333',
     senderBg: '#191919',
   },
-  /**
-   * TinyNG 品牌紫（@opentiny/ng-themes theme-purple.css）：
-   * 表面保持白色，品牌色换成紫（brand-6 #a97af8；浅紫 brand-1/2/3 = #f5f0ff / #e7d9ff / #d8c2ff）
-   */
+  /** TinyNG 品牌紫（theme-purple.css）：表面保持白色，品牌色换紫（brand-6 #a97af8） */
   purple: {
     previewBorder: '#e0d5fb',
     previewBg: '#ffffff',

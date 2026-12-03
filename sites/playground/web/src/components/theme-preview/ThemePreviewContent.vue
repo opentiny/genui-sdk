@@ -1,6 +1,6 @@
 <template>
   <div class="theme-card__preview-window">
-    <!-- 顶部栏：左上角三个页面按钮 + 右侧用户/操作位，还原真实演练场顶栏 -->
+    <!-- 顶部栏：左上角三个页面按钮 + 右侧操作位 -->
     <div class="theme-card__preview-topbar">
       <div class="theme-card__preview-nav">
         <span class="theme-card__preview-nav-btn"></span>
@@ -60,7 +60,6 @@
   gap: 4px;
 }
 
-/* 红黄绿窗口按钮：跨明暗主题均可读，避免白底白钮“隐形” */
 .theme-card__preview-nav-btn {
   width: 7px;
   height: 7px;

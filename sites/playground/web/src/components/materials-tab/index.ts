@@ -8,7 +8,6 @@ export {
   getThemeOptions,
   resolveSupportedTheme,
   ELEMENT_PLUS_THEME_OPTIONS,
-  MATERIAL_THEME_COLOR_MAP,
   componentLibOptionsByFramework,
   defaultComponentLib,
   useMaterialsConfig,

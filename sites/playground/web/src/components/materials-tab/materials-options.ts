@@ -1,4 +1,3 @@
-import { THEME_PREVIEW_COLOR_PRESETS } from '../theme-preview';
 import { ref, readonly, type Ref } from 'vue';
 import { PlaygroundMode } from '../../constants';
 
@@ -60,11 +59,7 @@ export function getThemeOptions(framework: string, componentLib: string) {
   return MATERIAL_THEME_OPTIONS;
 }
 
-/**
- * 主题按框架独立记忆（React 的 dark 不会串到 Angular 卡片上），
- * 但物料运行时对未声明的主题 id 会回退到系统深浅色，因此任何写入状态前
- * 都要先收敛到该技术栈支持的主题集合。
- */
+/** 未声明的主题 id 会被运行时回退到系统深浅色，写入状态前先收敛到该技术栈支持的主题集合 */
 export function resolveSupportedTheme(
   theme: string | undefined,
   framework: string,
@@ -73,12 +68,6 @@ export function resolveSupportedTheme(
   const options = getThemeOptions(framework, componentLib);
   return options.some((item) => item.value === theme) ? (theme as string) : options[0].value;
 }
-
-export const MATERIAL_THEME_COLOR_MAP = {
-  light: THEME_PREVIEW_COLOR_PRESETS.light,
-  dark: THEME_PREVIEW_COLOR_PRESETS.dark,
-  lite: THEME_PREVIEW_COLOR_PRESETS.lite,
-};
 
 export const defaultComponentLib = {
   Vue: 'TinyVue',
