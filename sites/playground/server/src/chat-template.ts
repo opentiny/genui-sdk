@@ -185,13 +185,20 @@ export const createChatTemplate = () => {
     const openApiBuiltTools = await buildOpenApiTools(openApiTools);
     const tools = { ...openApiBuiltTools, ...mcp.tools };
 
-    const systemPrompt = `${genPlaygroundPrompt(framework, { promptVariant, componentLib }, tgCustomConfig)}
-      ${body.templateSchema ? generateJsonPatchPrompt() : ''}
-      ${specificPrompt}
-      ${customSystemPrompt}`;
+    const promptMode = body.templateSchema ? 'builder' : 'generate';
+    const systemPrompt = [
+      genPlaygroundPrompt(framework, { promptVariant, componentLib }, tgCustomConfig, {
+        mode: promptMode,
+        builder: { validationLevel: 'strict' },
+      }),
+      specificPrompt,
+      customSystemPrompt,
+    ]
+      .filter(Boolean)
+      .join('\n\n');
 
     const messages = normalizeMessagesForAiSdk(body.messages);
-    if (body.templateSchema) {
+    if (promptMode === 'builder') {
       appendSchemaContext(messages, body.templateSchema);
     }
 
