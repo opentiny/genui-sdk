@@ -1017,7 +1017,7 @@ const components = [
     component: 'MatDatepicker',
     nameZh: '日期选择器',
     icon: 'datepicker',
-    description: '日期选择弹出层；input 通过 matDatepicker 绑定本组件实例，宿主需 provideNativeDateAdapter',
+    description: '日期选择弹出层。放在 MatFormField 内，用 ref 暴露实例；input 的 matDatepicker 和 MatDatepickerToggle 的 for 都绑定这个 ref。toggle 必须 matIconSuffix: true，图标才在输入框行末。宿主需 provideNativeDateAdapter',
     docUrl: 'https://material.angular.dev/components/datepicker/overview',
     groupName: '表单组件',
     keywords: 'datepicker,日期',
@@ -1045,13 +1045,14 @@ const components = [
     component: 'MatDatepickerToggle',
     nameZh: '日期选择开关',
     icon: 'datepicker-toggle',
-    description: '打开日期选择器的图标按钮，for 绑定 MatDatepicker 实例',
+    description: '打开日期选择器的图标按钮。放在 MatFormField 内必须 matIconSuffix: true，图标才在输入框行末；for 绑定 MatDatepicker 的 ref',
     docUrl: 'https://material.angular.dev/components/datepicker/overview',
     groupName: '表单组件',
     keywords: 'datepicker-toggle,日期开关',
     tags: 'datepicker,表单',
     properties: [
-      strProp('for', '关联选择器', 'MatDatepicker 实例（常用 ref / JSExpression）'),
+      strProp('for', '关联选择器', 'MatDatepicker 实例，与 input 的 matDatepicker 用同一个 ref'),
+      boolProp('matIconSuffix', '行末图标', '放在 MatFormField 内必须为 true，图标才在输入框行末', { defaultValue: true }),
       boolProp('disabled', '禁用', '是否禁用'),
     ],
   }),
@@ -1059,7 +1060,7 @@ const components = [
     component: 'MatTimepicker',
     nameZh: '时间选择器',
     icon: 'timepicker',
-    description: '时间选择弹出层；input 通过 matTimepicker 绑定本组件实例',
+    description: '时间选择弹出层。放在 MatFormField 内，用 ref 暴露实例；input 的 matTimepicker 和 MatTimepickerToggle 的 for 都绑定这个 ref。toggle 必须 matIconSuffix: true，图标才在输入框行末',
     docUrl: 'https://material.angular.dev/components/timepicker/overview',
     groupName: '表单组件',
     keywords: 'timepicker,时间',
@@ -1072,13 +1073,14 @@ const components = [
     component: 'MatTimepickerToggle',
     nameZh: '时间选择开关',
     icon: 'timepicker-toggle',
-    description: '打开时间选择器的图标按钮，for 绑定 MatTimepicker 实例',
+    description: '打开时间选择器的图标按钮。放在 MatFormField 内必须 matIconSuffix: true，图标才在输入框行末；for 绑定 MatTimepicker 的 ref',
     docUrl: 'https://material.angular.dev/components/timepicker/overview',
     groupName: '表单组件',
     keywords: 'timepicker-toggle,时间开关',
     tags: 'timepicker,表单',
     properties: [
-      strProp('for', '关联选择器', 'MatTimepicker 实例（常用 ref / JSExpression）'),
+      strProp('for', '关联选择器', 'MatTimepicker 实例，与 input 的 matTimepicker 用同一个 ref'),
+      boolProp('matIconSuffix', '行末图标', '放在 MatFormField 内必须为 true，图标才在输入框行末', { defaultValue: true }),
       boolProp('disabled', '禁用', '是否禁用'),
     ],
   }),
@@ -1704,6 +1706,76 @@ const snippets = [
           ],
         },
       },
+      {
+        name: { zh_CN: '日期选择' },
+        icon: 'datepicker',
+        screenshot: '',
+        snippetName: 'MatDatepicker',
+        schema: {
+          componentName: 'MatFormField',
+          props: { appearance: 'outline' },
+          children: [
+            { componentName: 'MatLabel', props: {}, children: '日期' },
+            {
+              componentName: 'input',
+              props: {
+                matInput: true,
+                matDatepicker: { type: 'JSExpression', value: 'this.refs.picker' },
+                ngModel: { type: 'JSExpression', model: true, value: 'this.state.date' },
+              },
+              directives: [{ directiveName: 'ngModel' }, { directiveName: 'matInput' }],
+            },
+            {
+              componentName: 'MatDatepickerToggle',
+              props: {
+                matIconSuffix: true,
+                for: { type: 'JSExpression', value: 'this.refs.picker' },
+              },
+            },
+            {
+              componentName: 'MatDatepicker',
+              props: {
+                ref: { type: 'JSExpression', value: 'this.refs.picker' },
+              },
+            },
+          ],
+        },
+      },
+      {
+        name: { zh_CN: '时间选择' },
+        icon: 'timepicker',
+        screenshot: '',
+        snippetName: 'MatTimepicker',
+        schema: {
+          componentName: 'MatFormField',
+          props: { appearance: 'outline' },
+          children: [
+            { componentName: 'MatLabel', props: {}, children: '时间' },
+            {
+              componentName: 'input',
+              props: {
+                matInput: true,
+                matTimepicker: { type: 'JSExpression', value: 'this.refs.clock' },
+                ngModel: { type: 'JSExpression', model: true, value: 'this.state.time' },
+              },
+              directives: [{ directiveName: 'ngModel' }, { directiveName: 'matInput' }],
+            },
+            {
+              componentName: 'MatTimepickerToggle',
+              props: {
+                matIconSuffix: true,
+                for: { type: 'JSExpression', value: 'this.refs.clock' },
+              },
+            },
+            {
+              componentName: 'MatTimepicker',
+              props: {
+                ref: { type: 'JSExpression', value: 'this.refs.clock' },
+              },
+            },
+          ],
+        },
+      },
     ],
   },
   {
@@ -1974,6 +2046,14 @@ const cardSnippets = {
   children: snippets.find((g) => g.group === 'layout')?.children.filter((c) => c.snippetName === 'MatCard') ?? [],
 };
 
+const dateTimeSnippets = {
+  group: 'form',
+  label: { zh_CN: '表单组件' },
+  children: snippets.find((g) => g.group === 'form')?.children.filter((c) =>
+    c.snippetName === 'MatDatepicker' || c.snippetName === 'MatTimepicker',
+  ) ?? [],
+};
+
 const tableSnippets = {
   group: 'data-display',
   label: { zh_CN: '数据展示' },
@@ -1998,7 +2078,10 @@ const outputs = [
     file: 'plus-layout.json',
     bundle: makeBundle(
       pickComponents(PLUS_LAYOUT_COMPONENTS),
-      pickSnippetGroups(['layout', 'navigation']),
+      [
+        ...pickSnippetGroups(['layout', 'navigation']),
+        ...(dateTimeSnippets.children.length ? [dateTimeSnippets] : []),
+      ],
     ),
   },
   {
