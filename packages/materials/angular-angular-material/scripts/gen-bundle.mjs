@@ -1303,7 +1303,10 @@ const components = [
     properties: [
       strProp('name', '列名', '列标识，对应 displayedColumns'),
       strProp('headerText', '表头文案', '表头显示文本'),
-      strProp('dataAccessor', '取值', '直接取字段只设 name；dataAccessor 只接受函数'),
+      strProp('dataAccessor', '取值', '直接取字段只设 name；dataAccessor 只接受函数 (data, name) => 显示文本', {
+        type: 'function',
+        widget: 'CodeConfigurator',
+      }),
     ],
   }),
   componentEntry({

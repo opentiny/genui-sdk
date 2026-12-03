@@ -22,6 +22,6 @@ export const proMaterialsMeta: IMaterialsMeta = {
   materials: metaMaterials,
   wrapperComponent: 'MatCard',
   whiteList: proWhiteList,
-  examples: filterExamples(['form', 'info', 'grid', 'tabs', 'pagination', 'page', 'tree']),
+  examples: filterExamples(['form', 'info', 'grid', 'tabs', 'pagination', 'page', 'tree', 'table']),
   rules: [],
 };

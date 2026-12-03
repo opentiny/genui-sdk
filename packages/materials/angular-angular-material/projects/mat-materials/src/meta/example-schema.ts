@@ -7,6 +7,7 @@ import tabsSchema from './examples/tabs.json';
 import paginationSchema from './examples/pagination.json';
 import pageSchema from './examples/page.json';
 import treeSchema from './examples/tree.json';
+import tableSchema from './examples/table.json';
 
 export const examples = [
   { id: 'form', name: '双向绑定的表单', schema: formSchema },
@@ -17,4 +18,5 @@ export const examples = [
   { id: 'pagination', name: '分页列表', schema: paginationSchema },
   { id: 'page', name: '综合页面', schema: pageSchema },
   { id: 'tree', name: '树', schema: treeSchema },
+  { id: 'table', name: '文本列取值函数', schema: tableSchema },
 ] as IExample[];
