@@ -59,7 +59,7 @@ type RowDefDifferHost = {
 };
 
 const DECLARED_COLUMNS = Symbol('genuiDeclaredColumns');
-/** Columns last written by syncRowDefColumns. Equal to the value read back means the binding did not change. */
+/** Array reference last assigned to `columns`. A different reference is an external binding. */
 const LAST_WRITTEN_COLUMNS = Symbol('genuiLastWrittenColumns');
 const READY_COLUMNS_KEY = Symbol('genuiReadyColumnsKey');
 const STAMPED_TEMPLATES = Symbol('genuiStampedTemplates');
@@ -121,18 +121,6 @@ function coerceColumnList(value: unknown): unknown[] {
   return [];
 }
 
-function sameColumnList(a: readonly string[], b: readonly string[] | undefined): boolean {
-  if (!b || a.length !== b.length) {
-    return false;
-  }
-  for (let i = 0; i < a.length; i++) {
-    if (a[i] !== b[i]) {
-      return false;
-    }
-  }
-  return true;
-}
-
 function readyColumnIds(table: MatTableRenderHost, kind: RowKind): string[] {
   const ids: string[] = [];
   table._columnDefsByName?.forEach((col, id) => {
@@ -147,19 +135,19 @@ function readyColumnIds(table: MatTableRenderHost, kind: RowKind): string[] {
 function syncRowDefColumns(rowDef: unknown, readyIds: string[]): void {
   const def = rowDef as RowDefDifferHost & {
     [DECLARED_COLUMNS]?: string[];
-    [LAST_WRITTEN_COLUMNS]?: string[];
+    [LAST_WRITTEN_COLUMNS]?: unknown;
   };
-  const current = coerceColumnList(def.columns).map(String);
-  // Matching the list we wrote last time means Angular did not apply a new binding.
-  // A shorter list or a new order is an external binding and replaces the declared columns.
-  if (!sameColumnList(current, def[LAST_WRITTEN_COLUMNS])) {
-    def[DECLARED_COLUMNS] = current;
+  // Remember the array written to `columns`. A new array with the same names is still
+  // an external binding; content equality would keep the old declaration and bring
+  // removed columns back once they are registered.
+  if (def.columns !== def[LAST_WRITTEN_COLUMNS]) {
+    def[DECLARED_COLUMNS] = coerceColumnList(def.columns).map(String);
   }
   const declared = def[DECLARED_COLUMNS] ?? [];
   const readySet = new Set(readyIds);
   const next = declared.filter((id) => readySet.has(id));
   def.columns = next;
-  def[LAST_WRITTEN_COLUMNS] = next.slice();
+  def[LAST_WRITTEN_COLUMNS] = next;
 }
 
 function findCdkCellOutletOnNode(node: Node | null | undefined): CdkCellOutlet | null {
