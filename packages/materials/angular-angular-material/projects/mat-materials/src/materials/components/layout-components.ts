@@ -19,10 +19,11 @@ import {
 import { MatSidenav, MatSidenavContainer, MatSidenavContent } from '@angular/material/sidenav';
 import { MatStep, MatStepper } from '@angular/material/stepper';
 import { MatTab, MatTabGroup, MatTabNavPanel } from '@angular/material/tabs';
-import { MatTimepicker, MatTimepickerToggle } from '@angular/material/timepicker';
+import { MatTimepicker } from '@angular/material/timepicker';
 import { MatToolbar } from '@angular/material/toolbar';
 import { SchemaMatTabLink } from '../../schema-adapt/dynamic-crash/schema-mat-tab-link';
 import { SchemaMatTabNav } from '../../schema-adapt/dynamic-crash/schema-mat-tab-nav';
+import { SchemaMatTimepickerToggle } from '../../schema-adapt/dynamic-crash/schema-mat-timepicker-toggle';
 import { matNativeElementComponentFactory, preferElementAttributeHost } from '../native-element';
 
 /** plus：布局壳 + 导航 + 表单增强（Datepicker / Autocomplete / Stepper） */
@@ -55,7 +56,7 @@ export const layoutComponents: Record<string, Type<any>> = {
   MatDateRangePicker,
   MatDatepickerToggle,
   MatTimepicker,
-  MatTimepickerToggle,
+  MatTimepickerToggle: SchemaMatTimepickerToggle,
   MatStepper,
   MatStep,
 };
