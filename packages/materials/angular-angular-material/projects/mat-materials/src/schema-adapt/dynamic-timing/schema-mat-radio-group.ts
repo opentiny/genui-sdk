@@ -11,6 +11,8 @@ import { MatRadioGroup } from '@angular/material/radio';
  * `value = null` 把刚 writeValue 进去的值清掉，state 仍是 green UI 却空着。
  * 改为直接写 `_checked`，并在 QueryList.changes / hostBindings 时按 `_value` 补差。
  * 同值的 radio 只留一个存活实例：`_checked` 与 `_selected` 都指向它，其余写 false。
+ * 再点另一个同值项时，调度器会让旧项 `selected = null`。这时已经有同值项被勾上，
+ * 只把 `_selected` 指过去，不清 `_value`。显式 `writeValue(null)` 不走这个 setter，仍然清空。
  *
  * DI：adoptStandaloneType 把官方 token alias 到本类。
  * DoCheck 不会跑（ɵdir 来自官方，无 DoCheck flag），改挂 hostBindings。
@@ -43,6 +45,23 @@ Object.defineProperty(SchemaMatRadioGroup.prototype, 'value', {
     }
     (this as any)._value = newValue;
     applyMatRadioSelection(this);
+  },
+  enumerable: true,
+  configurable: true,
+});
+
+const officialSelected = Object.getOwnPropertyDescriptor(MatRadioGroup.prototype, 'selected');
+Object.defineProperty(SchemaMatRadioGroup.prototype, 'selected', {
+  get: officialSelected?.get,
+  set: function (this: MatRadioGroup, next: unknown) {
+    if (next == null) {
+      const replacement = checkedRadioWithValue(this, (this as any)._value);
+      if (replacement) {
+        (this as any)._selected = replacement;
+        return;
+      }
+    }
+    officialSelected?.set?.call(this, next);
   },
   enumerable: true,
   configurable: true,
@@ -125,6 +144,20 @@ function desiredRadio(group: any): any {
     }
   });
   return currentAlive ? current : first;
+}
+
+/** A same-value radio that is already checked. The dispatcher uncheck is not a real clear. */
+function checkedRadioWithValue(group: any, value: unknown): any {
+  if (value == null || !group?._radios) {
+    return null;
+  }
+  let found: any = null;
+  eachRadio(group._radios, (radio) => {
+    if (radio._checked && radio.value === value) {
+      found = radio;
+    }
+  });
+  return found;
 }
 
 function eachRadio(list: any, fn: (radio: any) => void): void {
