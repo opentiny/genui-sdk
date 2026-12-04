@@ -27,6 +27,8 @@ export function useSystemColorScheme(): ThemeColorScheme {
       setColorScheme(event.matches ? 'dark' : 'light');
     };
     mediaQuery.addEventListener('change', handleChange);
+    // 渲染期读取与订阅之间存在窗口：系统偏好可能已变化，订阅后补读一次当前值
+    handleChange({ matches: mediaQuery.matches } as MediaQueryListEvent);
     return () => mediaQuery.removeEventListener('change', handleChange);
   }, []);
 

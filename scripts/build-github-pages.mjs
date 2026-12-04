@@ -20,6 +20,7 @@ function withTrailingSlash(s) {
 function run(cmd, args, options = {}) {
   const r = spawnSync(cmd, args, {
     cwd: ROOT,
+    shell: true,
     stdio: 'inherit',
     env: process.env,
     ...options,

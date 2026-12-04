@@ -12,10 +12,10 @@ afterEach(() => {
 });
 
 describe('scopeThemeCss', () => {
-  it('把 :root 选择器改写为 CE 宿主选择器', () => {
+  it('把 :root 选择器改写为主题作用域选择器', () => {
     const css = ':root { --ti-base-color-brand-6: #5E71FF; }';
-    expect(scopeThemeCss(css, 'genui-renderer-ng-element, ti-drop')).toBe(
-      'genui-renderer-ng-element, ti-drop { --ti-base-color-brand-6: #5E71FF; }',
+    expect(scopeThemeCss(css, 'genui-runtime-root, genui-renderer-ng-element, ti-drop')).toBe(
+      'genui-runtime-root, genui-renderer-ng-element, ti-drop { --ti-base-color-brand-6: #5E71FF; }',
     );
   });
 
@@ -32,7 +32,7 @@ describe('applyThemeStyle', () => {
     const style = getThemeStyle();
     expect(style).toBeTruthy();
     expect(style?.tagName).toBe('STYLE');
-    expect(style?.textContent).toBe('genui-renderer-ng-element, ti-drop { --ti-base-color-brand-6: purple; }');
+    expect(style?.textContent).toBe('genui-runtime-root, genui-renderer-ng-element, ti-drop { --ti-base-color-brand-6: purple; }');
     expect(document.head.contains(style)).toBe(true);
   });
 
@@ -50,7 +50,7 @@ describe('applyThemeStyle', () => {
 
     const second = getThemeStyle();
     expect(second).toBe(first);
-    expect(second?.textContent).toBe('genui-renderer-ng-element, ti-drop { --a: 2; }');
+    expect(second?.textContent).toBe('genui-runtime-root, genui-renderer-ng-element, ti-drop { --a: 2; }');
   });
 
   it('传入空值时移除覆盖样式', () => {

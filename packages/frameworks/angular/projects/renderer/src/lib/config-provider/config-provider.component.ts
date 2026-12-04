@@ -102,7 +102,7 @@ export class GenuiConfigProvider implements AfterViewInit, OnChanges, OnInit, On
   constructor(
     @Optional() @SkipSelf() @Inject(GENUI_MATERIALS) parentMaterials: IMaterials | null,
     @Optional() @SkipSelf() @Inject(RENDERER_SETTINGS) parentSettings: IRendererSettings | null,
-    private readonly hostRef: ElementRef<HTMLElement>,
+    @Inject(ElementRef) private readonly hostRef: ElementRef<HTMLElement>,
   ) {
     // 未显式传入 materials / notify 时继承父级，避免嵌套 ConfigProvider 把上层配置清空。
     Object.assign(this.materials, parentMaterials ?? {});
@@ -189,15 +189,14 @@ export class GenuiConfigProvider implements AfterViewInit, OnChanges, OnInit, On
 
   private applyRuntimes(): void {
     this.initialApplyDone = true;
-    // 未传 theme / locale 时保持上层配置不变，避免嵌套 renderer 把外层语言重置成默认值。
+    // 未传 theme / locale 时不动上层配置，避免嵌套 renderer 重置外层语言
     if (this.theme === undefined && this.locale === undefined) {
       return;
     }
 
     this.ensureMediaQuery();
     const factories = this.syncRuntimeInstances();
-    // locale 不设默认值：未显式传入时原样传 undefined，由运行时决定回退
-    //（作用域 Provider 用默认语言包；全局 API 则跳过，不改宿主语言）。
+    // locale 未传时原样 undefined，由运行时决定回退
     const config = {
       theme: this.theme ?? 'light',
       locale: this.locale,

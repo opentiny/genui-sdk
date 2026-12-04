@@ -54,9 +54,9 @@
   },
   "dependencies": {
     "@angular/core": "^20.3.0",
+    "@opentiny/genui-sdk-core": "workspace:*",
     "@opentiny/ng": "^1.0.3",
-    "@opentiny/ng-themes": "^1.0.3",
-    "@opentiny/genui-sdk-core": "workspace:*"
+    "@opentiny/ng-themes": "^1.0.3"
   },
   "devDependencies": {
     "escape-string-regexp": "^1.0.5",

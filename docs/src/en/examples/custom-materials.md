@@ -548,7 +548,7 @@ import {
   type IThemeDescriptor,
   type MaterialsRuntimeFactory,
 } from '@opentiny/genui-sdk-core';
-import { defineComponent, h, ref } from 'vue';
+import { defineComponent, h, ref, shallowRef } from 'vue';
 import { enUS, ptBR, zhCN } from 'naive-ui';
 import { materialsMeta } from '../meta';
 import { components } from './components';
@@ -575,7 +575,8 @@ function resolveLocale(locale: string) {
 
 export const runtimeFactory: MaterialsRuntimeFactory = () => {
   const theme = ref('light');
-  const locale = ref(zhCN);
+  // shallowRef keeps the raw locale-pack reference so identity checks in RuntimeRoot's date-locale match
+  const locale = shallowRef(zhCN);
   const root = defineComponent({
     name: 'CustomMaterialsRuntimeRoot',
     setup(_, { slots }) {
@@ -625,7 +626,7 @@ export const materials: IMaterials = {
 
 <script setup lang="ts">
 import { computed } from 'vue';
-import { darkTheme, dateEnUS, datePtBR, dateZhCN, enUS, ptBR, type NLocale } from 'naive-ui';
+import { darkTheme, dateEnUS, datePtBR, dateZhCN, enUS, ptBR, NConfigProvider, type NLocale } from 'naive-ui';
 
 const props = defineProps<{
   // theme passed by runtimeFactory: 'light' / 'dark' strings

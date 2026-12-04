@@ -542,7 +542,7 @@ import {
   type IThemeDescriptor,
   type MaterialsRuntimeFactory,
 } from '@opentiny/genui-sdk-core';
-import { defineComponent, h, ref } from 'vue';
+import { defineComponent, h, ref, shallowRef } from 'vue';
 import { enUS, ptBR, zhCN } from 'naive-ui';
 import { materialsMeta } from '../meta';
 import { components } from './components';
@@ -569,7 +569,8 @@ function resolveLocale(locale: string) {
 
 export const runtimeFactory: MaterialsRuntimeFactory = () => {
   const theme = ref('light');
-  const locale = ref(zhCN);
+  // shallowRef：保持语言包对象原始引用，RuntimeRoot 里按引用匹配 date-locale 时才能命中
+  const locale = shallowRef(zhCN);
   const root = defineComponent({
     name: 'CustomMaterialsRuntimeRoot',
     setup(_, { slots }) {
@@ -619,7 +620,7 @@ export const materials: IMaterials = {
 
 <script setup lang="ts">
 import { computed } from 'vue';
-import { darkTheme, dateEnUS, datePtBR, dateZhCN, enUS, ptBR, type NLocale } from 'naive-ui';
+import { darkTheme, dateEnUS, datePtBR, dateZhCN, enUS, ptBR, NConfigProvider, type NLocale } from 'naive-ui';
 
 const props = defineProps<{
   // runtimeFactory 传入的 theme 是 'light' / 'dark' 字符串
