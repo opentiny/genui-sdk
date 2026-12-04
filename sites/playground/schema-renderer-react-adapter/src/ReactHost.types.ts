@@ -1,6 +1,10 @@
 import type { IRendererProps } from '@opentiny/genui-sdk-react';
 
-export type ReactHostContentProps = IRendererProps;
+/** theme / locale 由 GenuiConfigProvider 透传给物料运行时，切换组件库主题与语言 */
+export type ReactHostContentProps = IRendererProps & {
+  theme?: string;
+  locale?: string;
+};
 
 export type ReactHostHandle = {
   updateProps: (props: ReactHostContentProps) => void;

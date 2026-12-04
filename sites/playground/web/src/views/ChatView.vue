@@ -11,7 +11,7 @@ import PlaygroundViewShell from './PlaygroundViewShell.vue';
 import { usePlaygroundViewContext } from './usePlaygroundViewContext';
 
 const {
-  theme,
+  chatAreaTheme,
   llmConfig,
   chatConfig,
   url,
@@ -36,7 +36,8 @@ const rendererSlots = {
 
 <template>
   <PlaygroundViewShell>
-    <GenuiConfigProvider :theme="theme" :locale="locale" :materials="materials" style="height: 100%">
+    <!-- 聊天区跟随当前激活技术栈的主题（与外壳一致）；React / Angular 卡片由各自渲染器携带独立主题 -->
+    <GenuiConfigProvider :theme="chatAreaTheme" :locale="locale" :materials="materials" style="height: 100%">
       <GenuiChat
         :url="url"
         :ref="setChatRef"

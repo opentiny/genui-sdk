@@ -16,7 +16,7 @@ import { createCustomFetch } from './api/custom-fetch';
 import AssistantFooter from './components/AssistantFooter.vue';
 import UserFooter from './components/UserFooter.vue';
 import PlaygroundSidebar from './components/PlaygroundSidebar.vue';
-import { useMaterialsConfig } from './components/materials-tab';
+import { useMaterialsConfig, defaultComponentLib, resolveSupportedTheme } from './components/materials-tab';
 import { useInputMessage } from './hooks/use-input-message';
 import { useIsMobile } from './hooks';
 import useTemplate from './components/genui-template/useTemplate';
@@ -44,6 +44,7 @@ const STORAGE_KEY = 'GENUI_SDK_VUE_PLAYGROUND_CONFIG';
 const {
   llmConfig: cacheLLmConfig,
   theme: cacheTheme,
+  themeByFramework: cacheThemeByFramework,
   chatConfig: cacheChatConfig,
   customExamples: cacheCustomExamples,
   framework: cacheFramework,
@@ -112,7 +113,35 @@ const chatConfig = reactive(
 
 const modelData = ref([]);
 const modelFeatures = ref({});
-const theme = ref(cacheTheme || 'light');
+
+/** 主题按框架独立记忆：未声明的主题 id 会回退系统深浅色（如 purple 传给 antd 会跟随系统变色），各框架互不影响 */
+const themeByFramework = reactive({
+  Vue: resolveSupportedTheme(
+    cacheThemeByFramework?.Vue ?? cacheTheme,
+    'Vue',
+    defaultComponentLib.Vue,
+  ),
+  Angular: resolveSupportedTheme(
+    cacheThemeByFramework?.Angular ?? cacheTheme,
+    'Angular',
+    defaultComponentLib.Angular,
+  ),
+  React: resolveSupportedTheme(
+    cacheThemeByFramework?.React ?? cacheTheme,
+    'React',
+    defaultComponentLib.React,
+  ),
+});
+/** 当前激活技术栈的主题，同时驱动外壳与物料面板 */
+const theme = computed(() => themeByFramework[framework.value] ?? 'light');
+const setTheme = (value) => {
+  if (framework.value in themeByFramework) {
+    themeByFramework[framework.value] = value;
+  }
+};
+
+/** 聊天区跟随激活框架的主题；purple 不被 TinyVue/EP 认识，映射为 light 防止回退系统深浅色 */
+const chatAreaTheme = computed(() => (theme.value === 'purple' ? 'light' : theme.value));
 
 let latestModelFeaturesRequest = 0;
 
@@ -157,12 +186,13 @@ watch(
 );
 
 watch(
-  [() => theme.value, () => llmConfig, () => chatConfig, () => customExamples.value, () => framework.value, () => componentLib.value],
+  [() => theme.value, () => themeByFramework, () => llmConfig, () => chatConfig, () => customExamples.value, () => framework.value, () => componentLib.value],
   async () => {
     localStorage.setItem(
       STORAGE_KEY,
       JSON.stringify({
         theme: theme.value,
+        themeByFramework: { ...themeByFramework },
         llmConfig,
         chatConfig,
         customExamples: customExamples.value,
@@ -256,8 +286,9 @@ watch(chat, (instance) => {
     );
     instance.setResponseHandlers(newResponseHandlers);
 
-    instance.setMessageRenderer('schema-card-angular', getMessageRendererAngular(instance));
-    instance.setMessageRenderer('schema-card-react', getMessageRendererReact(instance));
+    // 卡片渲染器只读取所属技术栈的主题，各框架互不影响
+    instance.setMessageRenderer('schema-card-angular', getMessageRendererAngular(instance, () => themeByFramework.Angular));
+    instance.setMessageRenderer('schema-card-react', getMessageRendererReact(instance, () => themeByFramework.React));
   }
 });
 
@@ -298,6 +329,8 @@ const playgroundContext = {
   setComponentLib,
   setFramework,
   theme,
+  themeByFramework,
+  chatAreaTheme,
   url,
   messages,
   roles,
@@ -386,7 +419,8 @@ onUnmounted(() => {
     <PlaygroundSidebar
       :key="locale"
       v-model:expanded="isSidebarOpen"
-      v-model:theme="theme"
+      :theme="theme"
+      @update:theme="setTheme"
       @new-task="chat?.handleNewConversation()"
       @update-custom-examples="updateCustomExamples"
     >

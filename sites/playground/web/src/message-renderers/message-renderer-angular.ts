@@ -1,5 +1,6 @@
 import { defineAsyncComponent, h } from 'vue';
 import { cardIdSymbol, type GenuiChat } from '@opentiny/genui-sdk-vue';
+import { locale } from '../i18n';
 
 const GenuiRendererNg = defineAsyncComponent(() =>
   import('schema-renderer-ng-adpater').then((m) => m.SchemaRendererNgAdapter),
@@ -20,7 +21,10 @@ function bindCardIdToAction<T extends { execute: (params: any, context: Record<s
   };
 }
 
-export function getMessageRendererAngular(instance: InstanceType<typeof GenuiChat>) {
+export function getMessageRendererAngular(
+  instance: InstanceType<typeof GenuiChat>,
+  getTheme: () => string,
+) {
   return (schemaCardProps) => {
     const props = instance.getProps();
     const { continueChatAction, saveStateAction } = instance;
@@ -36,6 +40,8 @@ export function getMessageRendererAngular(instance: InstanceType<typeof GenuiCha
         requiredCompleteFieldSelectors: props.requiredCompleteFieldSelectors || [],
         generating: instance.lastSchemaCardId === schemaCardProps.id ? instance.generating : false,
         customActions,
+        locale: locale.value,
+        theme: getTheme(),
         key: schemaCardProps.id,
       }),
     );
