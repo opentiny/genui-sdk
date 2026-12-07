@@ -4,6 +4,7 @@ import { MatRadioGroup } from '@angular/material/radio';
 import { MatSlider } from '@angular/material/slider';
 import { MatTabLink, MatTabNav } from '@angular/material/tabs';
 import { MatTimepickerInput, MatTimepickerToggle } from '@angular/material/timepicker';
+import { MatTree, MatTreeNode } from '@angular/material/tree';
 import {
   MatFooterRow,
   MatFooterRowDef,
@@ -35,6 +36,8 @@ import {
   SchemaMatRow,
   SchemaMatTable,
 } from './dynamic-timing/schema-mat-table';
+import { SchemaMatTree } from './dynamic-timing/schema-mat-tree';
+import { SchemaMatTreeNode } from './dynamic-timing/schema-mat-tree-node';
 
 /**
  * Re-apply after ng-packagr assigns ɵcmp/ɵdir on decorated subclasses.
@@ -56,6 +59,8 @@ adoptStandaloneType(SchemaMatTabNav, MatTabNav);
 adoptStandaloneType(SchemaMatTimepickerInput, MatTimepickerInput);
 installSchemaMatTimepickerInputHostGuard();
 adoptStandaloneType(SchemaMatTimepickerToggle, MatTimepickerToggle);
+adoptStandaloneType(SchemaMatTree, MatTree);
+adoptStandaloneType(SchemaMatTreeNode, MatTreeNode);
 adoptStandaloneType(SchemaMatHeaderRowDef, MatHeaderRowDef);
 adoptStandaloneType(SchemaMatRowDef, MatRowDef);
 adoptStandaloneType(SchemaMatFooterRowDef, MatFooterRowDef);

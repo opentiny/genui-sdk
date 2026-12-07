@@ -1411,14 +1411,20 @@ const components = [
     component: 'MatTreeNode',
     nameZh: '树节点',
     icon: 'tree-node',
-    description: '树节点宿主元素',
+    description: '树节点宿主。有 childrenAccessor 时 isExpandable 默认 false，父节点展不开；绑成 node.children 是否非空。鼠标展开再挂 matTreeNodeToggle',
     docUrl: 'https://material.angular.dev/components/tree/overview',
     groupName: '数据展示',
     keywords: 'tree-node,树节点',
     tags: 'tree,数据',
     isContainer: true,
-    properties: [],
-    slots: defaultSlot('节点内容', '节点文案与子树'),
+    properties: [
+      boolProp(
+        'isExpandable',
+        '可展开',
+        '有 childrenAccessor 时默认 false。节点模板里写成 node.children 非空，叶子保持 false',
+      ),
+    ],
+    slots: defaultSlot('节点内容', '节点文案。鼠标展开时在本节点挂 matTreeNodeToggle'),
   }),
 
   // ============ 反馈组件 ============

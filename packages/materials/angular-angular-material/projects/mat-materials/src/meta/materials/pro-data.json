@@ -1582,7 +1582,7 @@
           },
           "component": "MatTreeNode",
           "icon": "tree-node",
-          "description": "树节点宿主元素",
+          "description": "树节点宿主。有 childrenAccessor 时 isExpandable 默认 false，父节点展不开；绑成 node.children 是否非空。鼠标展开再挂 matTreeNodeToggle",
           "doc_url": "https://material.angular.dev/components/tree/overview",
           "screenshot": "",
           "tags": "tree,数据",
@@ -1630,7 +1630,40 @@
             "framework": "Angular"
           },
           "schema": {
-            "properties": [],
+            "properties": [
+              {
+                "name": "0",
+                "label": {
+                  "zh_CN": "基础属性"
+                },
+                "content": [
+                  {
+                    "property": "isExpandable",
+                    "label": {
+                      "text": {
+                        "zh_CN": "可展开"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "有 childrenAccessor 时默认 false。节点模板里写成 node.children 非空，叶子保持 false"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "boolean",
+                    "widget": {
+                      "component": "CheckBoxConfigurator",
+                      "props": {}
+                    }
+                  }
+                ],
+                "description": {
+                  "zh_CN": ""
+                }
+              }
+            ],
             "events": {},
             "slots": {
               "default": {
@@ -1638,7 +1671,7 @@
                   "zh_CN": "节点内容"
                 },
                 "description": {
-                  "zh_CN": "节点文案与子树"
+                  "zh_CN": "节点文案。鼠标展开时在本节点挂 matTreeNodeToggle"
                 }
               }
             }

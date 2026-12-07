@@ -96,7 +96,7 @@ import { proMaterials } from '@opentiny/genui-sdk-materials-angular-angular-mate
 
 **max** — Progress*、Menu / MenuItem（`matMenuTriggerFor`）。
 
-**pro** — Chip*（含 ChipGrid / ChipRow）、Paginator、SortHeader、Tree / TreeNode / TreeNodeDef。
+**pro** — Chip*（含 ChipGrid / ChipRow）、Paginator、SortHeader、Tree / TreeNode。
 
 ## Included Components（pro 全量）
 
@@ -105,7 +105,7 @@ import { proMaterials } from '@opentiny/genui-sdk-materials-angular-angular-mate
 - **布局组件**: `MatCard*`, `MatToolbar`, `MatSidenav*`, `MatGridList`/`MatGridTile`, `MatList*` 变体, `MatAccordion`, `MatExpansionPanel*`
 - **导航组件**: `MatTabs`, `MatTab`, `MatTabNav`, `MatTabLink`, `MatTabNavPanel`, `MatStepper`, `MatStep`
 - **表格（base）**: `MatTable`, `MatTextColumn`, `MatHeaderRow`, `MatRow`, `MatFooterRow`, `MatHeaderCell`, `MatCell`, `MatFooterCell`
-- **数据展示（pro）**: `MatChipSet`, `MatChip`, `MatChipListbox`, `MatChipOption`, `MatChipGrid`, `MatChipRow`, `MatPaginator`, `MatSortHeader`, `MatTree`, `MatTreeNode`, `MatTreeNodeDef`
+- **数据展示（pro）**: `MatChipSet`, `MatChip`, `MatChipListbox`, `MatChipOption`, `MatChipGrid`, `MatChipRow`, `MatPaginator`, `MatSortHeader`, `MatTree`, `MatTreeNode`
 - **反馈组件**: `MatProgressSpinner`, `MatProgressBar`, `MatMenu`, `MatMenuItem`
 
 ### Directives
@@ -122,7 +122,7 @@ import { proMaterials } from '@opentiny/genui-sdk-materials-angular-angular-mate
 | `matMenuTriggerFor` | max | 菜单触发（值为 `MatMenu` 实例，常用 `ref`） |
 | `matChipRemove` / `matChipAvatar` / `matChipInputFor` | pro | 碎片移除 / 头像 / 输入关联 `MatChipGrid` |
 | `matSort` | pro | 表格排序宿主 |
-| `matTreeNode` / `matTreeNodeDef` | pro | 树节点宿主 / 挂在 `NgTemplate` 上的节点模板（提供 `CdkTreeNodeDef`） |
+| `matTreeNode` / `matTreeNodeDef` | pro | 树节点宿主 / 挂在 `NgTemplate` 上的节点模板（提供 `CdkTreeNodeDef`）。`MatTreeNodeDef` 不是组件，不要写进 `componentName` |
 
 ## Regenerate bundles
 
@@ -137,7 +137,7 @@ node scripts/gen-bundle.mjs
 - `MatTable` 使用官方结构指令：`ng-container` + `matColumnDef`（可 `sticky`/`stickyEnd`），`NgTemplate` + `matHeaderCellDef` / `matCellDef` / `matFooterCellDef` / `matHeaderRowDef` / `matRowDef` / `matFooterRowDef` / `matNoDataRow`；简单列可用 `MatTextColumn`。流式 schema **先写行定义、再写列**。
 - Schema `ng-container` 是元素宿主占位（非 Angular 注释型 ng-container）；native `table[mat-table]` 客户端通常不把列宿主投影进 DOM。
 - Sticky 需外层可滚动容器（`max-height` + `overflow: auto`）。
-- `MatTree` 节点模板是 `NgTemplate` + `matTreeNodeDef`，里面放 `MatTreeNode`。数据源仍要 `childrenAccessor` 或 `levelAccessor`。没有节点模板时，有数据的树无法从现有注册表里长出来。
+- `MatTree` 节点模板是 `NgTemplate` + `matTreeNodeDef`，里面放 `MatTreeNode`。数据源仍要 `childrenAccessor` 或 `levelAccessor`。没有节点模板时，有数据的树无法从现有注册表里长出来。有 `childrenAccessor` 时 `isExpandable` 默认 false，父节点要绑成 `node.children` 非空；鼠标展开再在节点上挂 `matTreeNodeToggle`。
 
 ## More
 

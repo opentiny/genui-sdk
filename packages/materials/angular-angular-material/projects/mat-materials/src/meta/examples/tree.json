@@ -76,7 +76,17 @@
                   "children": [
                     {
                       "componentName": "MatTreeNode",
-                      "props": {},
+                      "props": {
+                        "isExpandable": {
+                          "type": "JSExpression",
+                          "value": "Array.isArray(node.children) && node.children.length > 0"
+                        }
+                      },
+                      "directives": [
+                        {
+                          "directiveName": "matTreeNodeToggle"
+                        }
+                      ],
                       "children": [
                         {
                           "componentName": "Text",
