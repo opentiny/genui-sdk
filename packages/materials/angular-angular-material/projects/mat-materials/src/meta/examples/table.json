@@ -1,0 +1,108 @@
+{
+  "state": {
+    "displayedColumns": ["name", "amount"],
+    "rows": [
+      { "name": "张三", "amount": 1280 },
+      { "name": "李四", "amount": 960.5 },
+      { "name": "王五", "amount": null }
+    ]
+  },
+  "methods": {
+    "formatAmount": {
+      "type": "JSFunction",
+      "value": "function formatAmount(data, name) { var value = data && data[name]; if (value == null || value === '') return ''; return '¥' + Number(value).toFixed(2); }"
+    }
+  },
+  "componentName": "Page",
+  "props": {
+    "style": "width: 100%; padding: 24px;"
+  },
+  "children": [
+    {
+      "componentName": "MatCard",
+      "props": {
+        "appearance": "outlined"
+      },
+      "children": [
+        {
+          "componentName": "MatCardHeader",
+          "props": {},
+          "children": [
+            {
+              "componentName": "MatCardTitle",
+              "props": {},
+              "children": "金额列（dataAccessor 函数）"
+            }
+          ]
+        },
+        {
+          "componentName": "MatCardContent",
+          "props": {},
+          "children": [
+            {
+              "componentName": "MatTable",
+              "props": {
+                "style": "width: 100%;",
+                "dataSource": {
+                  "type": "JSExpression",
+                  "value": "this.state.rows"
+                }
+              },
+              "children": [
+                {
+                  "componentName": "NgTemplate",
+                  "directives": [
+                    { "directiveName": "matHeaderRowDef" }
+                  ],
+                  "props": {
+                    "matHeaderRowDef": {
+                      "type": "JSExpression",
+                      "value": "this.state.displayedColumns"
+                    }
+                  },
+                  "children": [
+                    { "componentName": "MatHeaderRow" }
+                  ]
+                },
+                {
+                  "componentName": "NgTemplate",
+                  "directives": [
+                    { "directiveName": "matRowDef" }
+                  ],
+                  "props": {
+                    "matRowDefColumns": {
+                      "type": "JSExpression",
+                      "value": "this.state.displayedColumns"
+                    },
+                    "let": { "row": "$implicit" }
+                  },
+                  "children": [
+                    { "componentName": "MatRow" }
+                  ]
+                },
+                {
+                  "componentName": "MatTextColumn",
+                  "props": {
+                    "name": "name",
+                    "headerText": "姓名"
+                  }
+                },
+                {
+                  "componentName": "MatTextColumn",
+                  "props": {
+                    "name": "amount",
+                    "headerText": "金额",
+                    "dataAccessor": {
+                      "type": "JSExpression",
+                      "value": "this.formatAmount"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
