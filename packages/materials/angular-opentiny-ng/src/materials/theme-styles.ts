@@ -2,9 +2,8 @@
 // 需把主题文件的 :root 改写为 CE 宿主选择器后注入覆盖；移除样式即恢复默认主题
 const THEME_STYLE_ID = 'genui-tinyng-theme';
 
-// 主题变量作用域：runtime root 宿主（GenuiRuntimeRoot 渲染后的包裹层）、CE 宿主兜底，
-// 以及 ti-drop 覆盖可能挂载到两者之外的 TinyNG 弹层
-const CE_HOST_SELECTOR = 'genui-runtime-root, genui-renderer-ng-element, ti-drop';
+// 主题变量作用域：CE 宿主，以及 ti-drop 可能挂载到 CE 之外的 TinyNG 弹层
+const CE_HOST_SELECTOR = 'genui-renderer-ng-element, ti-drop';
 
 /** 把主题文件里的 `:root` 选择器改写为指定元素选择器。 */
 export function scopeThemeCss(css: string, selector: string): string {

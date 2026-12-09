@@ -1,8 +1,5 @@
 import {
-  AfterViewInit,
   Component,
-  ElementRef,
-  forwardRef,
   Inject,
   Input,
   OnChanges,
@@ -11,9 +8,7 @@ import {
   Optional,
   SimpleChanges,
   SkipSelf,
-  Type,
-  ViewChild,
-  ViewContainerRef,
+  forwardRef,
 } from '@angular/core';
 import type {
   IMaterials,
@@ -27,7 +22,6 @@ import {
   type NotifyHandler,
 } from '@opentiny/tiny-schema-renderer-ng';
 import { GENUI_MATERIALS } from './injection-tokens';
-import { GenuiRuntimeRootsRenderer, isAngularComponentType } from './runtime-roots';
 
 export type { NotifyHandler };
 
@@ -42,16 +36,12 @@ export interface GenuiConfigProviderProps {
 /**
  * Angular 版的 ConfigProvider。
  *
- * 与 Vue 版一致，它负责把 theme / locale 交给物料声明的 runtimeFactory，
- * 并把 runtime 返回的 Angular root 组件按顺序嵌套在内容外层。
+ * 与 Vue 版一致，它负责把 theme / locale 交给物料声明的 runtimeFactory 解析。
  */
 @Component({
   selector: 'genui-config-provider',
   standalone: true,
-  template: `
-    <div #runtimeRootHost style="display: contents"></div>
-    <div #runtimeContentSlot style="display: contents"><ng-content></ng-content></div>
-  `,
+  template: '<ng-content></ng-content>',
   styles: [
     `
       :host {
@@ -72,23 +62,15 @@ export interface GenuiConfigProviderProps {
     },
   ],
 })
-export class GenuiConfigProvider implements AfterViewInit, OnChanges, OnInit, OnDestroy {
+export class GenuiConfigProvider implements OnChanges, OnInit, OnDestroy {
   @Input() id = 'tiny-genui-config-provider';
   @Input() theme?: string;
   @Input() locale?: string;
 
   readonly materials: IMaterials = {};
   readonly rendererSettings: IRendererSettings = {};
-  runtimeRoots: Type<unknown>[] = [];
-
-  @ViewChild('runtimeRootHost', { read: ViewContainerRef, static: true })
-  private runtimeRootHost?: ViewContainerRef;
-
-  @ViewChild('runtimeContentSlot', { static: true })
-  private runtimeContentSlot?: ElementRef<HTMLElement>;
 
   private readonly runtimeInstances = new Map<MaterialsRuntimeFactory, IMaterialsRuntime>();
-  private runtimeRootsRenderer?: GenuiRuntimeRootsRenderer;
   private initialApplyDone = false;
   private mediaQuery?: MediaQueryList;
 
@@ -102,7 +84,6 @@ export class GenuiConfigProvider implements AfterViewInit, OnChanges, OnInit, On
   constructor(
     @Optional() @SkipSelf() @Inject(GENUI_MATERIALS) parentMaterials: IMaterials | null,
     @Optional() @SkipSelf() @Inject(RENDERER_SETTINGS) parentSettings: IRendererSettings | null,
-    @Inject(ElementRef) private readonly hostRef: ElementRef<HTMLElement>,
   ) {
     // 未显式传入 materials / notify 时继承父级，避免嵌套 ConfigProvider 把上层配置清空。
     Object.assign(this.materials, parentMaterials ?? {});
@@ -127,18 +108,6 @@ export class GenuiConfigProvider implements AfterViewInit, OnChanges, OnInit, On
     }
   }
 
-  ngAfterViewInit(): void {
-    if (!this.runtimeRootHost || !this.runtimeContentSlot) {
-      return;
-    }
-    this.runtimeRootsRenderer = new GenuiRuntimeRootsRenderer(
-      this.runtimeRootHost,
-      this.runtimeContentSlot.nativeElement,
-      this.hostRef.nativeElement,
-    );
-    this.runtimeRootsRenderer.render(this.runtimeRoots);
-  }
-
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['theme'] || changes['locale'] || changes['materialsInput'] || changes['materials']) {
       this.applyRuntimes();
@@ -146,7 +115,6 @@ export class GenuiConfigProvider implements AfterViewInit, OnChanges, OnInit, On
   }
 
   ngOnDestroy(): void {
-    this.runtimeRootsRenderer?.destroy();
     this.runtimeInstances.forEach((runtime) => runtime.dispose?.());
     this.runtimeInstances.clear();
     this.mediaQuery?.removeEventListener('change', this.handleSystemColorSchemeChange);
@@ -201,21 +169,9 @@ export class GenuiConfigProvider implements AfterViewInit, OnChanges, OnInit, On
       theme: this.theme ?? 'light',
       locale: this.locale,
     };
-    const roots: Type<unknown>[] = [];
 
     for (const factory of factories) {
-      const result = this.runtimeInstances.get(factory)?.apply(config);
-      if (!result?.root) {
-        continue;
-      }
-      if (isAngularComponentType(result.root)) {
-        roots.push(result.root);
-      } else {
-        console.warn('[GenuiConfigProvider] root 不是 Angular 组件，已忽略:', result.root);
-      }
+      this.runtimeInstances.get(factory)?.apply(config);
     }
-
-    this.runtimeRoots = roots;
-    this.runtimeRootsRenderer?.render(this.runtimeRoots);
   }
 }

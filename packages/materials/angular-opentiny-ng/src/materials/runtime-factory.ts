@@ -1,8 +1,6 @@
-import { signal } from '@angular/core';
 import type { ILocaleDescriptor, IThemeDescriptor, MaterialsRuntimeFactory } from '@opentiny/genui-sdk-core';
 import { TiLocale } from '@opentiny/ng';
 import themePurpleCss from '@opentiny/ng-themes/theme-purple.css?raw';
-import { createGenuiRuntimeRoot } from './runtime-root';
 import { applyThemeStyle } from './theme-styles';
 
 const themes: IThemeDescriptor[] = [
@@ -45,11 +43,6 @@ function setLocale(locale: string | undefined): ILocaleDescriptor | undefined {
  * @experimental 实验特性，API 可能在后续版本中发生变更。
  */
 export const runtimeFactory: MaterialsRuntimeFactory = () => {
-  // root 只创建一次，theme / locale 变化只写 signal
-  const theme = signal<string | undefined>(undefined);
-  const locale = signal<string | undefined>(undefined);
-  const root = createGenuiRuntimeRoot(theme, locale);
-
   return {
     themes,
     locales,
@@ -57,9 +50,7 @@ export const runtimeFactory: MaterialsRuntimeFactory = () => {
       const themeDescriptor = resolveTheme(config.theme);
       // 未声明的主题 id 回退 light（清除覆盖）
       applyThemeStyle(themeCssMap[themeDescriptor.id] ?? null);
-      theme.set(themeDescriptor.id);
-      locale.set(config.locale);
-      return { theme: themeDescriptor, locale: setLocale(config.locale), root };
+      return { theme: themeDescriptor, locale: setLocale(config.locale) };
     },
   };
 };

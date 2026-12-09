@@ -21,9 +21,8 @@
     "build:lib:npm": "pnpm build:lib",
     "postbuild:element": "tsx ./projects/renderer-element/scripts/postbuild.ts",
     "watch": "ng build --watch --configuration development",
-    "test": "vitest run",
-    "preview": "concurrently \"pnpm start:server\" \"ng serve --configuration production\"",
-    "test:ng": "ng test"
+    "test": "ng test",
+    "preview": "concurrently \"pnpm start:server\" \"ng serve --configuration production\""
   },
   "prettier": {
     "printWidth": 100,
@@ -91,8 +90,6 @@
     "zod-to-json-schema": "^3.24.6",
     "jsonrepair": "^3.13.3",
     "ai": "6.0.116",
-    "tsx": "^4.18.0",
-    "vitest": "^3.0.0",
-    "jsdom": "^26.1.0"
+    "tsx": "^4.18.0"
   }
 }

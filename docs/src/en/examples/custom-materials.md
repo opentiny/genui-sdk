@@ -528,9 +528,8 @@ type MaterialsRuntimeFactory = () => IMaterialsRuntime;
 Follow these constraints when implementing a runtime:
 
 - Create `root` once in the `runtimeFactory()` closure and return the same reference from every `apply()` call. Do not create a new root component inside `apply()`, or the wrapped subtree will be unmounted and remounted repeatedly.
-- The root component type must match the host framework: Vue components for Vue, React components for React, and Angular component classes for Angular. An Angular root also needs a default `<ng-content>`; roots cannot be reused across frameworks.
+- The root component type must match the host framework: Vue components for Vue, React components for React; roots cannot be reused across frameworks.
 - `apply()` runs during initial setup, then runs again when `theme` or `locale` changes. When `theme` is `auto`, a system color-scheme change also re-invokes it. Use reactive state captured by the runtime to pass updates to `root`.
-- The Angular ConfigProvider does not call `apply()` when both `theme` and `locale` are omitted, so no root is rendered; pass at least one when you need a root.
 - When ConfigProvider receives no `locale`, `config.locale` is `undefined`. A runtime backed by a scoped provider may fall back to its default language pack; a runtime that switches locale through a global API should skip the call so the host application's locale is left untouched.
 - Use `dispose()` only for runtime-level cleanup. ConfigProvider calls it when the factory is removed or the provider unmounts.
 - Material sets for the same UI library should reuse the same exported `runtimeFactory` reference. `mergeMaterials()` deduplicates factories by reference and nests roots from different UI libraries in merge order.
