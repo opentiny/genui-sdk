@@ -36,7 +36,7 @@ const rendererSlots = {
 
 <template>
   <PlaygroundViewShell>
-    <!-- 聊天区跟随当前激活技术栈的主题（与外壳一致）；React / Angular 卡片由各自渲染器携带独立主题 -->
+    <!-- 聊天区跟随当前激活技术栈的主题（与外壳一致）；React / Angular 卡片由各自渲染器跟随激活主题的深浅色（跨栈按 colorScheme 反向匹配） -->
     <GenuiConfigProvider :theme="chatAreaTheme" :locale="locale" :materials="materials" style="height: 100%">
       <GenuiChat
         :url="url"

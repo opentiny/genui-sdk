@@ -16,7 +16,13 @@ import { createCustomFetch } from './api/custom-fetch';
 import AssistantFooter from './components/AssistantFooter.vue';
 import UserFooter from './components/UserFooter.vue';
 import PlaygroundSidebar from './components/PlaygroundSidebar.vue';
-import { useMaterialsConfig, defaultComponentLib, resolveSupportedTheme } from './components/materials-tab';
+import {
+  useMaterialsConfig,
+  defaultComponentLib,
+  resolveSupportedTheme,
+  getThemeColorScheme,
+  matchThemeByColorScheme,
+} from './components/materials-tab';
 import { useInputMessage } from './hooks/use-input-message';
 import { useIsMobile } from './hooks';
 import useTemplate from './components/genui-template/useTemplate';
@@ -114,30 +120,29 @@ const chatConfig = reactive(
 const modelData = ref([]);
 const modelFeatures = ref({});
 
-/** 主题按框架独立记忆：未声明的主题 id 会回退系统深浅色（如 purple 传给 antd 会跟随系统变色），各框架互不影响 */
-const themeByFramework = reactive({
-  Vue: resolveSupportedTheme(
-    cacheThemeByFramework?.Vue ?? cacheTheme,
-    'Vue',
-    defaultComponentLib.Vue,
+/** 单一激活主题：演练场各技术栈物料共存，按框架独立记忆主题会导致明暗混杂（如切到 Vue 亮色后 React 暗色卡片依旧） */
+const theme = ref(
+  resolveSupportedTheme(
+    cacheThemeByFramework?.[framework.value] ?? cacheTheme,
+    framework.value,
+    componentLib.value,
   ),
-  Angular: resolveSupportedTheme(
-    cacheThemeByFramework?.Angular ?? cacheTheme,
-    'Angular',
-    defaultComponentLib.Angular,
-  ),
-  React: resolveSupportedTheme(
-    cacheThemeByFramework?.React ?? cacheTheme,
-    'React',
-    defaultComponentLib.React,
-  ),
-});
-/** 当前激活技术栈的主题，同时驱动外壳与物料面板 */
-const theme = computed(() => themeByFramework[framework.value] ?? 'light');
+);
 const setTheme = (value) => {
-  if (framework.value in themeByFramework) {
-    themeByFramework[framework.value] = value;
+  theme.value = value;
+};
+
+/**
+ * 卡片主题：激活技术栈的卡片直接用激活主题；
+ * 非激活技术栈的卡片按激活主题的 colorScheme 反向匹配该栈第一个同深浅色的主题 id，
+ * 保证共存卡片明暗一致；目标栈没有同深浅色主题时（如 TinyNG 无暗色）回退其第一个主题。
+ */
+const cardTheme = (cardFramework) => {
+  if (cardFramework === framework.value) {
+    return theme.value;
   }
+  const colorScheme = getThemeColorScheme(theme.value, framework.value, componentLib.value);
+  return matchThemeByColorScheme(cardFramework, defaultComponentLib[cardFramework], colorScheme);
 };
 
 /** 聊天区跟随激活框架的主题；purple 不被 TinyVue/EP 认识，映射为 light 防止回退系统深浅色 */
@@ -186,13 +191,12 @@ watch(
 );
 
 watch(
-  [() => theme.value, () => themeByFramework, () => llmConfig, () => chatConfig, () => customExamples.value, () => framework.value, () => componentLib.value],
+  [() => theme.value, () => llmConfig, () => chatConfig, () => customExamples.value, () => framework.value, () => componentLib.value],
   async () => {
     localStorage.setItem(
       STORAGE_KEY,
       JSON.stringify({
         theme: theme.value,
-        themeByFramework: { ...themeByFramework },
         llmConfig,
         chatConfig,
         customExamples: customExamples.value,
@@ -286,9 +290,9 @@ watch(chat, (instance) => {
     );
     instance.setResponseHandlers(newResponseHandlers);
 
-    // 卡片渲染器只读取所属技术栈的主题，各框架互不影响
-    instance.setMessageRenderer('schema-card-angular', getMessageRendererAngular(instance, () => themeByFramework.Angular));
-    instance.setMessageRenderer('schema-card-react', getMessageRendererReact(instance, () => themeByFramework.React));
+    // 卡片渲染器跟随激活主题：同栈直接用，跨栈按 colorScheme 反向匹配主题 id，避免共存卡片明暗混杂
+    instance.setMessageRenderer('schema-card-angular', getMessageRendererAngular(instance, () => cardTheme('Angular')));
+    instance.setMessageRenderer('schema-card-react', getMessageRendererReact(instance, () => cardTheme('React')));
   }
 });
 
@@ -329,7 +333,6 @@ const playgroundContext = {
   setComponentLib,
   setFramework,
   theme,
-  themeByFramework,
   chatAreaTheme,
   url,
   messages,

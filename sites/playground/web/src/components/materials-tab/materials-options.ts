@@ -20,30 +20,39 @@ export const componentLibOptionsByFramework = {
   React: ['Antd'],
 };
 
-export const MATERIAL_THEME_OPTIONS = [
-  { textKey: 'materials.themeLight', value: 'light' },
-  { textKey: 'materials.themeDark', value: 'dark' },
-  { textKey: 'materials.themeLite', value: 'lite' },
-  { textKey: 'materials.themeAuto', value: 'auto' },
+/** 主题选项的 colorScheme 元信息：'system' 表示跟随系统深浅色（auto） */
+export type ThemeOptionColorScheme = 'light' | 'dark' | 'system';
+
+export interface ThemeOption {
+  textKey: string;
+  value: string;
+  colorScheme: ThemeOptionColorScheme;
+}
+
+export const MATERIAL_THEME_OPTIONS: ThemeOption[] = [
+  { textKey: 'materials.themeLight', value: 'light', colorScheme: 'light' },
+  { textKey: 'materials.themeDark', value: 'dark', colorScheme: 'dark' },
+  { textKey: 'materials.themeLite', value: 'lite', colorScheme: 'light' },
+  { textKey: 'materials.themeAuto', value: 'auto', colorScheme: 'system' },
 ];
 
-export const ELEMENT_PLUS_THEME_OPTIONS = [
-  { textKey: 'materials.themeLight', value: 'light' },
-  { textKey: 'materials.themeDark', value: 'dark' },
-  { textKey: 'materials.themeAuto', value: 'auto' },
+export const ELEMENT_PLUS_THEME_OPTIONS: ThemeOption[] = [
+  { textKey: 'materials.themeLight', value: 'light', colorScheme: 'light' },
+  { textKey: 'materials.themeDark', value: 'dark', colorScheme: 'dark' },
+  { textKey: 'materials.themeAuto', value: 'auto', colorScheme: 'system' },
 ];
 
 /** antd 通过 darkAlgorithm 支持暗色；auto 跟随系统深浅色 */
-export const ANT_THEME_OPTIONS = [
-  { textKey: 'materials.themeLight', value: 'light' },
-  { textKey: 'materials.themeDark', value: 'dark' },
-  { textKey: 'materials.themeAuto', value: 'auto' },
+export const ANT_THEME_OPTIONS: ThemeOption[] = [
+  { textKey: 'materials.themeLight', value: 'light', colorScheme: 'light' },
+  { textKey: 'materials.themeDark', value: 'dark', colorScheme: 'dark' },
+  { textKey: 'materials.themeAuto', value: 'auto', colorScheme: 'system' },
 ];
 
 /** TinyNG 仅提供品牌色主题，未提供暗色主题 */
-export const NG_THEME_OPTIONS = [
-  { textKey: 'materials.themeLight', value: 'light' },
-  { textKey: 'materials.themePurple', value: 'purple' },
+export const NG_THEME_OPTIONS: ThemeOption[] = [
+  { textKey: 'materials.themeLight', value: 'light', colorScheme: 'light' },
+  { textKey: 'materials.themePurple', value: 'purple', colorScheme: 'light' },
 ];
 
 export function getThemeOptions(framework: string, componentLib: string) {
@@ -67,6 +76,46 @@ export function resolveSupportedTheme(
 ): string {
   const options = getThemeOptions(framework, componentLib);
   return options.some((item) => item.value === theme) ? (theme as string) : options[0].value;
+}
+
+function readSystemColorScheme(): 'light' | 'dark' {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return 'light';
+  }
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+/** 系统深浅色偏好（响应式）：auto 主题解析与跨技术栈 colorScheme 匹配都依赖它 */
+const systemColorScheme = ref<'light' | 'dark'>(readSystemColorScheme());
+if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
+    systemColorScheme.value = event.matches ? 'dark' : 'light';
+  });
+}
+
+/** 解析某技术栈下主题 id 的实际深浅色；auto 跟随系统偏好 */
+export function getThemeColorScheme(
+  theme: string,
+  framework: string,
+  componentLib: string,
+): 'light' | 'dark' {
+  const option = getThemeOptions(framework, componentLib).find((item) => item.value === theme);
+  const colorScheme = option?.colorScheme ?? 'light';
+  return colorScheme === 'system' ? systemColorScheme.value : colorScheme;
+}
+
+/**
+ * 按深浅色反向匹配目标技术栈的第一个主题 id。
+ * 演练场物料共存时，非激活技术栈的卡片跟随激活主题的深浅色，避免明暗混杂；
+ * 目标技术栈没有同深浅色主题时（如 TinyNG 无暗色）回退其第一个主题。
+ */
+export function matchThemeByColorScheme(
+  framework: string,
+  componentLib: string,
+  colorScheme: 'light' | 'dark',
+): string {
+  const options = getThemeOptions(framework, componentLib);
+  return options.find((item) => item.colorScheme === colorScheme)?.value ?? options[0].value;
 }
 
 export const defaultComponentLib = {

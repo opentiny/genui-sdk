@@ -7,9 +7,13 @@ export {
   NG_THEME_OPTIONS,
   getThemeOptions,
   resolveSupportedTheme,
+  getThemeColorScheme,
+  matchThemeByColorScheme,
   ELEMENT_PLUS_THEME_OPTIONS,
   componentLibOptionsByFramework,
   defaultComponentLib,
   useMaterialsConfig,
   type MaterialsCache,
+  type ThemeOption,
+  type ThemeOptionColorScheme,
 } from './materials-options';
