@@ -2,6 +2,10 @@ export const THEME_PREVIEW_COLOR_PRESETS = {
   light: {
     previewBorder: '#e6e6e6',
     previewBg: '#ffffff',
+    topbarBg: '#f5f5f5',
+    navBtnBg: '#ffffff',
+    navBtnBorder: '#d9d9d9',
+    primaryColor: '#1476ff',
     sidebarBg: '#fafafa',
     mainBg: '#f5f5f5',
     skeletonBg: '#e6e6e6',
@@ -14,6 +18,10 @@ export const THEME_PREVIEW_COLOR_PRESETS = {
   lite: {
     previewBorder: '#d9e7f6',
     previewBg: '#ffffff',
+    topbarBg: '#f0f0f0',
+    navBtnBg: '#ffffff',
+    navBtnBorder: '#e5e5e5',
+    primaryColor: '#1476ff',
     sidebarBg: '#ffffff',
     mainBg: '#f0f0f0',
     skeletonBg: '#d6e8ff',
@@ -26,6 +34,10 @@ export const THEME_PREVIEW_COLOR_PRESETS = {
   dark: {
     previewBorder: '#303030',
     previewBg: '#191919',
+    topbarBg: '#232323',
+    navBtnBg: '#191919',
+    navBtnBorder: '#3a3a3a',
+    primaryColor: '#3c7dff',
     sidebarBg: '#232323',
     mainBg: '#191919',
     skeletonBg: '#3a3a3a',

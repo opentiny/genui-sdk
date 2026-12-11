@@ -19,6 +19,10 @@ const props = defineProps<{
   customActions?: Record<string, CustomAction>;
   rendererId?: string;
   rendererState?: Record<string, unknown>;
+  /** Playground / GenUI 主题（light / dark / auto），透传给 React GenuiConfigProvider */
+  theme?: string;
+  /** Playground / GenUI 语言（zh_CN / en_US），透传给 React GenuiConfigProvider */
+  locale?: string;
 }>();
 
 const containerRef = ref<HTMLDivElement>();
@@ -63,6 +67,8 @@ function buildContentProps(): ReactHostContentProps | null {
     customActions: props.customActions ? toRaw(props.customActions) : undefined,
     id: props.rendererId,
     state: props.rendererState,
+    theme: props.theme,
+    locale: props.locale,
   };
 }
 
@@ -107,7 +113,15 @@ onMounted(async () => {
 
 watch(() => props.schema, () => syncReactProps(), { deep: true, flush: 'post' });
 watch(
-  () => [props.generating, props.isJsonComplete, props.customActions, props.rendererId, props.rendererState],
+  () => [
+    props.generating,
+    props.isJsonComplete,
+    props.customActions,
+    props.rendererId,
+    props.rendererState,
+    props.theme,
+    props.locale,
+  ],
   () => syncReactProps(),
   { deep: true },
 );

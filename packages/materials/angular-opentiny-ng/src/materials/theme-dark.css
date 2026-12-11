@@ -1,0 +1,94 @@
+/* TinyNG 暗色主题变量覆盖包。
+ * 与 @opentiny/ng-themes 的主题包同构：声明在 :root 上，由 applyThemeStyle 改写为 CE 宿主选择器后注入。
+ * 注意：CSS 自定义属性的 var() 在声明元素上即完成替换，后代继承的是已解析值；
+ * 因此仅覆盖 base 色板无法影响声明在 :root 的 common 变量——common 语义色必须在此扁平化直覆。
+ * base 覆盖仍保留：组件私有变量（如 --ti-button-primary-bg-color）在组件元素上声明 var()，会跟随 base 覆盖。
+ * 色板对齐 OpenTiny 暗色视觉：页面 #1A1A1A、面板 #262626、主文本 #E6E6E6。 */
+:root {
+  /* 一、基础色板反转（供组件私有变量回退） */
+
+  --ti-base-color-common-9: #0D0D0D;
+  --ti-base-color-common-8: #121212;
+  --ti-base-color-common-7: #E6E6E6; /* 一级文本 */
+  --ti-base-color-common-6: #333333;
+  --ti-base-color-common-5: #B3B3B3; /* 二级文本/图标 */
+  --ti-base-color-common-4: #4D4D4D;
+  --ti-base-color-common-3: #808080; /* 弱化文本 */
+  --ti-base-color-common-2: #595959; /* 禁用文本/常规边框 */
+  --ti-base-color-common-1: #333333;
+  --ti-base-color-bg-6: #1A1A1A; /* 页面背景 */
+  --ti-base-color-bg-5: #2E2E2E;
+  --ti-base-color-bg-4: #262626;
+  --ti-base-color-bg-3: #3D3D3D;
+  --ti-base-color-bg-2: #262626; /* 次要按钮/面板背景 */
+  --ti-base-color-bg-1: #333333;
+  --ti-base-color-brand-8: #4C66C0;
+  --ti-base-color-brand-7: #7693F5; /* 链接/高亮文本 */
+  --ti-base-color-brand-5: #96ADFA;
+  --ti-base-color-brand-4: #BECCFA;
+  --ti-base-color-brand-3: #3D4A6B;
+  --ti-base-color-brand-2: #2A3550; /* 选中背景 */
+  --ti-base-color-brand-1: #232C42;
+  --ti-base-color-error-2: #6B2E2A;
+  --ti-base-color-error-1: #3A2220;
+  --ti-base-color-success-2: #1F5C48;
+  --ti-base-color-success-1: #12332A;
+  --ti-base-color-warn-2: #6B4A26;
+  --ti-base-color-warn-1: #3A2A18;
+  --ti-base-color-prompt-1: #1E2A47;
+  /* 二、common 语义色扁平化直覆（由 theme-default 引用关系解析生成） */
+  --ti-common-color-success-bg: #12332A;
+  --ti-common-color-success-border: #1F5C48;
+  --ti-common-color-error-bg: #3A2220;
+  --ti-common-color-error-border-secondary: #6B2E2A;
+  --ti-common-color-warn-bg: #3A2A18;
+  --ti-common-color-warn-border: #6B4A26;
+  --ti-common-color-prompt-text: #7693F5;
+  --ti-common-color-prompt-bg: #1E2A47;
+  --ti-common-color-prompt-border: #3D4A6B;
+  --ti-common-color-text-primary: #E6E6E6;
+  --ti-common-color-text-secondary: #B3B3B3;
+  --ti-common-color-text-weaken: #808080;
+  --ti-common-color-text-disabled: #595959;
+  --ti-common-color-text-darkbg: #E6E6E6;
+  --ti-common-color-text-darkbg-disabled: #808080;
+  --ti-common-color-text-link: #7693F5;
+  --ti-common-color-text-link-hover: #96ADFA;
+  --ti-common-color-text-link-darkbg: #BECCFA;
+  --ti-common-color-text-link-darkbg-hover: #3D4A6B;
+  --ti-common-color-text-highlight: #7693F5;
+  --ti-common-color-text-gray-disabled: #808080;
+  --ti-common-color-icon-normal: #B3B3B3;
+  --ti-common-color-icon-disabled: #595959;
+  --ti-common-color-icon-graybg-normal: #B3B3B3;
+  --ti-common-color-icon-graybg-disabled: #333333;
+  --ti-common-color-icon-darkbg-normal: #B3B3B3;
+  --ti-common-color-icon-darkbg-hover: #96ADFA;
+  --ti-common-color-icon-darkbg-active: #96ADFA;
+  --ti-common-color-icon-darkbg-disabled: #595959;
+  --ti-common-color-line-normal: #595959;
+  --ti-common-color-line-hover: #B3B3B3;
+  --ti-common-color-line-disabled: #333333;
+  --ti-common-color-line-dividing: #333333;
+  --ti-common-color-dash-line-normal: #808080;
+  --ti-common-color-dash-line-hover: #7693F5;
+  --ti-common-color-bg-normal: #1A1A1A;
+  --ti-common-color-bg-disabled: #2E2E2E;
+  --ti-common-color-bg-hover: #4C66C0;
+  --ti-common-color-bg-gray: #262626;
+  --ti-common-color-bg-secondary: #595959;
+  --ti-common-bg-minor: #262626;
+  --ti-common-bg-minor-hover: #333333;
+  --ti-common-bg-minor-active: #3D3D3D;
+  --ti-common-color-bg-white-normal: #262626;
+  --ti-common-color-bg-white-emphasize: #232C42;
+  --ti-common-color-bg-light-normal: #2A3550;
+  --ti-common-color-bg-light-emphasize: #3D4A6B;
+  --ti-common-color-bg-dark-normal: #333333;
+  --ti-common-color-bg-dark-emphasize: #4D4D4D;
+  --ti-common-color-bg-dark-active: #1A1A1A;
+  --ti-common-color-bg-dark-deep: #333333;
+  --ti-common-color-bg-dark-disabled: #333333;
+  --ti-common-color-bg-navigation: #121212;
+  --ti-common-color-bg-dark-select: #0D0D0D;
+}

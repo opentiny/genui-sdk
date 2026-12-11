@@ -3,26 +3,11 @@ import { TinyRadioGroup, TinyRadio, TinyCheckbox } from '@opentiny/vue';
 import { inject, computed, watch } from 'vue';
 import { t } from '../../i18n';
 import { PlaygroundMode } from '../../constants';
-import {
-  getFrameworkOptions,
-  componentLibOptionsByFramework,
-  MATERIAL_THEME_OPTIONS,
-  ELEMENT_PLUS_THEME_OPTIONS,
-} from './materials-options';
+import { getFrameworkOptions, componentLibOptionsByFramework, getThemeOptions } from './materials-options';
+import { ThemePreviewCard } from '../theme-preview';
 import vueIcon from '../../assets/images/vue.svg';
 import angularIcon from '../../assets/images/angular.svg';
 import reactIcon from '../../assets/images/react.svg';
-import themeLight from '../../assets/images/theme-light.png';
-import themeDark from '../../assets/images/theme-dark.png';
-import themeLite from '../../assets/images/theme-lite.png';
-import themeAuto from '../../assets/images/theme-auto.png';
-
-const themePreviewMap = {
-  light: themeLight,
-  dark: themeDark,
-  lite: themeLite,
-  auto: themeAuto,
-};
 
 const props = defineProps({
   theme: { type: String, default: 'light' },
@@ -40,32 +25,26 @@ const frameworkIconMap = {
 };
 
 const componentLibOptions = computed(() => componentLibOptionsByFramework[framework.value]);
-const themeOptions = computed(() =>
-  componentLib.value === 'ElementPlus' ? ELEMENT_PLUS_THEME_OPTIONS : MATERIAL_THEME_OPTIONS,
-);
+const themeOptions = computed(() => getThemeOptions(framework.value, componentLib.value));
 
 const componentLibModel = computed({
   get: () => componentLib.value,
   set: (val) => setComponentLib(val),
 });
 
-// 切换组件库后，若当前主题不被新库支持，回退到默认主题，避免没有主题卡片被选中
+// 切换框架/组件库后把不被支持的主题收敛到该栈第一个主题；flush: 'post' 确保读到的是新框架的 prop
 watch(
-  () => componentLib.value,
-  (lib) => {
-    const options = lib === 'ElementPlus' ? ELEMENT_PLUS_THEME_OPTIONS : MATERIAL_THEME_OPTIONS;
-    if (!options.some((item) => item.value === props.theme)) {
-      emit('update:theme', options[0].value);
+  () => [framework.value, componentLib.value],
+  () => {
+    if (!themeOptions.value.some((item) => item.value === props.theme)) {
+      emit('update:theme', themeOptions.value[0].value);
     }
   },
+  { immediate: true, flush: 'post' },
 );
 
 const handleSetFramework = (name) => {
   setFramework(name);
-  // Angular 和 React 不支持主题切换, 默认设置为 light 主题
-  if (name === 'Angular' || name === 'React') {
-    emit('update:theme', MATERIAL_THEME_OPTIONS[0].value);
-  }
 };
 </script>
 
@@ -98,29 +77,27 @@ const handleSetFramework = (name) => {
       </tiny-radio-group>
     </div>
 
-    <template v-if="framework === 'Vue' && (componentLib === 'TinyVue' || componentLib === 'ElementPlus')">
-      <div class="config-title">{{ t('materials.theme') }}</div>
-      <div class="theme-card-group" role="radiogroup" :aria-label="t('materials.theme')">
-        <div v-for="item in themeOptions" :key="item.value" class="theme-card-item">
-          <div
-            class="theme-card"
-            :class="[`theme-card--${item.value}`, { 'theme-card--active': theme === item.value }]"
-            role="radio"
-            :aria-checked="theme === item.value"
-            tabindex="0"
-            @click="emit('update:theme', item.value)"
-            @keydown.enter="emit('update:theme', item.value)"
-            @keydown.space.prevent="emit('update:theme', item.value)"
-          >
-            <tiny-checkbox v-if="theme === item.value" class="theme-card__check" :model-value="true" @click.stop />
-            <img class="theme-card__image" :src="themePreviewMap[item.value]" :alt="t(item.textKey)" />
-          </div>
-          <span class="theme-card__label" :class="{ 'theme-card__label--active': theme === item.value }">
-            {{ t(item.textKey) }}
-          </span>
+    <div class="config-title">{{ t('materials.theme') }}</div>
+    <div class="theme-card-group" role="radiogroup" :aria-label="t('materials.theme')">
+      <div v-for="item in themeOptions" :key="item.value" class="theme-card-item">
+        <div
+          class="theme-card"
+          :class="[`theme-card--${item.value}`, { 'theme-card--active': theme === item.value }]"
+          role="radio"
+          :aria-checked="theme === item.value"
+          tabindex="0"
+          @click="emit('update:theme', item.value)"
+          @keydown.enter="emit('update:theme', item.value)"
+          @keydown.space.prevent="emit('update:theme', item.value)"
+        >
+          <tiny-checkbox v-if="theme === item.value" class="theme-card__check" :model-value="true" @click.stop />
+          <ThemePreviewCard :theme="item.value" />
         </div>
+        <span class="theme-card__label" :class="{ 'theme-card__label--active': theme === item.value }">
+          {{ t(item.textKey) }}
+        </span>
       </div>
-    </template>
+    </div>
   </div>
 </template>
 
@@ -224,6 +201,7 @@ const handleSetFramework = (name) => {
     box-sizing: border-box;
     border: 1px solid #e6e6e6;
     border-radius: 8px;
+    padding: 8px 8px 0;
     cursor: pointer;
     user-select: none;
     overflow: hidden;
@@ -243,19 +221,6 @@ const handleSetFramework = (name) => {
     :deep(.tiny-checkbox__label) {
       display: none;
     }
-  }
-
-  .theme-card__image {
-    display: block;
-    width: 100%;
-    height: 96px;
-    border-radius: 6px;
-    object-fit: cover;
-  }
-
-  .theme-card-item:first-child .theme-card__image {
-    transform: scale(1.06);
-    transform-origin: center top;
   }
 
   .theme-card__label {

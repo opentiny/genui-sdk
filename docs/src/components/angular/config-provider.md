@@ -11,6 +11,37 @@
 - **默认值**: `'tiny-genui-config-provider'`
 - **说明**: 容器元素的 id，用于标识配置提供者实例。
 
+### theme
+
+- **类型**: `string`
+- **必填**: 否
+- **默认值**: `undefined`（不主动调用 runtime）
+- **说明**: 主题标识。传入后会与 `locale` 一起交给物料声明的 `runtimeFactory`，由其 `apply()` 执行主题切换。Angular OpenTiny NG 物料支持 `light` / `dark`：`light` 为默认主题，`dark` 为物料包自维护的暗色变量覆盖包，通过注入作用域化的主题 CSS 变量生效，切换主题即时生效、无需重建渲染子树。
+
+### locale
+
+- **类型**: `string`
+- **必填**: 否
+- **默认值**: `undefined`（不主动调用 runtime）
+- **说明**: 语言标识，使用 `language_REGION` 形式，例如 `zh_CN`、`en_US`。传入后由 `runtimeFactory` 的 `apply()` 切换物料语言，例如 Angular OpenTiny NG 会调用 `TiLocale.setLocale`。`theme` 和 `locale` 都不传时不会调用 runtime，避免嵌套 ConfigProvider 覆盖外层配置。
+
+> TinyNG 的 locale 是全局设置，已挂载组件不会自动响应；切换语言时需要重建渲染内容（playground 的 Angular CE 通过重挂载处理）。未传 `locale` 时运行时不会调用 `TiLocale.setLocale`，应用当前语言保持不变。
+
+```ts
+@Component({
+  imports: [GenuiConfigProvider, GenuiRenderer],
+  template: `
+    <genui-config-provider [materials]="materials" locale="en_US" theme="light">
+      <genui-renderer [content]="schema"></genui-renderer>
+    </genui-config-provider>
+  `,
+})
+export class GenuiExample {
+  materials = materials;
+  schema = '';
+}
+```
+
 ### materials
 
 - **类型**: `IMaterials`
@@ -82,7 +113,9 @@ export class GenuiExample {
 
 ## 嵌套使用
 
-`GenuiConfigProvider` 支持嵌套。内层未传入 `notify` 时会自动继承父级配置；传入时覆盖父级。
+`GenuiConfigProvider` 支持嵌套。内层未传入 `materials` / `notify` 时会自动继承父级配置；传入时覆盖父级。`theme` / `locale` 只有显式传入时才会调用 runtime，因此内层可以单独覆盖语言或主题。
+
+注意：runtime 收到的始终是内层自己的配置，**不会继承父级传入的值**。内层只传 `theme` 时，运行时收到的 `locale` 是 `undefined`——Angular OpenTiny NG 物料此时不会调用 `TiLocale.setLocale`，因此不会把应用的全局语言重置成默认值。如果内层需要使用特定语言，请显式传入 `locale`。
 
 ```ts
 @Component({

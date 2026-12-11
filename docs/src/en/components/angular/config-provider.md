@@ -11,6 +11,37 @@
 - **Default**: `'tiny-genui-config-provider'`
 - **Description**: The id of the host element, used to identify the provider instance.
 
+### theme
+
+- **Type**: `string`
+- **Required**: No
+- **Default**: `undefined` (runtime is not invoked)
+- **Description**: Theme identifier. When provided, it is passed to the materials `runtimeFactory` together with `locale`, and its `apply()` performs the switch. Angular OpenTiny NG materials support `light` / `dark`: `light` is the default theme, and `dark` is a dark variable override pack maintained by the materials package itself. Both take effect by injecting scoped theme CSS variables; switching themes applies immediately and does not rebuild the rendered subtree.
+
+### locale
+
+- **Type**: `string`
+- **Required**: No
+- **Default**: `undefined` (runtime is not invoked)
+- **Description**: Locale identifier in `language_REGION` form, such as `zh_CN` or `en_US`. When provided, `runtimeFactory.apply()` switches the materials locale; Angular OpenTiny NG calls `TiLocale.setLocale`. If neither `theme` nor `locale` is provided, the runtime is not invoked, so nested ConfigProviders do not override outer settings.
+
+> TinyNG locale is global. Already-mounted components do not react automatically; recreate the rendered content when switching locales (the playground's Angular CE remounts). When `locale` is omitted the runtime does not call `TiLocale.setLocale`, so the application's current locale is left unchanged.
+
+```ts
+@Component({
+  imports: [GenuiConfigProvider, GenuiRenderer],
+  template: `
+    <genui-config-provider [materials]="materials" locale="en_US" theme="light">
+      <genui-renderer [content]="schema"></genui-renderer>
+    </genui-config-provider>
+  `,
+})
+export class GenuiExample {
+  materials = materials;
+  schema = '';
+}
+```
+
 ### materials
 
 - **Type**: `IMaterials`
@@ -82,7 +113,9 @@ export class GenuiExample {
 
 ## Nesting
 
-`GenuiConfigProvider` can be nested. When the inner provider does not pass `notify`, it inherits the parent handler; passing `notify` overrides it.
+`GenuiConfigProvider` can be nested. When the inner provider does not pass `materials` / `notify`, it inherits the parent configuration; passing them overrides it. `theme` / `locale` only invoke the runtime when explicitly provided, so an inner provider can override the locale or theme on its own.
+
+Note that the runtime always receives the inner provider's own config and never **inherits the parent's values**. When the inner provider passes only `theme`, the runtime receives `locale: undefined`; the Angular OpenTiny NG materials skip `TiLocale.setLocale` in that case, so the application's global locale is not reset. Pass `locale` explicitly when the inner provider needs a specific language.
 
 ```ts
 @Component({
