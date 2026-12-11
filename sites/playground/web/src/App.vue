@@ -34,7 +34,7 @@ import {
 } from './continue-writing';
 import useIcon from './use-icon';
 import { getMixedContentHandler, getMessageRendererAngular, getMessageRendererReact } from './message-renderers';
-import { locale, t } from './i18n';
+import { t } from './i18n';
 import { useRoute } from 'vue-router';
 import { PlaygroundMode } from './constants';
 
@@ -420,7 +420,6 @@ onUnmounted(() => {
   <TopIconsRenderer style="height: 0" />
   <div class="genui-playground">
     <PlaygroundSidebar
-      :key="locale"
       v-model:expanded="isSidebarOpen"
       :theme="theme"
       @update:theme="setTheme"
