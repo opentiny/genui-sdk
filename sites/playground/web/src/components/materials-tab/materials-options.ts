@@ -49,10 +49,10 @@ export const ANT_THEME_OPTIONS: ThemeOption[] = [
   { textKey: 'materials.themeAuto', value: 'auto', colorScheme: 'system' },
 ];
 
-/** TinyNG 仅提供品牌色主题，未提供暗色主题 */
+/** TinyNG 官方仅提供默认亮色主题；暗色由物料包自维护的变量覆盖包提供 */
 export const NG_THEME_OPTIONS: ThemeOption[] = [
   { textKey: 'materials.themeLight', value: 'light', colorScheme: 'light' },
-  { textKey: 'materials.themePurple', value: 'purple', colorScheme: 'light' },
+  { textKey: 'materials.themeDark', value: 'dark', colorScheme: 'dark' },
 ];
 
 export function getThemeOptions(framework: string, componentLib: string) {

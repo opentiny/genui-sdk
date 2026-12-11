@@ -16,7 +16,7 @@
 - **Type**: `string`
 - **Required**: No
 - **Default**: `undefined` (runtime is not invoked)
-- **Description**: Theme identifier. When provided, it is passed to the materials `runtimeFactory` together with `locale`, and its `apply()` performs the switch. Angular OpenTiny NG materials support `light` / `purple` (TinyNG brand themes): `light` is the default theme, while `purple` takes effect by injecting scoped theme CSS variables. Switching themes applies immediately and does not rebuild the rendered subtree.
+- **Description**: Theme identifier. When provided, it is passed to the materials `runtimeFactory` together with `locale`, and its `apply()` performs the switch. Angular OpenTiny NG materials support `light` / `dark`: `light` is the default theme, and `dark` is a dark variable override pack maintained by the materials package itself. Both take effect by injecting scoped theme CSS variables; switching themes applies immediately and does not rebuild the rendered subtree.
 
 ### locale
 

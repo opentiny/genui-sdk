@@ -529,9 +529,6 @@ importers:
       '@opentiny/ng':
         specifier: ^1.0.3
         version: 1.0.3(98dd0817aa1dff67a4fd9dd85b45785b)
-      '@opentiny/ng-themes':
-        specifier: ^1.0.3
-        version: 1.0.3
     devDependencies:
       escape-string-regexp:
         specifier: ^1.0.5

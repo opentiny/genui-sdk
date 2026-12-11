@@ -47,21 +47,4 @@ export const THEME_PREVIEW_COLOR_PRESETS = {
     senderBorder: '#333333',
     senderBg: '#191919',
   },
-  /** TinyNG 品牌紫（theme-purple.css）：表面保持白色，品牌色换紫（brand-6 #a97af8） */
-  purple: {
-    previewBorder: '#e0d5fb',
-    previewBg: '#ffffff',
-    topbarBg: '#f5f0ff',
-    navBtnBg: '#ffffff',
-    navBtnBorder: '#d8c2ff',
-    primaryColor: '#a97af8',
-    sidebarBg: '#f5f0ff',
-    mainBg: '#ffffff',
-    skeletonBg: '#e7d9ff',
-    newTaskBg: '#a97af8',
-    bubbleBorder: '#d8c2ff',
-    bubbleBg: 'transparent',
-    senderBorder: '#d8c2ff',
-    senderBg: '#ffffff',
-  },
 };

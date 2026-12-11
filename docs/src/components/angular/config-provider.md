@@ -16,7 +16,7 @@
 - **类型**: `string`
 - **必填**: 否
 - **默认值**: `undefined`（不主动调用 runtime）
-- **说明**: 主题标识。传入后会与 `locale` 一起交给物料声明的 `runtimeFactory`，由其 `apply()` 执行主题切换。Angular OpenTiny NG 物料支持 `light` / `purple`（TinyNG 品牌色主题）：`light` 为默认主题，`purple` 通过注入作用域化的主题 CSS 变量生效，切换主题即时生效、无需重建渲染子树。
+- **说明**: 主题标识。传入后会与 `locale` 一起交给物料声明的 `runtimeFactory`，由其 `apply()` 执行主题切换。Angular OpenTiny NG 物料支持 `light` / `dark`：`light` 为默认主题，`dark` 为物料包自维护的暗色变量覆盖包，通过注入作用域化的主题 CSS 变量生效，切换主题即时生效、无需重建渲染子树。
 
 ### locale
 

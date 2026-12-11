@@ -135,7 +135,7 @@ const setTheme = (value) => {
 /**
  * 卡片主题：激活技术栈的卡片直接用激活主题；
  * 非激活技术栈的卡片按激活主题的 colorScheme 反向匹配该栈第一个同深浅色的主题 id，
- * 保证共存卡片明暗一致；目标栈没有同深浅色主题时（如 TinyNG 无暗色）回退其第一个主题。
+ * 保证共存卡片明暗一致；目标栈没有同深浅色主题时回退其第一个主题。
  */
 const cardTheme = (cardFramework) => {
   if (cardFramework === framework.value) {
@@ -145,8 +145,8 @@ const cardTheme = (cardFramework) => {
   return matchThemeByColorScheme(cardFramework, defaultComponentLib[cardFramework], colorScheme);
 };
 
-/** 聊天区跟随激活框架的主题；purple 不被 TinyVue/EP 认识，映射为 light 防止回退系统深浅色 */
-const chatAreaTheme = computed(() => (theme.value === 'purple' ? 'light' : theme.value));
+/** 聊天区跟随激活框架的主题；主题选项已收敛到各栈支持集合，Vue shell 均能识别 */
+const chatAreaTheme = computed(() => theme.value);
 
 let latestModelFeaturesRequest = 0;
 

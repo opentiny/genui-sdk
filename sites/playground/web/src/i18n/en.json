@@ -39,10 +39,9 @@
       "themeDark": "Dark",
       "themeLite": "Lite",
       "themeAuto": "System",
-      "themePurple": "Purple",
-      "frameworkVue": "Vue framework",
-      "frameworkAngular": "Angular framework",
-      "frameworkReact": "React framework"
+      "frameworkVue": "Vue",
+      "frameworkAngular": "Angular",
+      "frameworkReact": "React"
     },
   "model": {
     "select": "Model",
