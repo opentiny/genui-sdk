@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { ref, computed } from 'vue';
+import { computed } from 'vue';
 import { TinyButton } from '@opentiny/vue';
 import { AutoTip } from '@opentiny/vue-directive';
 import { iconRefresh, iconCopy } from '@opentiny/vue-icon';
@@ -14,7 +14,7 @@ const RefreshIcon = iconRefresh();
 const CopyIcon = iconCopy();
 
 const vAutoTip = AutoTip;
-const copyTooltip = ref(t('chatFooter.copy'));
+const copyTooltip = computed(() => t('chatFooter.copy'));
 
 const isLastBubble = computed(() => {
   const { messages } = props.messageManager;

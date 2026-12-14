@@ -79,7 +79,7 @@
     "devDoc": "Documentation",
     "skill": {
       "title": "Start your GenUI project with one sentence",
-      "description": "Use Agents to speed up development, turning tedious installation, configuration, and setup into a single sentence so you can start building GenUI apps with ease.",
+      "description": "Use Agents to speed up development, turning tedious installation, configuration, and setup into a single sentence so you can start building GenUI apps on Vue, Angular, or React with ease.",
       "prompt": "Install and use @opentiny/genui-sdk-integration-skill to initialize a Vue 3-based GenUI SDK quick-start project for me, and integrate the @opentiny/genui-sdk-materials-vue-opentiny-vue materials. When finished, start the project and verify that it runs.",
       "copyPrompt": "Copy prompt",
       "copySuccess": "Copied",
@@ -122,7 +122,7 @@
     },
     "stack": {
       "title": "Multi-stack support",
-      "description": "Vue and Angular renderers, plus extensibility for custom tech stacks"
+      "description": "Built-in Vue, Angular, and React renderers, plus extensibility for custom tech stacks"
     },
     "more": {
       "title": "More features",

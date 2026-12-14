@@ -3,7 +3,7 @@ import { iconRefresh, iconCopy, IconArrowRight, IconArrowLeft } from '@opentiny/
 import { TinyButton } from '@opentiny/vue';
 import { AutoTip } from '@opentiny/vue-directive';
 import { GENUI_CONFIG } from '@opentiny/genui-sdk-vue';
-import { ref, computed, inject } from 'vue';
+import { computed, inject } from 'vue';
 import copy from 'clipboard-copy';
 import type { IBubbleSlotsProps } from './common.types';
 import { useGenerateMore } from '../continue-writing';
@@ -24,7 +24,7 @@ const CopyIcon = iconCopy();
 const ArrowRightIcon = IconArrowRight();
 const ArrowLeftIcon = IconArrowLeft();
 
-const copyTooltip = ref(t('chatFooter.copy'));
+const copyTooltip = computed(() => t('chatFooter.copy'));
 
 const isLastBubble = computed(() => {
   const { messages } = props.messageManager;

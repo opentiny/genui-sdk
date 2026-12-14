@@ -69,15 +69,19 @@ const props = defineProps<{
 const { t } = useI18n();
 const opened = ref(props.defaultOpen ?? false);
 
-const textAndIconMap = new Map<string, { text: string; icon: Component }>([
-  ['running', { text: t('toolStatus.running'), icon: IconLoading }],
-  ['success', { text: t('toolStatus.success'), icon: IconPlugin }],
-  ['failed', { text: t('toolStatus.failed'), icon: IconError }],
-  ['cancelled', { text: t('toolStatus.cancelled'), icon: IconCancelled }],
-]);
+// computed 包裹：t() 依赖响应式 locale，切语言时状态文案需随之更新
+const textAndIconMap = computed(
+  () =>
+    new Map<string, { text: string; icon: Component }>([
+      ['running', { text: t('toolStatus.running'), icon: IconLoading }],
+      ['success', { text: t('toolStatus.success'), icon: IconPlugin }],
+      ['failed', { text: t('toolStatus.failed'), icon: IconError }],
+      ['cancelled', { text: t('toolStatus.cancelled'), icon: IconCancelled }],
+    ]),
+);
 
 const textAndIcon = computed(() => {
-  return textAndIconMap.get(props.status) || { text: '', icon: IconPlugin };
+  return textAndIconMap.value.get(props.status) || { text: '', icon: IconPlugin };
 });
 
 const classes = useCssModule();

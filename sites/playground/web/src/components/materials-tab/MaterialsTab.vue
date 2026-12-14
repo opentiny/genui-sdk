@@ -32,7 +32,7 @@ const componentLibModel = computed({
   set: (val) => setComponentLib(val),
 });
 
-// 切换框架/组件库后把不被支持的主题收敛到默认主题；flush: 'post' 确保读到的是新框架的 prop，避免旧值覆盖记忆
+// 切换框架/组件库后把不被支持的主题收敛到该栈第一个主题；flush: 'post' 确保读到的是新框架的 prop
 watch(
   () => [framework.value, componentLib.value],
   () => {

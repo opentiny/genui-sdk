@@ -1,6 +1,6 @@
 import type { ILocaleDescriptor, IThemeDescriptor, MaterialsRuntimeFactory } from '@opentiny/genui-sdk-core';
 import { TiLocale } from '@opentiny/ng';
-import themePurpleCss from '@opentiny/ng-themes/theme-purple.css?raw';
+import themeDarkCss from './theme-dark.css?raw';
 import { installTinyNgLiveLocale } from './locale-live';
 import { applyThemeStyle } from './theme-styles';
 
@@ -9,12 +9,12 @@ installTinyNgLiveLocale();
 
 const themes: IThemeDescriptor[] = [
   { id: 'light', colorScheme: 'light' },
-  { id: 'purple', colorScheme: 'light' },
+  { id: 'dark', colorScheme: 'dark' },
 ];
 
-// light 是 CE styles.css 内联的默认主题，无需覆盖
+// light 是 CE styles.css 内联的默认主题，无需覆盖；dark 为物料包自维护的变量覆盖包（TinyNG 官方未提供暗色）
 const themeCssMap: Record<string, string> = {
-  purple: themePurpleCss,
+  dark: themeDarkCss,
 };
 
 function resolveTheme(theme: string): IThemeDescriptor {

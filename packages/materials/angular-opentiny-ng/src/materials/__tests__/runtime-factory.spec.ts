@@ -25,30 +25,31 @@ afterEach(() => {
 describe('angular-opentiny-ng runtimeFactory', () => {
   it('声明支持的主题与语言', () => {
     const runtime = runtimeFactory();
-    expect(runtime.themes?.map((item) => item.id)).toEqual(['light', 'purple']);
+    expect(runtime.themes?.map((item) => item.id)).toEqual(['light', 'dark']);
     expect(runtime.locales?.map((item) => item.id)).toEqual(['zh_CN', 'en_US', 'es_US', 'fr_FR', 'pt_BR']);
   });
 
-  it('apply 解析主题：light 清除覆盖，purple 注入紫色主题变量', () => {
+  it('apply dark 注入暗色变量覆盖包并声明 dark colorScheme', () => {
     const runtime = runtimeFactory();
 
-    const purple = runtime.apply({ theme: 'purple' });
-    expect(purple.theme).toEqual({ id: 'purple', colorScheme: 'light' });
+    const dark = runtime.apply({ theme: 'dark' });
+    expect(dark.theme).toEqual({ id: 'dark', colorScheme: 'dark' });
     const style = getThemeStyle();
-    expect(style?.textContent).toContain('--ti-base-color-brand-6: #a97af8');
+    expect(style?.textContent).toContain('--ti-common-color-bg-white-normal: #262626');
+    expect(style?.textContent).toContain('--ti-base-color-common-7: #E6E6E6');
     expect(style?.textContent).not.toContain(':root');
 
-    const light = runtime.apply({ theme: 'light' });
-    expect(light.theme).toEqual({ id: 'light', colorScheme: 'light' });
+    // 暗色切回 light 清除覆盖
+    runtime.apply({ theme: 'light' });
     expect(getThemeStyle()).toBeNull();
   });
 
   it('apply 未声明的主题 id 回退 light', () => {
     const runtime = runtimeFactory();
-    runtime.apply({ theme: 'purple' });
+    runtime.apply({ theme: 'dark' });
     expect(getThemeStyle()).toBeTruthy();
 
-    const fallback = runtime.apply({ theme: 'dark' });
+    const fallback = runtime.apply({ theme: 'neon' });
     expect(fallback.theme).toEqual({ id: 'light', colorScheme: 'light' });
     expect(getThemeStyle()).toBeNull();
   });
