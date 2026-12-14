@@ -25,7 +25,7 @@
 - **默认值**: `undefined`（不主动调用 runtime）
 - **说明**: 语言标识，使用 `language_REGION` 形式，例如 `zh_CN`、`en_US`。传入后由 `runtimeFactory` 的 `apply()` 切换物料语言，例如 Angular OpenTiny NG 会调用 `TiLocale.setLocale`。`theme` 和 `locale` 都不传时不会调用 runtime，避免嵌套 ConfigProvider 覆盖外层配置。
 
-> TinyNG 的 locale 是全局设置，已挂载组件不会自动响应；切换语言时需要重建渲染内容（playground 的 Angular CE 通过重挂载处理）。未传 `locale` 时运行时不会调用 `TiLocale.setLocale`，应用当前语言保持不变。
+> TinyNG 的 locale 是全局设置。Angular OpenTiny NG 运行时会在切换语言时刷新已挂载组件的文案，不必重建渲染内容。未传 `locale` 时运行时不会调用 `TiLocale.setLocale`，应用当前语言保持不变。
 
 ```ts
 @Component({

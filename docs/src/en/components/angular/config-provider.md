@@ -25,7 +25,7 @@
 - **Default**: `undefined` (runtime is not invoked)
 - **Description**: Locale identifier in `language_REGION` form, such as `zh_CN` or `en_US`. When provided, `runtimeFactory.apply()` switches the materials locale; Angular OpenTiny NG calls `TiLocale.setLocale`. If neither `theme` nor `locale` is provided, the runtime is not invoked, so nested ConfigProviders do not override outer settings.
 
-> TinyNG locale is global. Already-mounted components do not react automatically; recreate the rendered content when switching locales (the playground's Angular CE remounts). When `locale` is omitted the runtime does not call `TiLocale.setLocale`, so the application's current locale is left unchanged.
+> TinyNG locale is global. The Angular OpenTiny NG runtime refreshes text in already-mounted components when the locale changes, so the rendered content does not need to be recreated. When `locale` is omitted the runtime does not call `TiLocale.setLocale`, so the application's current locale is left unchanged.
 
 ```ts
 @Component({

@@ -1,7 +1,11 @@
 import type { ILocaleDescriptor, IThemeDescriptor, MaterialsRuntimeFactory } from '@opentiny/genui-sdk-core';
 import { TiLocale } from '@opentiny/ng';
 import themePurpleCss from '@opentiny/ng-themes/theme-purple.css?raw';
+import { installTinyNgLiveLocale } from './locale-live';
 import { applyThemeStyle } from './theme-styles';
+
+// 在任何 ti-* 实例创建前挂上语言补丁。测试里 @opentiny/ng 被 mock 时安装会直接跳过。
+installTinyNgLiveLocale();
 
 const themes: IThemeDescriptor[] = [
   { id: 'light', colorScheme: 'light' },
