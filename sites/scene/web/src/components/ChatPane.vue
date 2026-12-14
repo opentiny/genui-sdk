@@ -4,7 +4,7 @@ import { TrChatUI } from '@opentiny/tiny-robot-chat'
 import { IconAi, IconUser } from '@opentiny/tiny-robot-svgs'
 import type { Scenario, ScenarioPane } from '../data/cases'
 import type { GenuiChatController } from '../chat/use-genui-chat'
-import { GENUI_PANE_ACTIONS } from '../chat/renderers/context'
+import { GENUI_PANE_ACTIONS, GENUI_PANE_LABEL } from '../chat/renderers/context'
 import { genuiContentRendererMatches } from '../chat/renderers'
 import GenuiProvider from '../chat/GenuiProvider.vue'
 import ChatThread from '../chat/ChatThread.vue'
@@ -30,6 +30,7 @@ provide(
   GENUI_PANE_ACTIONS,
   props.controller?.reuse ? { getToolResult: props.controller.getToolResultAction } : {}
 )
+provide(GENUI_PANE_LABEL, props.pane.label)
 
 const chatUi = computed(() => ({
   header: false as const,

@@ -1,6 +1,9 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, inject, ref } from 'vue'
+import type { ScenarioPane } from '../../data/cases'
 import type { GenuiStatsItem } from '../types'
+import { GENUI_PANE_LABEL } from './context'
+import StatsCard from '../../components/StatsCard.vue'
 
 const props = defineProps<{
   message: { content?: unknown }
@@ -11,46 +14,25 @@ const item = computed<GenuiStatsItem | undefined>(() => {
   const content = props.message.content
   return Array.isArray(content) ? (content[props.contentIndex] as GenuiStatsItem) : undefined
 })
+
+const label = inject(GENUI_PANE_LABEL, '')
+// 每轮独立展开 / 收起，默认展开
+const open = ref(true)
+
+const pane = computed<ScenarioPane>(() => ({
+  label,
+  codeTitle: '',
+  tone: 'green',
+  statsAccent: item.value?.accent ?? 'dark',
+  stats: {
+    input: item.value?.input ?? '—',
+    output: item.value?.output ?? '—',
+    duration: item.value?.duration ?? '—'
+  },
+  code: []
+}))
 </script>
 
 <template>
-  <div v-if="item" class="turn-stats" :class="`is-${item.accent}`">
-    <span class="turn-stats__label">本轮调用</span>
-    <span class="turn-stats__cell">输入 <b>{{ item.input }}</b> tokens</span>
-    <span class="turn-stats__cell">输出 <b>{{ item.output }}</b> tokens</span>
-    <span class="turn-stats__cell">耗时 <b>{{ item.duration }}</b> s</span>
-  </div>
+  <StatsCard v-if="item" :pane="pane" :open="open" @toggle="open = !open" />
 </template>
-
-<style scoped>
-.turn-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 18px;
-  align-items: center;
-  padding: 8px 14px;
-  font-size: 12.5px;
-  color: var(--c-text-3);
-  background: var(--c-fill-2);
-  border: 1px solid var(--c-border-light);
-  border-radius: 10px;
-}
-
-.turn-stats__label {
-  font-weight: 600;
-  color: var(--c-text-2);
-}
-
-.turn-stats__cell b {
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.turn-stats.is-green .turn-stats__cell b {
-  color: var(--c-green-data);
-}
-
-.turn-stats.is-dark .turn-stats__cell b {
-  color: var(--c-text);
-}
-</style>

@@ -17,7 +17,6 @@ const props = defineProps<{ scenario: Scenario }>()
 type CompareMode = 'chat' | 'code'
 
 const compareMode = ref<CompareMode>('chat')
-const introOpen = ref(false)
 const statsOpen = ref<boolean[]>([true, true])
 const codeOpen = ref<boolean[]>([false, false])
 const activeModal = ref<'info' | 'compare' | null>(null)
@@ -130,12 +129,12 @@ const composerTip = computed(() => {
     <header class="case__head">
       <div class="case__head-text">
         <h1 class="case__title">{{ scenario.title }}</h1>
-        <p class="case__intro" :class="{ 'is-open': introOpen }">
+        <p class="case__intro">
           <span class="case__intro-text">
             <span class="case__intro-label">背景介绍：</span>{{ scenario.intro }}
           </span>
-          <button class="case__intro-more" type="button" @click="introOpen = !introOpen">
-            {{ introOpen ? '收起' : '查看更多' }}
+          <button class="case__intro-more" type="button" @click="activeModal = 'info'">
+            查看更多
           </button>
         </p>
       </div>
@@ -152,10 +151,6 @@ const composerTip = computed(() => {
           </button>
         </template>
 
-        <button class="tool-btn" type="button" @click="activeModal = 'info'">
-          <Icon name="info" :size="14" />
-          案例说明
-        </button>
         <button class="tool-btn" type="button" @click="activeModal = 'compare'">
           <Icon name="chart" :size="14" />
           数据对比
@@ -290,10 +285,6 @@ const composerTip = computed(() => {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 1;
-}
-
-.case__intro.is-open .case__intro-text {
-  -webkit-line-clamp: unset;
 }
 
 .case__intro-label {
