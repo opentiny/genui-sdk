@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { TrThemeProvider } from '@opentiny/tiny-robot'
 import { navigate, useRoute } from './router'
 import { cases, findCase } from './data/cases'
 import AppSidebar from './components/AppSidebar.vue'
@@ -20,13 +21,15 @@ function goHome() {
 </script>
 
 <template>
-  <LandingView v-if="!activeCase" @open-case="openCase" @home="goHome" />
-  <div v-else class="shell">
-    <AppSidebar :cases="cases" :active-id="activeCase.id" @select="openCase" @home="goHome" />
-    <main class="shell__main">
-      <CaseView :key="activeCase.id" :scenario="activeCase" />
-    </main>
-  </div>
+  <TrThemeProvider color-mode="light">
+    <LandingView v-if="!activeCase" @open-case="openCase" @home="goHome" />
+    <div v-else class="shell">
+      <AppSidebar :cases="cases" :active-id="activeCase.id" @select="openCase" @home="goHome" />
+      <main class="shell__main">
+        <CaseView :key="activeCase.id" :scenario="activeCase" />
+      </main>
+    </div>
+  </TrThemeProvider>
 </template>
 
 <style scoped>

@@ -2,7 +2,9 @@
 import { ref } from 'vue'
 import Icon from '../components/Icon.vue'
 
-defineProps<{ text: string }>()
+withDefaults(defineProps<{ text: string; thinking?: boolean }>(), {
+  thinking: false
+})
 
 const open = ref(false)
 </script>
@@ -11,7 +13,7 @@ const open = ref(false)
   <div class="reasoning" :class="{ 'is-open': open }">
     <button class="reasoning__toggle" type="button" @click="open = !open">
       <Icon name="sparkle" :size="15" />
-      <span>已思考</span>
+      <span>{{ thinking ? '正在思考' : '已思考' }}</span>
       <Icon class="reasoning__arrow" name="chevron-right" :size="13" />
     </button>
     <p v-if="open" class="reasoning__text">{{ text }}</p>

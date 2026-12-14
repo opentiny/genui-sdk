@@ -5,6 +5,10 @@ import Icon from './Icon.vue'
 const props = defineProps<{
   tool: { status: string; name: string; suffix: string }
   params: string
+  /** 工具完整返回结果（实时对话时展示） */
+  result?: string
+  /** 工具调用进行中 */
+  running?: boolean
 }>()
 
 const open = ref(false)
@@ -25,7 +29,7 @@ async function copyParams() {
   <div class="tool-card" :class="{ 'is-open': open }">
     <div class="tool-card__row">
       <button class="tool-card__main" type="button" @click="open = !open">
-        <Icon name="history" :size="15" class="tool-card__icon" />
+        <Icon name="history" :size="15" class="tool-card__icon" :class="{ 'is-running': running }" />
         <span class="tool-card__status">{{ tool.status }}</span>
         <span class="tool-card__name">{{ tool.name }}</span>
         <span class="tool-card__suffix">{{ tool.suffix }}</span>
@@ -47,7 +51,13 @@ async function copyParams() {
       </div>
     </div>
 
-    <pre v-if="open" class="tool-card__params">{{ params }}</pre>
+    <div v-if="open" class="tool-card__detail">
+      <pre class="tool-card__params">{{ params }}</pre>
+      <template v-if="result">
+        <div class="tool-card__result-label">返回结果</div>
+        <pre class="tool-card__params tool-card__result">{{ result }}</pre>
+      </template>
+    </div>
   </div>
 </template>
 
@@ -129,6 +139,33 @@ async function copyParams() {
   line-height: 20px;
   color: var(--c-text-2);
   white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.tool-card__detail {
   border-top: 1px dashed var(--c-border-light);
+}
+
+.tool-card__detail .tool-card__params {
+  border-top: 0;
+}
+
+.tool-card__result-label {
+  padding: 8px 14px 0;
+  font-size: 12px;
+  color: var(--c-text-3);
+  border-top: 1px dashed var(--c-border-light);
+}
+
+.tool-card__icon.is-running {
+  animation: tool-spin 1.2s linear infinite;
+}
+
+@keyframes tool-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 </style>
