@@ -281,6 +281,21 @@
                       "zh_CN": "折线图配置"
                     },
                     "labelPosition": "top"
+                  },
+                  {
+                    "property": "judge-width",
+                    "label": {
+                      "text": {
+                        "zh_CN": "自适应父容器宽度"
+                      }
+                    },
+                    "defaultValue": true,
+                    "readOnly": false,
+                    "disabled": false,
+                    "type": "boolean",
+                    "description": {
+                      "zh_CN": "自适应父容器宽度"
+                    }
                   }
                 ]
               }
@@ -760,6 +775,21 @@
                       "zh_CN": "柱状图配置"
                     },
                     "labelPosition": "top"
+                  },
+                  {
+                    "property": "judge-width",
+                    "label": {
+                      "text": {
+                        "zh_CN": "自适应父容器宽度"
+                      }
+                    },
+                    "defaultValue": true,
+                    "readOnly": false,
+                    "disabled": false,
+                    "type": "boolean",
+                    "description": {
+                      "zh_CN": "自适应父容器宽度"
+                    }
                   }
                 ]
               }
@@ -1100,6 +1130,21 @@
                       "zh_CN": "条形图配置"
                     },
                     "labelPosition": "top"
+                  },
+                  {
+                    "property": "judge-width",
+                    "label": {
+                      "text": {
+                        "zh_CN": "自适应父容器宽度"
+                      }
+                    },
+                    "defaultValue": true,
+                    "readOnly": false,
+                    "disabled": false,
+                    "type": "boolean",
+                    "description": {
+                      "zh_CN": "自适应父容器宽度"
+                    }
                   }
                 ]
               }
@@ -1397,6 +1442,21 @@
                       "zh_CN": "圆盘图配置"
                     },
                     "labelPosition": "top"
+                  },
+                  {
+                    "property": "judge-width",
+                    "label": {
+                      "text": {
+                        "zh_CN": "自适应父容器宽度"
+                      }
+                    },
+                    "defaultValue": true,
+                    "readOnly": false,
+                    "disabled": false,
+                    "type": "boolean",
+                    "description": {
+                      "zh_CN": "自适应父容器宽度"
+                    }
                   }
                 ]
               }
@@ -1667,6 +1727,21 @@
                       "zh_CN": "环形图配置"
                     },
                     "labelPosition": "top"
+                  },
+                  {
+                    "property": "judge-width",
+                    "label": {
+                      "text": {
+                        "zh_CN": "自适应父容器宽度"
+                      }
+                    },
+                    "defaultValue": true,
+                    "readOnly": false,
+                    "disabled": false,
+                    "type": "boolean",
+                    "description": {
+                      "zh_CN": "自适应父容器宽度"
+                    }
                   }
                 ]
               }
@@ -1977,6 +2052,21 @@
                       "zh_CN": "雷达图配置"
                     },
                     "labelPosition": "top"
+                  },
+                  {
+                    "property": "judge-width",
+                    "label": {
+                      "text": {
+                        "zh_CN": "自适应父容器宽度"
+                      }
+                    },
+                    "defaultValue": true,
+                    "readOnly": false,
+                    "disabled": false,
+                    "type": "boolean",
+                    "description": {
+                      "zh_CN": "自适应父容器宽度"
+                    }
                   }
                 ]
               }
@@ -2265,6 +2355,21 @@
                       "zh_CN": "漏斗图配置"
                     },
                     "labelPosition": "top"
+                  },
+                  {
+                    "property": "judge-width",
+                    "label": {
+                      "text": {
+                        "zh_CN": "自适应父容器宽度"
+                      }
+                    },
+                    "defaultValue": true,
+                    "readOnly": false,
+                    "disabled": false,
+                    "type": "boolean",
+                    "description": {
+                      "zh_CN": "自适应父容器宽度"
+                    }
                   }
                 ]
               }
@@ -2577,6 +2682,21 @@
                       "zh_CN": "散点图配置"
                     },
                     "labelPosition": "top"
+                  },
+                  {
+                    "property": "judge-width",
+                    "label": {
+                      "text": {
+                        "zh_CN": "自适应父容器宽度"
+                      }
+                    },
+                    "defaultValue": true,
+                    "readOnly": false,
+                    "disabled": false,
+                    "type": "boolean",
+                    "description": {
+                      "zh_CN": "自适应父容器宽度"
+                    }
                   }
                 ]
               }
@@ -2890,6 +3010,21 @@
                       "zh_CN": "瀑布图配置"
                     },
                     "labelPosition": "top"
+                  },
+                  {
+                    "property": "judge-width",
+                    "label": {
+                      "text": {
+                        "zh_CN": "自适应父容器宽度"
+                      }
+                    },
+                    "defaultValue": true,
+                    "readOnly": false,
+                    "disabled": false,
+                    "type": "boolean",
+                    "description": {
+                      "zh_CN": "自适应父容器宽度"
+                    }
                   }
                 ]
               }
@@ -3231,6 +3366,21 @@
                       "zh_CN": "仪表盘配置"
                     },
                     "labelPosition": "top"
+                  },
+                  {
+                    "property": "judge-width",
+                    "label": {
+                      "text": {
+                        "zh_CN": "自适应父容器宽度"
+                      }
+                    },
+                    "defaultValue": true,
+                    "readOnly": false,
+                    "disabled": false,
+                    "type": "boolean",
+                    "description": {
+                      "zh_CN": "自适应父容器宽度"
+                    }
                   }
                 ]
               }
@@ -3435,6 +3585,21 @@
                       "zh_CN": "拓扑图配置"
                     },
                     "labelPosition": "top"
+                  },
+                  {
+                    "property": "judge-width",
+                    "label": {
+                      "text": {
+                        "zh_CN": "自适应父容器宽度"
+                      }
+                    },
+                    "defaultValue": true,
+                    "readOnly": false,
+                    "disabled": false,
+                    "type": "boolean",
+                    "description": {
+                      "zh_CN": "自适应父容器宽度"
+                    }
                   }
                 ]
               }
@@ -3705,6 +3870,21 @@
                       "zh_CN": "进度图配置"
                     },
                     "labelPosition": "top"
+                  },
+                  {
+                    "property": "judge-width",
+                    "label": {
+                      "text": {
+                        "zh_CN": "自适应父容器宽度"
+                      }
+                    },
+                    "defaultValue": true,
+                    "readOnly": false,
+                    "disabled": false,
+                    "type": "boolean",
+                    "description": {
+                      "zh_CN": "自适应父容器宽度"
+                    }
                   }
                 ]
               }
