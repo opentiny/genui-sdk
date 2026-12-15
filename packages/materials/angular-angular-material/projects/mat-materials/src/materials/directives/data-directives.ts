@@ -1,7 +1,7 @@
 import { Type } from '@angular/core';
 import { MatChipAvatar, MatChipInput, MatChipRemove } from '@angular/material/chips';
 import { MatSort } from '@angular/material/sort';
-import { MatTreeNodeDef, MatTreeNodeToggle } from '@angular/material/tree';
+import { MatTreeNodeDef, MatTreeNodePadding, MatTreeNodeToggle } from '@angular/material/tree';
 import { SchemaMatTreeNode } from '../../schema-adapt/dynamic-timing/schema-mat-tree-node';
 import type { AutoApplyDirectivePattern } from '../types';
 
@@ -13,6 +13,7 @@ export const dataDirectives: Record<string, Type<any>> = {
   matSort: MatSort,
   matTreeNode: SchemaMatTreeNode,
   matTreeNodeDef: MatTreeNodeDef,
+  matTreeNodePadding: MatTreeNodePadding,
   matTreeNodeToggle: MatTreeNodeToggle,
 };
 
@@ -20,6 +21,7 @@ export const dataDirectives: Record<string, Type<any>> = {
 (MatChipAvatar['ɵdir'] as any).standalone = true;
 (SchemaMatTreeNode['ɵdir'] as any).standalone = true;
 (MatTreeNodeDef['ɵdir'] as any).standalone = true;
+(MatTreeNodePadding['ɵdir'] as any).standalone = true;
 (MatTreeNodeToggle['ɵdir'] as any).standalone = true;
 
 export const dataAutoApplyDirectives: AutoApplyDirectivePattern = {
@@ -29,5 +31,8 @@ export const dataAutoApplyDirectives: AutoApplyDirectivePattern = {
     schema?.props?.matChipInputFor !== undefined && schema?.props?.matChipInputFor !== false,
   matSort: (schema: any) => schema?.props?.matSort === true,
   matTreeNode: (schema: any) =>
+    schema?.componentName === 'MatTreeNode' || schema?.componentName === 'mat-tree-node',
+  // 层级缩进由这条指令写 padding。模型经常只写节点，不写 matTreeNodePadding，子节点就会和父节点左对齐。
+  matTreeNodePadding: (schema: any) =>
     schema?.componentName === 'MatTreeNode' || schema?.componentName === 'mat-tree-node',
 };

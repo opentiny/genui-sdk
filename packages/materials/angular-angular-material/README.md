@@ -137,7 +137,7 @@ node scripts/gen-bundle.mjs
 - `MatTable` 使用官方结构指令：`ng-container` + `matColumnDef`（可 `sticky`/`stickyEnd`），`NgTemplate` + `matHeaderCellDef` / `matCellDef` / `matFooterCellDef` / `matHeaderRowDef` / `matRowDef` / `matFooterRowDef` / `matNoDataRow`；简单列可用 `MatTextColumn`。流式 schema **先写行定义、再写列**。
 - Schema `ng-container` 是元素宿主占位（非 Angular 注释型 ng-container）；native `table[mat-table]` 客户端通常不把列宿主投影进 DOM。
 - Sticky 需外层可滚动容器（`max-height` + `overflow: auto`）。
-- `MatTree` 节点模板是 `NgTemplate` + `matTreeNodeDef`，里面放 `MatTreeNode`。数据源仍要 `childrenAccessor` 或 `levelAccessor`。没有节点模板时，有数据的树无法从现有注册表里长出来。有 `childrenAccessor` 时 `isExpandable` 默认 false，父节点要绑成 `node.children` 非空；鼠标展开再在节点上挂 `matTreeNodeToggle`。
+- `MatTree` 跟官方一样用两套节点模板。叶子是 `NgTemplate` + `matTreeNodeDef`，里面只有文案。可展开节点再绑 `matTreeNodeDefWhen`（`hasChild`：`node.children` 非空），`MatTreeNode` 写 `isExpandable`，展开按钮是 `MatIconButton` + `matTreeNodeToggle`，图标用 `tree.isExpanded(node)` 在 `expand_more` 和 `chevron_right` 之间切换。数据源仍要 `childrenAccessor` 或 `levelAccessor`。没有节点模板时，有数据的树无法从现有注册表里长出来。`matTreeNodePadding` 会自动挂上，不用写进 schema。
 
 ## More
 

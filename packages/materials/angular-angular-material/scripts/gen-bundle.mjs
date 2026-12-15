@@ -1398,7 +1398,7 @@ const components = [
     component: 'MatTree',
     nameZh: '树',
     icon: 'tree',
-    description: '树形结构宿主。节点模板用 NgTemplate + matTreeNodeDef；数据源需 childrenAccessor 或 levelAccessor',
+    description: '树形结构宿主。叶子模板是 NgTemplate + matTreeNodeDef；可展开模板再绑 matTreeNodeDefWhen。数据源需 childrenAccessor 或 levelAccessor',
     docUrl: 'https://material.angular.dev/components/tree/overview',
     groupName: '数据展示',
     keywords: 'tree,树',
@@ -1409,7 +1409,7 @@ const components = [
       strProp(
         'childrenAccessor',
         '子节点取值',
-        '函数 (node) => node.children || []。与 levelAccessor 二选一。父节点还要在 MatTreeNode 上绑 isExpandable',
+        '函数 (node) => node.children || []。与 levelAccessor 二选一。可展开节点用另一套模板，matTreeNodeDefWhen 指向 hasChild',
         { type: 'function', widget: 'CodeConfigurator' },
       ),
       strProp(
@@ -1419,13 +1419,13 @@ const components = [
         { type: 'function', widget: 'CodeConfigurator' },
       ),
     ],
-    slots: defaultSlot('节点模板', 'NgTemplate 上挂 matTreeNodeDef，内放 MatTreeNode'),
+    slots: defaultSlot('节点模板', '两套 NgTemplate。没写 when 的是叶子，只放文案。matTreeNodeDefWhen 为 hasChild 的那套放展开按钮'),
   }),
   componentEntry({
     component: 'MatTreeNode',
     nameZh: '树节点',
     icon: 'tree-node',
-    description: '树节点宿主。有 childrenAccessor 时 isExpandable 默认 false，父节点展不开；绑成 node.children 是否非空。鼠标展开再挂 matTreeNodeToggle',
+    description: '树节点宿主。可展开模板写 isExpandable。展开按钮用 MatIconButton，上面挂 matTreeNodeToggle',
     docUrl: 'https://material.angular.dev/components/tree/overview',
     groupName: '数据展示',
     keywords: 'tree-node,树节点',
@@ -1435,10 +1435,10 @@ const components = [
       boolProp(
         'isExpandable',
         '可展开',
-        '有 childrenAccessor 时默认 false。节点模板里写成 node.children 非空，叶子保持 false',
+        '可展开模板写 true。叶子模板不写。有 childrenAccessor 时默认 false',
       ),
     ],
-    slots: defaultSlot('节点内容', '节点文案。鼠标展开时在本节点挂 matTreeNodeToggle'),
+    slots: defaultSlot('节点内容', '叶子只放文案。可展开节点放 MatIconButton 和文案，图标按 tree.isExpanded 在 expand_more 和 chevron_right 之间切换'),
   }),
 
   // ============ 反馈组件 ============
