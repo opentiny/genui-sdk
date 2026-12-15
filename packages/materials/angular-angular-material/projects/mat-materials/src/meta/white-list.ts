@@ -79,6 +79,7 @@ export const plusWhiteList = [
   'MatTabNavPanel',
   'MatAutocomplete',
   'MatDatepicker',
+  'MatDateRangeInput',
   'MatDateRangePicker',
   'MatDatepickerToggle',
   'MatTimepicker',

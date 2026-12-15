@@ -1031,7 +1031,7 @@ const components = [
     component: 'MatDateRangePicker',
     nameZh: '日期范围选择器',
     icon: 'daterange',
-    description: '日期范围选择弹出层，配合 MatDateRangeInput 使用',
+    description: '日期范围选择弹出层。放在 MatFormField 内，用 ref 暴露实例。MatDateRangeInput 的 rangePicker 和 MatDatepickerToggle 的 for 都绑定这个 ref。输入框放在 MatDateRangeInput 里，开始日期挂 matStartDate，结束日期挂 matEndDate。宿主需 provideNativeDateAdapter',
     docUrl: 'https://material.angular.dev/components/datepicker/overview',
     groupName: '表单组件',
     keywords: 'date-range,日期范围',
@@ -1040,6 +1040,21 @@ const components = [
       boolProp('disabled', '禁用', '是否禁用'),
       boolProp('touchUi', '触控 UI', '是否使用触控大面板'),
     ],
+  }),
+  componentEntry({
+    component: 'MatDateRangeInput',
+    nameZh: '日期范围输入',
+    icon: 'daterange',
+    description: '日期范围输入框。放在 MatFormField 内，rangePicker 绑定 MatDateRangePicker 的 ref。里面放两个 input：开始日期 matStartDate，结束日期 matEndDate',
+    docUrl: 'https://material.angular.dev/components/datepicker/overview',
+    groupName: '表单组件',
+    keywords: 'date-range-input,日期范围输入',
+    tags: 'datepicker,表单',
+    isContainer: true,
+    properties: [
+      strProp('rangePicker', '关联选择器', 'MatDateRangePicker 实例，与 toggle 的 for 用同一个 ref'),
+    ],
+    slots: defaultSlot('起止输入', '两个 input。开始日期 props.matStartDate 为 true，结束日期 props.matEndDate 为 true'),
   }),
   componentEntry({
     component: 'MatDatepickerToggle',
@@ -1765,6 +1780,58 @@ const snippets = [
         },
       },
       {
+        name: { zh_CN: '日期范围' },
+        icon: 'daterange',
+        screenshot: '',
+        snippetName: 'MatDateRangePicker',
+        schema: {
+          componentName: 'MatFormField',
+          props: { appearance: 'outline' },
+          children: [
+            { componentName: 'MatLabel', props: {}, children: '日期范围' },
+            {
+              componentName: 'MatDateRangeInput',
+              props: {
+                rangePicker: { type: 'JSExpression', value: 'this.refs.rangePicker' },
+              },
+              children: [
+                {
+                  componentName: 'input',
+                  props: {
+                    matStartDate: true,
+                    placeholder: '开始日期',
+                    ngModel: { type: 'JSExpression', model: true, value: 'this.state.rangeStart' },
+                  },
+                  directives: [{ directiveName: 'ngModel' }, { directiveName: 'matStartDate' }],
+                },
+                {
+                  componentName: 'input',
+                  props: {
+                    matEndDate: true,
+                    placeholder: '结束日期',
+                    ngModel: { type: 'JSExpression', model: true, value: 'this.state.rangeEnd' },
+                  },
+                  directives: [{ directiveName: 'ngModel' }, { directiveName: 'matEndDate' }],
+                },
+              ],
+            },
+            {
+              componentName: 'MatDatepickerToggle',
+              props: {
+                matIconSuffix: true,
+                for: { type: 'JSExpression', value: 'this.refs.rangePicker' },
+              },
+            },
+            {
+              componentName: 'MatDateRangePicker',
+              props: {
+                ref: { type: 'JSExpression', value: 'this.refs.rangePicker' },
+              },
+            },
+          ],
+        },
+      },
+      {
         name: { zh_CN: '时间选择' },
         icon: 'timepicker',
         screenshot: '',
@@ -1997,7 +2064,7 @@ const PLUS_LAYOUT_COMPONENTS = new Set([
   'MatExpansionPanelDescription', 'MatExpansionPanelActionRow',
   'MatTabs', 'MatTab', 'MatTabNav', 'MatTabLink', 'MatTabNavPanel',
   'MatAutocomplete',
-  'MatDatepicker', 'MatDateRangePicker', 'MatDatepickerToggle',
+  'MatDatepicker', 'MatDateRangeInput', 'MatDateRangePicker', 'MatDatepickerToggle',
   'MatTimepicker', 'MatTimepickerToggle',
   'MatStepper', 'MatStep',
 ]);
@@ -2073,7 +2140,7 @@ const dateTimeSnippets = {
   group: 'form',
   label: { zh_CN: '表单组件' },
   children: snippets.find((g) => g.group === 'form')?.children.filter((c) =>
-    c.snippetName === 'MatDatepicker' || c.snippetName === 'MatTimepicker',
+    c.snippetName === 'MatDatepicker' || c.snippetName === 'MatDateRangePicker' || c.snippetName === 'MatTimepicker',
   ) ?? [],
 };
 

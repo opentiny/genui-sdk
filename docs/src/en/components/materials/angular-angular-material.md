@@ -39,7 +39,7 @@ The host app still needs Angular Material runtime setup (`provideAnimations`, th
 ## Components (pro)
 
 - **Basic**: `MatButton`, `MatIconButton`, `MatFabButton`, `MatMiniFabButton`, `MatIcon`, `MatDivider`
-- **Form controls**: `MatFormField`, `MatLabel`, `MatHint`, `MatError`, `MatCheckbox`, `MatSlideToggle`, `MatSlider`, `MatSelect`, `MatOption`, `MatRadioGroup`, `MatRadioButton`, `MatButtonToggleGroup`, `MatButtonToggle`, `MatAutocomplete`, `MatDatepicker`, `MatDateRangePicker`, `MatDatepickerToggle`, `MatTimepicker`, `MatTimepickerToggle`
+- **Form controls**: `MatFormField`, `MatLabel`, `MatHint`, `MatError`, `MatCheckbox`, `MatSlideToggle`, `MatSlider`, `MatSelect`, `MatOption`, `MatRadioGroup`, `MatRadioButton`, `MatButtonToggleGroup`, `MatButtonToggle`, `MatAutocomplete`, `MatDatepicker`, `MatDateRangeInput`, `MatDateRangePicker`, `MatDatepickerToggle`, `MatTimepicker`, `MatTimepickerToggle`
 - **Layout**: `MatCard*`, `MatToolbar`, `MatSidenav*`, `MatGridList`/`MatGridTile`, `MatList*` variants, `MatAccordion`, `MatExpansionPanel*`
 - **Navigation**: `MatTabs`, `MatTab`, `MatTabNav`, `MatTabLink`, `MatTabNavPanel`, `MatStepper`, `MatStep`
 - **Table (base)**: `MatTable`, `MatTextColumn`, `MatHeaderRow`, `MatRow`, `MatFooterRow`, `MatHeaderCell`, `MatCell`, `MatFooterCell`
@@ -55,6 +55,7 @@ The host app still needs Angular Material runtime setup (`provideAnimations`, th
 | `matSliderThumb` | Thumb inside `MatSlider` |
 | `matTooltip` / `matBadge` | Tooltip / badge |
 | `matAutocomplete` / `matDatepicker` / `matTimepicker` | Bind an input to the panel instance |
+| `matStartDate` / `matEndDate` | Start and end inputs inside a date range field |
 | `matMenuTriggerFor` | Menu trigger (value is a `MatMenu` instance) |
 | `matChipRemove` / `matChipAvatar` / `matChipInputFor` | Chip remove / avatar / input-for grid |
 | `matSort` | Sort host on a table |

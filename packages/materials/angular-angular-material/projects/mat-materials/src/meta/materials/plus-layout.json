@@ -2995,7 +2995,7 @@
           },
           "component": "MatDateRangePicker",
           "icon": "daterange",
-          "description": "日期范围选择弹出层，配合 MatDateRangeInput 使用",
+          "description": "日期范围选择弹出层。放在 MatFormField 内，用 ref 暴露实例。MatDateRangeInput 的 rangePicker 和 MatDatepickerToggle 的 for 都绑定这个 ref。输入框放在 MatDateRangeInput 里，开始日期挂 matStartDate，结束日期挂 matEndDate。宿主需 provideNativeDateAdapter",
           "doc_url": "https://material.angular.dev/components/datepicker/overview",
           "screenshot": "",
           "tags": "datepicker,表单",
@@ -3104,6 +3104,109 @@
         },
         {
           "id": 54,
+          "version": "20.2.14",
+          "name": {
+            "zh_CN": "日期范围输入"
+          },
+          "component": "MatDateRangeInput",
+          "icon": "daterange",
+          "description": "日期范围输入框。放在 MatFormField 内，rangePicker 绑定 MatDateRangePicker 的 ref。里面放两个 input：开始日期 matStartDate，结束日期 matEndDate",
+          "doc_url": "https://material.angular.dev/components/datepicker/overview",
+          "screenshot": "",
+          "tags": "datepicker,表单",
+          "keywords": "date-range-input,日期范围输入",
+          "dev_mode": "proCode",
+          "npm": {
+            "package": "@angular/material",
+            "exportName": "MatDateRangeInput",
+            "destructuring": false
+          },
+          "group": "表单组件",
+          "category": "angular-material",
+          "configure": {
+            "loop": true,
+            "condition": true,
+            "styles": true,
+            "isContainer": true,
+            "isModal": false,
+            "isPopper": false,
+            "nestingRule": {
+              "childWhitelist": "",
+              "parentWhitelist": "",
+              "descendantBlacklist": "",
+              "ancestorWhitelist": ""
+            },
+            "isNullNode": false,
+            "isLayout": false,
+            "rootSelector": "",
+            "shortcuts": {
+              "properties": []
+            },
+            "contextMenu": {
+              "actions": [
+                "copy",
+                "remove",
+                "insert",
+                "updateAttr",
+                "bindEvent",
+                "createBlock"
+              ],
+              "disable": []
+            },
+            "invalidity": [],
+            "clickCapture": true,
+            "framework": "Angular"
+          },
+          "schema": {
+            "properties": [
+              {
+                "name": "0",
+                "label": {
+                  "zh_CN": "基础属性"
+                },
+                "content": [
+                  {
+                    "property": "rangePicker",
+                    "label": {
+                      "text": {
+                        "zh_CN": "关联选择器"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "MatDateRangePicker 实例，与 toggle 的 for 用同一个 ref"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "string",
+                    "widget": {
+                      "component": "InputConfigurator",
+                      "props": {}
+                    }
+                  }
+                ],
+                "description": {
+                  "zh_CN": ""
+                }
+              }
+            ],
+            "events": {},
+            "slots": {
+              "default": {
+                "label": {
+                  "zh_CN": "起止输入"
+                },
+                "description": {
+                  "zh_CN": "两个 input。开始日期 props.matStartDate 为 true，结束日期 props.matEndDate 为 true"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 55,
           "version": "20.2.14",
           "name": {
             "zh_CN": "日期选择开关"
@@ -3240,7 +3343,7 @@
           }
         },
         {
-          "id": 55,
+          "id": 56,
           "version": "20.2.14",
           "name": {
             "zh_CN": "时间选择器"
@@ -3334,7 +3437,7 @@
           }
         },
         {
-          "id": 56,
+          "id": 57,
           "version": "20.2.14",
           "name": {
             "zh_CN": "时间选择开关"
@@ -3471,7 +3574,7 @@
           }
         },
         {
-          "id": 57,
+          "id": 58,
           "version": "20.2.14",
           "name": {
             "zh_CN": "步进器"
@@ -3653,7 +3756,7 @@
           }
         },
         {
-          "id": 58,
+          "id": 59,
           "version": "20.2.14",
           "name": {
             "zh_CN": "步骤"
@@ -4011,6 +4114,97 @@
                       "ref": {
                         "type": "JSExpression",
                         "value": "this.refs.picker"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": {
+                "zh_CN": "日期范围"
+              },
+              "icon": "daterange",
+              "screenshot": "",
+              "snippetName": "MatDateRangePicker",
+              "schema": {
+                "componentName": "MatFormField",
+                "props": {
+                  "appearance": "outline"
+                },
+                "children": [
+                  {
+                    "componentName": "MatLabel",
+                    "props": {},
+                    "children": "日期范围"
+                  },
+                  {
+                    "componentName": "MatDateRangeInput",
+                    "props": {
+                      "rangePicker": {
+                        "type": "JSExpression",
+                        "value": "this.refs.rangePicker"
+                      }
+                    },
+                    "children": [
+                      {
+                        "componentName": "input",
+                        "props": {
+                          "matStartDate": true,
+                          "placeholder": "开始日期",
+                          "ngModel": {
+                            "type": "JSExpression",
+                            "model": true,
+                            "value": "this.state.rangeStart"
+                          }
+                        },
+                        "directives": [
+                          {
+                            "directiveName": "ngModel"
+                          },
+                          {
+                            "directiveName": "matStartDate"
+                          }
+                        ]
+                      },
+                      {
+                        "componentName": "input",
+                        "props": {
+                          "matEndDate": true,
+                          "placeholder": "结束日期",
+                          "ngModel": {
+                            "type": "JSExpression",
+                            "model": true,
+                            "value": "this.state.rangeEnd"
+                          }
+                        },
+                        "directives": [
+                          {
+                            "directiveName": "ngModel"
+                          },
+                          {
+                            "directiveName": "matEndDate"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "componentName": "MatDatepickerToggle",
+                    "props": {
+                      "matIconSuffix": true,
+                      "for": {
+                        "type": "JSExpression",
+                        "value": "this.refs.rangePicker"
+                      }
+                    }
+                  },
+                  {
+                    "componentName": "MatDateRangePicker",
+                    "props": {
+                      "ref": {
+                        "type": "JSExpression",
+                        "value": "this.refs.rangePicker"
                       }
                     }
                   }

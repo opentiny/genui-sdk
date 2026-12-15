@@ -39,7 +39,7 @@ import { proMaterialsMeta } from '@opentiny/genui-sdk-materials-angular-angular-
 ## 组件列表（pro）
 
 - **基础组件**: `MatButton`、`MatIconButton`、`MatFabButton`、`MatMiniFabButton`、`MatIcon`、`MatDivider`
-- **表单组件**: `MatFormField`、`MatLabel`、`MatHint`、`MatError`、`MatCheckbox`、`MatSlideToggle`、`MatSlider`、`MatSelect`、`MatOption`、`MatRadioGroup`、`MatRadioButton`、`MatButtonToggleGroup`、`MatButtonToggle`、`MatAutocomplete`、`MatDatepicker`、`MatDateRangePicker`、`MatDatepickerToggle`、`MatTimepicker`、`MatTimepickerToggle`
+- **表单组件**: `MatFormField`、`MatLabel`、`MatHint`、`MatError`、`MatCheckbox`、`MatSlideToggle`、`MatSlider`、`MatSelect`、`MatOption`、`MatRadioGroup`、`MatRadioButton`、`MatButtonToggleGroup`、`MatButtonToggle`、`MatAutocomplete`、`MatDatepicker`、`MatDateRangeInput`、`MatDateRangePicker`、`MatDatepickerToggle`、`MatTimepicker`、`MatTimepickerToggle`
 - **布局组件**: `MatCard*`、`MatToolbar`、`MatSidenav*`、`MatGridList`/`MatGridTile`、`MatList*` 变体、`MatAccordion`、`MatExpansionPanel*`
 - **导航组件**: `MatTabs`、`MatTab`、`MatTabNav`、`MatTabLink`、`MatTabNavPanel`、`MatStepper`、`MatStep`
 - **表格（base）**: `MatTable`、`MatTextColumn`、`MatHeaderRow`、`MatRow`、`MatFooterRow`、`MatHeaderCell`、`MatCell`、`MatFooterCell`
@@ -55,6 +55,7 @@ import { proMaterialsMeta } from '@opentiny/genui-sdk-materials-angular-angular-
 | `matSliderThumb` | `MatSlider` 内拇指 |
 | `matTooltip` / `matBadge` | 提示 / 徽标 |
 | `matAutocomplete` / `matDatepicker` / `matTimepicker` | 输入框绑定对应面板实例 |
+| `matStartDate` / `matEndDate` | 日期范围输入框的开始、结束日期 |
 | `matMenuTriggerFor` | 菜单触发（值为 `MatMenu` 实例） |
 | `matChipRemove` / `matChipAvatar` / `matChipInputFor` | 碎片移除 / 头像 / 输入关联 |
 | `matSort` | 表格排序宿主 |

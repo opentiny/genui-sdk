@@ -5,7 +5,9 @@
       "department": "HR",
       "sex": "男",
       "enabled": true,
-      "email": ""
+      "email": "",
+      "rangeStart": null,
+      "rangeEnd": null
     }
   },
   "methods": {
@@ -163,6 +165,81 @@
                   "children": "女"
                 }
               ]
+            }
+          ]
+        },
+        {
+          "componentName": "MatFormField",
+          "props": {
+            "appearance": "outline"
+          },
+          "children": [
+            {
+              "componentName": "MatLabel",
+              "props": {},
+              "children": "日期范围"
+            },
+            {
+              "componentName": "MatDateRangeInput",
+              "props": {
+                "rangePicker": {
+                  "type": "JSExpression",
+                  "value": "this.refs.rangePicker"
+                }
+              },
+              "children": [
+                {
+                  "componentName": "input",
+                  "props": {
+                    "matStartDate": true,
+                    "placeholder": "开始日期",
+                    "ngModel": {
+                      "type": "JSExpression",
+                      "model": true,
+                      "value": "this.state.formData.rangeStart"
+                    }
+                  },
+                  "directives": [
+                    { "directiveName": "ngModel" },
+                    { "directiveName": "matStartDate" }
+                  ]
+                },
+                {
+                  "componentName": "input",
+                  "props": {
+                    "matEndDate": true,
+                    "placeholder": "结束日期",
+                    "ngModel": {
+                      "type": "JSExpression",
+                      "model": true,
+                      "value": "this.state.formData.rangeEnd"
+                    }
+                  },
+                  "directives": [
+                    { "directiveName": "ngModel" },
+                    { "directiveName": "matEndDate" }
+                  ]
+                }
+              ]
+            },
+            {
+              "componentName": "MatDatepickerToggle",
+              "props": {
+                "matIconSuffix": true,
+                "for": {
+                  "type": "JSExpression",
+                  "value": "this.refs.rangePicker"
+                }
+              }
+            },
+            {
+              "componentName": "MatDateRangePicker",
+              "props": {
+                "ref": {
+                  "type": "JSExpression",
+                  "value": "this.refs.rangePicker"
+                }
+              }
             }
           ]
         },

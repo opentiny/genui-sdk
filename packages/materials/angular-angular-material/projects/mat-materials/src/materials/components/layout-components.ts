@@ -21,6 +21,7 @@ import { MatStep, MatStepper } from '@angular/material/stepper';
 import { MatTab, MatTabGroup, MatTabNavPanel } from '@angular/material/tabs';
 import { MatTimepicker } from '@angular/material/timepicker';
 import { MatToolbar } from '@angular/material/toolbar';
+import { SchemaMatDateRangeInput } from '../../schema-adapt/dynamic-timing/schema-mat-date-range-input';
 import { SchemaMatTabLink } from '../../schema-adapt/dynamic-crash/schema-mat-tab-link';
 import { SchemaMatTabNav } from '../../schema-adapt/dynamic-crash/schema-mat-tab-nav';
 import { SchemaMatTimepickerToggle } from '../../schema-adapt/dynamic-crash/schema-mat-timepicker-toggle';
@@ -53,6 +54,7 @@ export const layoutComponents: Record<string, Type<any>> = {
   MatTabNavPanel,
   MatAutocomplete,
   MatDatepicker,
+  MatDateRangeInput: SchemaMatDateRangeInput,
   MatDateRangePicker,
   MatDatepickerToggle,
   MatTimepicker,

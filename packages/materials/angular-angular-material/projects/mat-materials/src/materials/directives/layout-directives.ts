@@ -1,7 +1,7 @@
 import '../../schema-adapt/register-schema-types';
 import { Type } from '@angular/core';
 import { MatAutocompleteTrigger } from '@angular/material/autocomplete';
-import { MatDatepickerInput } from '@angular/material/datepicker';
+import { MatDatepickerInput, MatEndDate, MatStartDate } from '@angular/material/datepicker';
 import {
   MatAccordion,
   MatExpansionPanelActionRow,
@@ -36,6 +36,8 @@ export const layoutDirectives: Record<string, Type<any>> = {
   matListItemMeta: MatListItemMeta,
   matAutocomplete: MatAutocompleteTrigger,
   matDatepicker: MatDatepickerInput,
+  matStartDate: MatStartDate,
+  matEndDate: MatEndDate,
   matTimepicker: SchemaMatTimepickerInput,
   matStepperNext: MatStepperNext,
   matStepperPrevious: MatStepperPrevious,
@@ -73,6 +75,8 @@ export const layoutAutoApplyDirectives: AutoApplyDirectivePattern = {
     schema?.props?.matAutocomplete !== undefined && schema?.props?.matAutocomplete !== false,
   matDatepicker: (schema: any) =>
     schema?.props?.matDatepicker !== undefined && schema?.props?.matDatepicker !== false,
+  matStartDate: (schema: any) => schema?.props?.matStartDate === true,
+  matEndDate: (schema: any) => schema?.props?.matEndDate === true,
   matTimepicker: (schema: any) =>
     schema?.props?.matTimepicker !== undefined && schema?.props?.matTimepicker !== false,
   matStepperNext: (schema: any) => schema?.props?.matStepperNext === true,

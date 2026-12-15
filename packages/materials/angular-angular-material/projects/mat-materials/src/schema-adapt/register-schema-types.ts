@@ -1,4 +1,5 @@
 import { MatButtonToggle, MatButtonToggleGroup } from '@angular/material/button-toggle';
+import { MatDateRangeInput } from '@angular/material/datepicker';
 import { MatFormField } from '@angular/material/form-field';
 import { MatRadioGroup } from '@angular/material/radio';
 import { MatSlider } from '@angular/material/slider';
@@ -27,6 +28,7 @@ import {
 } from './dynamic-crash/schema-mat-timepicker-input';
 import { SchemaMatTimepickerToggle } from './dynamic-crash/schema-mat-timepicker-toggle';
 import { SchemaMatTextColumn } from './dynamic-crash/schema-mat-text-column';
+import { SchemaMatDateRangeInput } from './dynamic-timing/schema-mat-date-range-input';
 import { SchemaMatButtonToggle } from './dynamic-timing/schema-mat-button-toggle';
 import { SchemaMatButtonToggleGroup } from './dynamic-timing/schema-mat-button-toggle-group';
 import { installSchemaMatRadioGroupHostHeal, SchemaMatRadioGroup } from './dynamic-timing/schema-mat-radio-group';
@@ -59,6 +61,7 @@ adoptStandaloneType(SchemaMatTabNav, MatTabNav);
 adoptStandaloneType(SchemaMatTimepickerInput, MatTimepickerInput);
 installSchemaMatTimepickerInputHostGuard();
 adoptStandaloneType(SchemaMatTimepickerToggle, MatTimepickerToggle);
+adoptStandaloneType(SchemaMatDateRangeInput, MatDateRangeInput);
 adoptStandaloneType(SchemaMatTree, MatTree);
 adoptStandaloneType(SchemaMatTreeNode, MatTreeNode);
 adoptStandaloneType(SchemaMatHeaderRowDef, MatHeaderRowDef);
