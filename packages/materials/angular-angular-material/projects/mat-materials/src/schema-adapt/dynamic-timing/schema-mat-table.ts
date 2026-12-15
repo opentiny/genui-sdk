@@ -58,8 +58,9 @@ type RowDefDifferHost = {
   columns?: unknown;
 };
 
-const DECLARED_COLUMNS = Symbol('genuiDeclaredColumns');
-/** Array reference last assigned to `columns`. A different reference is an external binding. */
+/** Caller-owned columns value. In-place push/splice must stay visible on the next sync. */
+const SOURCE_COLUMNS = Symbol('genuiSourceColumns');
+/** Filtered array last assigned to `columns` for rendering. Not the caller's array. */
 const LAST_WRITTEN_COLUMNS = Symbol('genuiLastWrittenColumns');
 const READY_COLUMNS_KEY = Symbol('genuiReadyColumnsKey');
 const STAMPED_TEMPLATES = Symbol('genuiStampedTemplates');
@@ -128,18 +129,30 @@ function readyColumnIds(table: MatTableRenderHost, kind: RowKind): string[] {
 
 function syncRowDefColumns(rowDef: unknown, readyIds: string[]): void {
   const def = rowDef as RowDefDifferHost & {
-    [DECLARED_COLUMNS]?: string[];
+    [SOURCE_COLUMNS]?: unknown;
     [LAST_WRITTEN_COLUMNS]?: unknown;
   };
-  // Remember the array written to `columns`. A new array with the same names is still
-  // an external binding; content equality would keep the old declaration and bring
-  // removed columns back once they are registered.
+  // A different reference is a new binding, even when the names match.
+  // The filtered array written below is not that binding: keep the caller's array
+  // so a later push/splice is read on the next sync.
   if (def.columns !== def[LAST_WRITTEN_COLUMNS]) {
-    def[DECLARED_COLUMNS] = coerceColumnList(def.columns).map(String);
+    def[SOURCE_COLUMNS] = def.columns;
   }
-  const declared = def[DECLARED_COLUMNS] ?? [];
   const readySet = new Set(readyIds);
-  const next = declared.filter((id) => readySet.has(id));
+  const next = coerceColumnList(def[SOURCE_COLUMNS])
+    .map(String)
+    .filter((id) => readySet.has(id));
+  const previous = coerceColumnList(def[LAST_WRITTEN_COLUMNS]).map(String);
+  const sameRenderedColumns =
+    !!def[LAST_WRITTEN_COLUMNS] &&
+    previous.length === next.length &&
+    previous.every((id, index) => id === next[index]);
+  if (sameRenderedColumns) {
+    if (def.columns !== def[LAST_WRITTEN_COLUMNS]) {
+      def.columns = def[LAST_WRITTEN_COLUMNS];
+    }
+    return;
+  }
   def.columns = next;
   def[LAST_WRITTEN_COLUMNS] = next;
 }
