@@ -22,6 +22,7 @@ const activeMaterials = mergeMaterials(tinyNgMaterials, angularMaterialMaterials
         [generating]="generating"
         [content]="content"
         [customDirectives]="customDirectives"
+        [customDirectivesModule]="customDirectivesModule"
         [customComponents]="customComponents"
         [customComponentsModule]="customComponentsModule"
         [customActions]="customActions"
@@ -37,6 +38,7 @@ export class GenuiRendererElementHost {
   @Input() generating = false;
   @Input() content: string | object = '{}';
   @Input() customDirectives?: Record<string, Type<any>> = {};
+  @Input() customDirectivesModule?: Record<string, Type<any>> = {};
   @Input() customComponents?: Record<string, Type<any>> = {};
   @Input() customComponentsModule?: Record<string, Type<any>> = {};
   @Input() customActions?: Record<string, ICustomAction> = {};
