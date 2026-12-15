@@ -1560,7 +1560,82 @@
             "framework": "Angular"
           },
           "schema": {
-            "properties": [],
+            "properties": [
+              {
+                "name": "0",
+                "label": {
+                  "zh_CN": "基础属性"
+                },
+                "content": [
+                  {
+                    "property": "dataSource",
+                    "label": {
+                      "text": {
+                        "zh_CN": "数据源"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "节点数组。嵌套数据配 childrenAccessor；扁平数据改用 levelAccessor"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "array",
+                    "widget": {
+                      "component": "ArrayConfigurator",
+                      "props": {}
+                    }
+                  },
+                  {
+                    "property": "childrenAccessor",
+                    "label": {
+                      "text": {
+                        "zh_CN": "子节点取值"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "函数 (node) => node.children || []。与 levelAccessor 二选一。父节点还要在 MatTreeNode 上绑 isExpandable"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "function",
+                    "widget": {
+                      "component": "CodeConfigurator",
+                      "props": {}
+                    }
+                  },
+                  {
+                    "property": "levelAccessor",
+                    "label": {
+                      "text": {
+                        "zh_CN": "层级取值"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "扁平数据用的函数 (node) => node.level。与 childrenAccessor 二选一"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "function",
+                    "widget": {
+                      "component": "CodeConfigurator",
+                      "props": {}
+                    }
+                  }
+                ],
+                "description": {
+                  "zh_CN": ""
+                }
+              }
+            ],
             "events": {},
             "slots": {
               "default": {

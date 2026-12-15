@@ -1404,7 +1404,21 @@ const components = [
     keywords: 'tree,树',
     tags: 'tree,数据',
     isContainer: true,
-    properties: [],
+    properties: [
+      arrayProp('dataSource', '数据源', '节点数组。嵌套数据配 childrenAccessor；扁平数据改用 levelAccessor'),
+      strProp(
+        'childrenAccessor',
+        '子节点取值',
+        '函数 (node) => node.children || []。与 levelAccessor 二选一。父节点还要在 MatTreeNode 上绑 isExpandable',
+        { type: 'function', widget: 'CodeConfigurator' },
+      ),
+      strProp(
+        'levelAccessor',
+        '层级取值',
+        '扁平数据用的函数 (node) => node.level。与 childrenAccessor 二选一',
+        { type: 'function', widget: 'CodeConfigurator' },
+      ),
+    ],
     slots: defaultSlot('节点模板', 'NgTemplate 上挂 matTreeNodeDef，内放 MatTreeNode'),
   }),
   componentEntry({
