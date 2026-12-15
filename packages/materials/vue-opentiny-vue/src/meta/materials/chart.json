@@ -3092,6 +3092,17 @@
                 },
                 "content": [
                   {
+                    "property": "width",
+                    "label": {
+                      "text": {
+                        "zh_CN": "仪表盘宽度，若需设置，需要带px单位且最小宽度需大于260px,否则会显示异常"
+                      }
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false
+                  },
+                  {
                     "property": "options",
                     "label": {
                       "text": {
