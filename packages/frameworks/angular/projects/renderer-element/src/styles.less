@@ -1,9 +1,11 @@
-/* Ligature font for MatIcon fontIcon — must be global, not nested in the CE host. */
+/* Ligature font for MatIcon fontIcon — must be global, not nested in the CE host.
+   Local copy of Material Icons Regular so icon glyphs do not depend on fonts.gstatic.com. */
 @font-face {
   font-family: 'Material Icons';
   font-style: normal;
   font-weight: 400;
-  src: url('https://fonts.gstatic.com/s/materialicons/v143/flUhRq6tzZclQEJ-Vdg-IuiaDsNc.woff2') format('woff2');
+  font-display: block;
+  src: url('./material-icons.woff2') format('woff2');
 }
 
 .material-icons {
