@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Scenario } from '../data/cases'
-import GenuiLogo from './GenuiLogo.vue'
+import { IconAi } from '@opentiny/tiny-robot-svgs'
 
 defineProps<{ cases: Scenario[]; activeId: string }>()
 
@@ -10,7 +10,7 @@ const emit = defineEmits<{ (event: 'select', id: string): void; (event: 'home'):
 <template>
   <aside class="sidebar">
     <button class="sidebar__brand" type="button" title="回到首页" @click="emit('home')">
-      <GenuiLogo :size="30" />
+      <IconAi style="font-size: 30px" />
       <span class="sidebar__brand-text">GenUI 场景案例</span>
     </button>
 

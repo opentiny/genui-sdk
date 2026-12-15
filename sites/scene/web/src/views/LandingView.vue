@@ -2,7 +2,7 @@
 import { cases } from '../data/cases'
 import { linkMap } from '../utils/link'
 import CardIllustration from '../components/CardIllustration.vue'
-import GenuiLogo from '../components/GenuiLogo.vue'
+import { IconAi } from '@opentiny/tiny-robot-svgs'
 import Icon from '../components/Icon.vue'
 
 const emit = defineEmits<{ (event: 'open-case', id: string): void; (event: 'home'): void }>()
@@ -12,7 +12,7 @@ const emit = defineEmits<{ (event: 'open-case', id: string): void; (event: 'home
   <div class="landing">
     <header class="landing__head">
       <button class="landing__brand" type="button" @click="emit('home')">
-        <GenuiLogo :size="40" />
+        <IconAi style="font-size: 40px" />
         <span class="landing__brand-text">GenUI</span>
       </button>
 
