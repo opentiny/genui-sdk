@@ -50,6 +50,7 @@ type MatTableRenderHost = {
   _rowOutlet?: { viewContainer: ViewContainerRef };
   _changeDetectorRef: { markForCheck: () => void };
   _addStickyColumnStyles?: (rows: HTMLElement[], rowDef: unknown) => void;
+  updateStickyColumnStyles?: () => void;
   updateStickyHeaderRowStyles?: () => void;
   updateStickyFooterRowStyles?: () => void;
 };
@@ -64,6 +65,8 @@ const SOURCE_COLUMNS = Symbol('genuiSourceColumns');
 const LAST_WRITTEN_COLUMNS = Symbol('genuiLastWrittenColumns');
 const READY_COLUMNS_KEY = Symbol('genuiReadyColumnsKey');
 const STAMPED_TEMPLATES = Symbol('genuiStampedTemplates');
+/** Child counts last seen when deciding whether sticky must run again. */
+const STICKY_SHAPE = Symbol('genuiStickyShape');
 /** Missing outlet or an empty cell view container may retry, then stop. Never refilled while the miss continues. */
 const STAMP_RETRY_BUDGET = 8;
 
@@ -226,21 +229,22 @@ function allowCappedRetry(bucket: WeakMap<object, number>, rowView: object): boo
   return true;
 }
 
+/** @returns true when cell views were cleared and created again. */
 function stampCellsIntoOutlet(
   table: MatTableRenderHost,
   rowDef: unknown,
   context: object,
   cellOutlet: CellOutletHost | null,
   rowView: object,
-): void {
+): boolean {
   if (!cellOutlet) {
-    return;
+    return false;
   }
   let templates: unknown[];
   try {
     templates = table._getCellTemplates(rowDef) ?? [];
   } catch {
-    return;
+    return false;
   }
   const outlet = cellOutlet as CellOutletHost & { [STAMPED_TEMPLATES]?: unknown[] };
   const vc = outlet._viewContainer;
@@ -248,10 +252,10 @@ function stampCellsIntoOutlet(
   // cell view's own change detection. Remounting on that count never converges:
   // the fresh view is smaller, the next pass grows it, and markForCheck loops.
   if (stampedTemplatesMatch(outlet, templates) && vc.length === templates.length) {
-    return;
+    return false;
   }
   if (vc.length === 0 && templates.length > 0 && !allowCappedRetry(EMPTY_VC_RETRY, rowView)) {
-    return;
+    return false;
   }
   vc.clear();
   for (const cellTemplate of templates) {
@@ -263,16 +267,19 @@ function stampCellsIntoOutlet(
     EMPTY_VC_RETRY.delete(rowView);
   }
   table._changeDetectorRef.markForCheck();
+  return true;
 }
 
+/** @returns true when any row's cells were remounted. */
 function restampOutletRows(
   table: MatTableRenderHost,
   outlet: { viewContainer: ViewContainerRef } | undefined,
-): void {
+): boolean {
   const vc = outlet?.viewContainer;
   if (!vc) {
-    return;
+    return false;
   }
+  let stamped = false;
   for (let i = 0; i < vc.length; i++) {
     const view = vc.get(i) as EmbeddedViewRef<object> | null;
     if (!view) {
@@ -287,8 +294,9 @@ function restampOutletRows(
       allowCappedRetry(MISSING_OUTLET_RETRY, view);
       continue;
     }
-    stampCellsIntoOutlet(table, rowDef, view.context as object, cellOutlet, view);
+    stamped = stampCellsIntoOutlet(table, rowDef, view.context as object, cellOutlet, view) || stamped;
   }
+  return stamped;
 }
 
 function findRowViewByContext(
@@ -311,11 +319,44 @@ type SchemaMatTableHost = MatTableRenderHost & {
   [READY_COLUMNS_KEY]?: string;
 };
 
-/** Pick up structural stamp changes after ContentChildren stop dirtying `_render`. */
-function schemaMatTableDoCheck(table: SchemaMatTableHost): void {
-  restampOutletRows(table, table._rowOutlet);
-  restampOutletRows(table, table._headerRowOutlet);
-  restampOutletRows(table, table._footerRowOutlet);
+type StickyShapeHost = SchemaMatTableHost & {
+  [STICKY_SHAPE]?: string;
+  _getRenderedRows?: (outlet: { viewContainer: ViewContainerRef }) => HTMLElement[];
+};
+
+/**
+ * Official sticky walks `row.children.length` captured at call time.
+ * While streaming, the header cell for a new column is often already in the row
+ * and the data cell is not, so stickyEnd lands on the header and the body cell
+ * is inserted afterwards. Run sticky again once that cell is actually a child.
+ */
+function stickyRowShape(table: StickyShapeHost): string {
+  const read = table._getRenderedRows;
+  if (!read) {
+    return '';
+  }
+  const parts: string[] = [];
+  for (const outlet of [table._headerRowOutlet, table._rowOutlet, table._footerRowOutlet]) {
+    if (!outlet) {
+      parts.push('');
+      continue;
+    }
+    parts.push(read.call(table, outlet).map((row) => row.children.length).join(','));
+  }
+  return parts.join('|');
+}
+
+function schemaMatTableDoCheck(table: StickyShapeHost): void {
+  const stamped =
+    restampOutletRows(table, table._rowOutlet) ||
+    restampOutletRows(table, table._headerRowOutlet) ||
+    restampOutletRows(table, table._footerRowOutlet);
+  const shape = stickyRowShape(table);
+  const shapeChanged = table[STICKY_SHAPE] !== undefined && table[STICKY_SHAPE] !== shape;
+  table[STICKY_SHAPE] = shape;
+  if (stamped || shapeChanged) {
+    table.updateStickyColumnStyles?.();
+  }
 }
 
 export class SchemaMatTable<T = unknown> extends MatTable<T> {}
@@ -328,7 +369,7 @@ const officialTable = MatTable.prototype as any;
 const officialAfterContentChecked = officialTable.ngAfterContentChecked as
   | ((this: unknown) => void)
   | undefined;
-tableProto.ngAfterContentChecked = function (this: SchemaMatTableHost): void {
+tableProto.ngAfterContentChecked = function (this: StickyShapeHost): void {
   officialAfterContentChecked?.call(this);
   schemaMatTableDoCheck(this);
 };
