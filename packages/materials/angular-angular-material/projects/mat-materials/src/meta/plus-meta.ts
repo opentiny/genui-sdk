@@ -15,6 +15,6 @@ export const plusMaterialsMeta: IMaterialsMeta = {
   materials: metaMaterials,
   wrapperComponent: 'MatCard',
   whiteList: plusWhiteList,
-  examples: filterExamples(['form', 'info', 'tabs']),
+  examples: filterExamples(['form', 'date-range', 'info', 'tabs']),
   rules: [],
 };

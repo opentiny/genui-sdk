@@ -1,0 +1,87 @@
+{
+  "state": {
+    "rangeStart": null,
+    "rangeEnd": null
+  },
+  "componentName": "Page",
+  "props": {
+    "style": "width: 100%; padding: 24px;"
+  },
+  "children": [
+    {
+      "componentName": "MatFormField",
+      "props": {
+        "appearance": "outline"
+      },
+      "children": [
+        {
+          "componentName": "MatLabel",
+          "props": {},
+          "children": "日期范围"
+        },
+        {
+          "componentName": "MatDateRangeInput",
+          "props": {
+            "rangePicker": {
+              "type": "JSExpression",
+              "value": "this.refs.rangePicker"
+            }
+          },
+          "children": [
+            {
+              "componentName": "input",
+              "props": {
+                "matStartDate": true,
+                "placeholder": "开始日期",
+                "ngModel": {
+                  "type": "JSExpression",
+                  "model": true,
+                  "value": "this.state.rangeStart"
+                }
+              },
+              "directives": [
+                { "directiveName": "ngModel" },
+                { "directiveName": "matStartDate" }
+              ]
+            },
+            {
+              "componentName": "input",
+              "props": {
+                "matEndDate": true,
+                "placeholder": "结束日期",
+                "ngModel": {
+                  "type": "JSExpression",
+                  "model": true,
+                  "value": "this.state.rangeEnd"
+                }
+              },
+              "directives": [
+                { "directiveName": "ngModel" },
+                { "directiveName": "matEndDate" }
+              ]
+            }
+          ]
+        },
+        {
+          "componentName": "MatDatepickerToggle",
+          "props": {
+            "matIconSuffix": true,
+            "for": {
+              "type": "JSExpression",
+              "value": "this.refs.rangePicker"
+            }
+          }
+        },
+        {
+          "componentName": "MatDateRangePicker",
+          "props": {
+            "ref": {
+              "type": "JSExpression",
+              "value": "this.refs.rangePicker"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

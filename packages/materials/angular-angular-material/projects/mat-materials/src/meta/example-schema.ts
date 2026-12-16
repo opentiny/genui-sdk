@@ -1,5 +1,6 @@
 import type { IExample } from '@opentiny/genui-sdk-core';
 import formSchema from './examples/form.json';
+import dateRangeSchema from './examples/date-range.json';
 import infoCardSchema from './examples/info.json';
 import infoBaseSchema from './examples/info-base.json';
 import gridSchema from './examples/grid.json';
@@ -11,6 +12,7 @@ import tableSchema from './examples/table.json';
 
 export const examples = [
   { id: 'form', name: '双向绑定的表单', schema: formSchema },
+  { id: 'date-range', name: '日期范围', schema: dateRangeSchema },
   { id: 'info', name: '信息展示卡片', schema: infoCardSchema },
   { id: 'info-base', name: '信息展示卡片', schema: infoBaseSchema },
   { id: 'grid', name: '表格卡片', schema: gridSchema },

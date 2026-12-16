@@ -16,6 +16,6 @@ export const maxMaterialsMeta: IMaterialsMeta = {
   materials: metaMaterials,
   wrapperComponent: 'MatCard',
   whiteList: maxWhiteList,
-  examples: filterExamples(['form', 'info', 'tabs']),
+  examples: filterExamples(['form', 'date-range', 'info', 'tabs']),
   rules: [],
 };
