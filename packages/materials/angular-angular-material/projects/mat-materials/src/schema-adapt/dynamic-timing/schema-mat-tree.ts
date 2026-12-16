@@ -64,7 +64,9 @@ export class SchemaMatTree extends MatTree<unknown> {
     const host = this as unknown as TreeHost;
     const data = this.lastRootData;
     const viewContainer = host._nodeOutlet?.viewContainer;
-    if (!data || !viewContainer) {
+    // dataSource 被清成 null 时 CDK 已经把行删掉，lastRootData 仍是上一份数组。
+    // 这时再重画会把已经清掉的行插回来。
+    if (!data || !viewContainer || this.dataSource == null) {
       return;
     }
     viewContainer.clear();
