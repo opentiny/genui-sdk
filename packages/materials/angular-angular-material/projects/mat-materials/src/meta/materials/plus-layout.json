@@ -2165,7 +2165,7 @@
                     }
                   },
                   {
-                    "property": "stretchTabs",
+                    "property": "mat-stretch-tabs",
                     "label": {
                       "text": {
                         "zh_CN": "拉伸标签"

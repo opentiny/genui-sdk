@@ -926,7 +926,7 @@ const components = [
       numProp('selectedIndex', '选中索引', '当前激活的标签索引（从 0 开始）', { defaultValue: 0 }),
       selectProp('color', '颜色', '主题色：primary、accent、warn', colorOptions, { defaultValue: 'primary' }),
       boolProp('dynamicHeight', '动态高度', '是否随内容自动调整高度'),
-      boolProp('stretchTabs', '拉伸标签', '是否拉伸标签填满头部'),
+      boolProp('mat-stretch-tabs', '拉伸标签', '是否拉伸标签填满头部'),
     ],
     events: {
       selectedIndexChange: event('选中索引变化', '选中标签索引变化时触发', [param('index', 'number', '当前索引')]),

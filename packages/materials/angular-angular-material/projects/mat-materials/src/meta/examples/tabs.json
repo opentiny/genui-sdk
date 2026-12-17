@@ -29,7 +29,7 @@
               "componentName": "MatTabs",
               "props": {
                 "selectedIndex": 0,
-                "stretchTabs": true
+                "mat-stretch-tabs": true
               },
               "children": [
                 {
