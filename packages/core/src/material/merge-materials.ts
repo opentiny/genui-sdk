@@ -1,7 +1,7 @@
 import type { IMaterials, MergedMaterials } from './materials';
 import type { MaterialsThemeFactory } from './materials-theme';
 
-const handleKeys = ['components', 'requiredCompleteFieldSelectors', 'defaultPropsMap', 'themeFactory'];
+const handleKeys = ['components', 'requiredCompleteFieldSelectors', 'defaultPropsMap', 'themeFactory', 'utils'];
 
 // These are name → value maps. A later pack may ship an empty map (Angular Material
 // standalone components do). Replacing the whole map would drop earlier NgModules.
@@ -15,6 +15,7 @@ export function mergeMaterials(...sources: (IMaterials | undefined)[]): MergedMa
   const components: Record<string, unknown> = {};
   const requiredCompleteFieldSelectors: string[] = [];
   const defaultPropsMap: Record<string, any> = {};
+  const utils: Record<string, unknown> = {};
   const themes: MaterialsThemeFactory[] = [];
   const seenThemes = new Set<MaterialsThemeFactory>();
   const extra: Record<string, unknown> = {};
@@ -30,6 +31,8 @@ export function mergeMaterials(...sources: (IMaterials | undefined)[]): MergedMa
       }
     }
     Object.assign(defaultPropsMap, src.defaultPropsMap ?? {});
+    // utils / components / defaultPropsMap 均为同名键后者覆盖前者（后注册的物料包优先），可用于定制或替换内置实现
+    Object.assign(utils, src.utils ?? {});
     if (src.themeFactory) {
       const factories = Array.isArray(src.themeFactory) ? src.themeFactory : [src.themeFactory];
       for (const factory of factories) {
@@ -57,6 +60,7 @@ export function mergeMaterials(...sources: (IMaterials | undefined)[]): MergedMa
     components,
     requiredCompleteFieldSelectors,
     defaultPropsMap,
+    utils,
     ...extra,
   };
 

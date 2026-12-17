@@ -5,6 +5,7 @@ import chartJson from './materials/chart.json' with { type: 'json' };
 import extendJson from './materials/extend.json' with { type: 'json' };
 import { examples as allExamples } from './example-schema';
 import { miniWhiteList, standardWhiteList, plusWhiteList } from './white-list';
+import { utilsMeta } from './utils-meta-schemes';
 
 // TODO: 优化物料协议后，删除 as IMaterialsProtocol[]
 const baseMetaMaterials = [bundleJson, builtinJson, extendJson] as IMaterialsProtocol[];
@@ -23,22 +24,25 @@ export const materialsMeta: IMaterialsMeta = {
   materials: standardMetaMaterials,
   wrapperComponent: 'TinyCard',
   whiteList: standardWhiteList,
-  examples: filterExamples(['form', 'info', 'grid', 'tabs']),
+  examples: filterExamples(['form', 'info', 'grid', 'tabs', 'utils']),
   rules: STANDARD_RULES,
+  utils: utilsMeta,
 };
 
 export const miniMaterialsMeta: IMaterialsMeta = {
   materials: baseMetaMaterials,
   wrapperComponent: 'TinyCard',
   whiteList: miniWhiteList,
-  examples: filterExamples(['form', 'grid']),
+  examples: filterExamples(['form', 'grid', 'utils']),
   rules: [],
+  utils: utilsMeta,
 };
 
 export const plusMaterialsMeta: IMaterialsMeta = {
   materials: standardMetaMaterials,
   wrapperComponent: 'TinyCard',
   whiteList: plusWhiteList,
-  examples: filterExamples(['form', 'info', 'grid', 'tabs']),
+  examples: filterExamples(['form', 'info', 'grid', 'tabs', 'utils']),
   rules: STANDARD_RULES,
+  utils: utilsMeta,
 };
