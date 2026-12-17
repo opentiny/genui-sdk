@@ -50,6 +50,13 @@ export const zhThemeConfig: DefaultTheme.Config = {
         ],
       },
       {
+        text: 'Web Component 文档',
+        items: [
+          { text: 'Web Component 包', link: '/components/webcomponent/' },
+          { text: 'Web Component CLI', link: '/components/webcomponent/cli' },
+        ],
+      },
+      {
         text: 'Angular 文档',
         items: [
           { text: 'GenuiRenderer', link: '/components/angular/renderer' },

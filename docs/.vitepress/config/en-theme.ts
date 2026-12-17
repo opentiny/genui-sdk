@@ -54,6 +54,13 @@ export const enThemeConfig: DefaultTheme.Config = {
         ],
       },
       {
+        text: 'Web Component',
+        items: [
+          { text: 'Web Component package', link: '/en/components/webcomponent/' },
+          { text: 'Web Component CLI', link: '/en/components/webcomponent/cli' },
+        ],
+      },
+      {
         text: 'Angular',
         items: [
           { text: 'GenuiRenderer', link: '/en/components/angular/renderer' },
