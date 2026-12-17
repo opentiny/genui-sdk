@@ -1080,9 +1080,7 @@ const components = [
     groupName: '表单组件',
     keywords: 'timepicker,时间',
     tags: 'timepicker,表单',
-    properties: [
-      boolProp('disabled', '禁用', '是否禁用'),
-    ],
+    properties: [],
   }),
   componentEntry({
     component: 'MatTimepickerToggle',
