@@ -28,7 +28,7 @@
             "loop": true,
             "condition": true,
             "styles": true,
-            "isContainer": false,
+            "isContainer": true,
             "isModal": false,
             "isPopper": false,
             "nestingRule": {
@@ -242,7 +242,16 @@
                 }
               }
             },
-            "slots": {}
+            "slots": {
+              "default": {
+                "label": {
+                  "zh_CN": "按钮内容"
+                },
+                "description": {
+                  "zh_CN": "按钮文案或图标"
+                }
+              }
+            }
           }
         },
         {
@@ -270,7 +279,7 @@
             "loop": true,
             "condition": true,
             "styles": true,
-            "isContainer": false,
+            "isContainer": true,
             "isModal": false,
             "isPopper": false,
             "nestingRule": {
@@ -438,7 +447,16 @@
                 }
               }
             },
-            "slots": {}
+            "slots": {
+              "default": {
+                "label": {
+                  "zh_CN": "按钮内容"
+                },
+                "description": {
+                  "zh_CN": "通常放置 MatIcon"
+                }
+              }
+            }
           }
         },
         {

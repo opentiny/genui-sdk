@@ -15,7 +15,7 @@ const strProp = (property, labelZh, descZh, extra = {}) => ({
   property,
   label: { text: { zh_CN: labelZh } },
   description: { zh_CN: descZh },
-  required: false,
+  required: extra.required ?? false,
   readOnly: false,
   disabled: false,
   cols: 12,
@@ -124,6 +124,7 @@ const componentEntry = ({
   properties = [],
   events = {},
   slots = {},
+  exportName,
 }) => ({
   id: ++seq,
   version: VERSION,
@@ -136,7 +137,7 @@ const componentEntry = ({
   tags,
   keywords,
   dev_mode: 'proCode',
-  npm: { package: '@angular/material', exportName: component, destructuring: false },
+  npm: { package: '@angular/material', exportName: exportName ?? component, destructuring: false },
   group: groupName,
   category: 'angular-material',
   configure: {
@@ -196,6 +197,8 @@ const components = [
     events: {
       click: event('点击事件', '按钮点击时触发', [param('event', 'Event', '原生点击事件对象')]),
     },
+    isContainer: true,
+    slots: defaultSlot('按钮内容', '按钮文案或图标'),
   }),
   componentEntry({
     component: 'MatIconButton',
@@ -215,6 +218,8 @@ const components = [
     events: {
       click: event('点击事件', '按钮点击时触发', [param('event', 'Event', '原生点击事件对象')]),
     },
+    isContainer: true,
+    slots: defaultSlot('按钮内容', '通常放置 MatIcon'),
   }),
   componentEntry({
     component: 'MatFabButton',
@@ -920,6 +925,7 @@ const components = [
     groupName: '导航组件',
     keywords: 'tabs,标签页',
     tags: 'tabs,标签页,导航',
+    exportName: 'MatTabGroup',
     isContainer: true,
     isLayout: true,
     properties: [
@@ -1092,7 +1098,7 @@ const components = [
     keywords: 'timepicker-toggle,时间开关',
     tags: 'timepicker,表单',
     properties: [
-      strProp('for', '关联选择器', 'MatTimepicker 实例，与 input 的 matTimepicker 用同一个 ref'),
+      strProp('for', '关联选择器', 'MatTimepicker 实例，与 input 的 matTimepicker 用同一个 ref', { required: true }),
       boolProp('matIconSuffix', '行末图标', '放在 MatFormField 内必须为 true，图标才在输入框行末', { defaultValue: true }),
       boolProp('disabled', '禁用', '是否禁用'),
     ],

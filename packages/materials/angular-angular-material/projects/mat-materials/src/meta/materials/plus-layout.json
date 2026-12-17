@@ -2037,7 +2037,7 @@
           "dev_mode": "proCode",
           "npm": {
             "package": "@angular/material",
-            "exportName": "MatTabs",
+            "exportName": "MatTabGroup",
             "destructuring": false
           },
           "group": "导航组件",
@@ -3476,7 +3476,7 @@
                     "description": {
                       "zh_CN": "MatTimepicker 实例，与 input 的 matTimepicker 用同一个 ref"
                     },
-                    "required": false,
+                    "required": true,
                     "readOnly": false,
                     "disabled": false,
                     "cols": 12,
