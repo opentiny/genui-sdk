@@ -21,7 +21,7 @@
   "types": "dist/index.d.ts",
   "type": "module",
   "bin": {
-    "genui-skill-generate": "./dist/cli.js"
+    "genui-skill-generate": "./bin/cli.js"
   },
   "scripts": {
     "prebuild": "pnpm -F @opentiny/genui-sdk-core build",
@@ -31,6 +31,7 @@
     "build:deps": "pnpm --filter @opentiny/genui-sdk-core build && pnpm --filter @opentiny/genui-sdk-materials-vue-opentiny-vue build"
   },
   "files": [
+    "bin",
     "dist",
     "README.md",
     "config.json"

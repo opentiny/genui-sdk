@@ -22,7 +22,7 @@
   "types": "output/dist/index.d.ts",
   "type": "module",
   "bin": {
-    "genui-sdk-server": "output/dist/cli.js"
+    "genui-sdk-server": "bin/cli.js"
   },
   "exports": {
     ".": {
@@ -32,6 +32,7 @@
   },
   "files": [
     "dist",
+    "bin",
     "README.md"
   ],
   "scripts": {

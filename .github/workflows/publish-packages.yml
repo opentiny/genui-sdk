@@ -26,7 +26,7 @@ on:
           - beta
           - alpha
       publish_optional_packages:
-        description: '同时发布 core 与物料包（vue-opentiny / vue-element-plus / angular / react-antd）'
+        description: '同时发布 core 与物料包（vue-opentiny / vue-element-plus / angular / angular-material / react-antd）'
         required: false
         default: false
         type: boolean
@@ -104,6 +104,7 @@ jobs:
             node ./scripts/update-package-version.js packages/materials/vue-opentiny-vue/package.json "$VERSION"
             node ./scripts/update-package-version.js packages/materials/vue-element-plus/package.json "$VERSION"
             node ./scripts/update-package-version.js packages/materials/angular-opentiny-ng/package.json "$VERSION"
+            node ./scripts/update-package-version.js packages/materials/angular-angular-material/package.json "$VERSION"
             node ./scripts/update-package-version.js packages/materials/react-antd/package.json "$VERSION"
           fi
 
@@ -122,6 +123,10 @@ jobs:
       - name: Build Angular materials
         if: github.event.inputs.publish_optional_packages == 'true'
         run: pnpm --filter @opentiny/genui-sdk-materials-angular-opentiny-ng build
+
+      - name: Build Angular Material materials
+        if: github.event.inputs.publish_optional_packages == 'true'
+        run: pnpm --filter @opentiny/genui-sdk-materials-angular-angular-material build
 
       - name: Build React Ant Design materials
         if: github.event.inputs.publish_optional_packages == 'true'
@@ -152,7 +157,7 @@ jobs:
         run: |
           PUBLISH_PKG_JSONS="packages/server/output/package.json,packages/frameworks/vue/package.json,packages/frameworks/angular/output/package.json,packages/frameworks/react/package.json,packages/integrate/skill/genui-integration/package.json,packages/skill-generator/package.json,packages/genui-sdk/package.json"
           if [ "${{ github.event.inputs.publish_optional_packages }}" = "true" ]; then
-            PUBLISH_PKG_JSONS="${PUBLISH_PKG_JSONS},packages/core/package.json,packages/materials/vue-opentiny-vue/package.json,packages/materials/vue-element-plus/package.json,packages/materials/angular-opentiny-ng/package.json,packages/materials/react-antd/package.json"
+            PUBLISH_PKG_JSONS="${PUBLISH_PKG_JSONS},packages/core/package.json,packages/materials/vue-opentiny-vue/package.json,packages/materials/vue-element-plus/package.json,packages/materials/angular-opentiny-ng/package.json,packages/materials/angular-angular-material/package.json,packages/materials/react-antd/package.json"
           fi
           export PUBLISH_PKG_JSONS
           node ./scripts/ci-replace-workspace-deps.js
@@ -180,6 +185,11 @@ jobs:
       - name: Publish Angular materials to npm
         if: github.event.inputs.publish_optional_packages == 'true'
         working-directory: packages/materials/angular-opentiny-ng
+        run: pnpm publish --no-git-checks --access public --tag "$NPM_TAG"
+
+      - name: Publish Angular Material materials to npm
+        if: github.event.inputs.publish_optional_packages == 'true'
+        working-directory: packages/materials/angular-angular-material
         run: pnpm publish --no-git-checks --access public --tag "$NPM_TAG"
 
       - name: Publish React Ant Design materials to npm

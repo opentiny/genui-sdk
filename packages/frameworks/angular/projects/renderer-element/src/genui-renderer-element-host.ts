@@ -1,22 +1,21 @@
-import { Component, inject, Input, Type } from '@angular/core';
+import { Component, Input, Type } from '@angular/core';
 import {
   GenuiConfigProvider,
   GenuiRenderer,
-  GENUI_MATERIALS,
   type ICustomAction,
 } from '@opentiny/genui-sdk-angular';
+import { mergeMaterials, type IMaterials } from '@opentiny/genui-sdk-core';
+import { materials as tinyNgMaterials } from '@opentiny/genui-sdk-materials-angular-opentiny-ng/materials';
+import { proMaterials as angularMaterialMaterials } from '@opentiny/genui-sdk-materials-angular-angular-material/materials';
 
-/**
- * Custom Element 入口：把 ConfigProvider 和 GenuiRenderer 组合在一起。
- *
- * 这样 theme / locale 只存在于 CE 包装层，公开的 GenuiRenderer API 保持干净。
- */
+const activeMaterials = mergeMaterials(tinyNgMaterials, angularMaterialMaterials) as IMaterials;
+
 @Component({
-  selector: 'genui-renderer-ng-element',
+  selector: 'genui-renderer-element-host',
   standalone: true,
   imports: [GenuiConfigProvider, GenuiRenderer],
   template: `
-    <genui-config-provider [materials]="materials" [theme]="theme" [locale]="locale">
+    <genui-config-provider [materials]="activeMaterials" [theme]="theme" [locale]="locale">
       <genui-renderer
         [id]="id"
         [state]="state"
@@ -27,13 +26,13 @@ import {
         [customComponents]="customComponents"
         [customComponentsModule]="customComponentsModule"
         [customActions]="customActions"
-        [requiredCompleteFieldSelectors]="requiredCompleteFieldSelectors"
+        [requiredCompleteFieldSelectors]="completeFieldSelectors"
         [isJsonComplete]="isJsonComplete"
-      ></genui-renderer>
+      />
     </genui-config-provider>
   `,
 })
-export class GenuiRendererElement {
+export class GenuiRendererElementHost {
   @Input() id?: string;
   @Input() theme?: string;
   @Input() locale?: string;
@@ -48,5 +47,14 @@ export class GenuiRendererElement {
   @Input() requiredCompleteFieldSelectors?: string[];
   @Input() isJsonComplete?: boolean;
 
-  readonly materials = inject(GENUI_MATERIALS);
+  protected readonly activeMaterials = activeMaterials;
+
+  protected get completeFieldSelectors(): string[] {
+    const fromMaterials = this.activeMaterials.requiredCompleteFieldSelectors ?? [];
+    const extra = this.requiredCompleteFieldSelectors ?? [];
+    if (!extra.length) {
+      return fromMaterials;
+    }
+    return [...fromMaterials, ...extra];
+  }
 }
