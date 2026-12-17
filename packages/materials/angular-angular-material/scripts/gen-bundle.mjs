@@ -1196,7 +1196,7 @@ const components = [
       boolProp('required', '必填', '是否必填'),
       boolProp('disabled', '禁用', '是否禁用'),
       boolProp('hideSingleSelectionIndicator', '隐藏单选指示', '单选时是否隐藏勾选指示'),
-      strProp('ariaOrientation', '方向', 'ARIA 方向：horizontal / vertical'),
+      strProp('aria-orientation', '方向', 'ARIA 方向：horizontal / vertical'),
     ],
     events: {
       change: event('选择变化', '选中项变化时触发', [param('event', 'MatChipListboxChange', '选择变化事件')]),

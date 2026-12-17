@@ -514,7 +514,7 @@
                     }
                   },
                   {
-                    "property": "ariaOrientation",
+                    "property": "aria-orientation",
                     "label": {
                       "text": {
                         "zh_CN": "方向"
