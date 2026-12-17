@@ -16,6 +16,7 @@ on:
           - '@opentiny/genui-sdk-materials-vue-opentiny-vue'
           - '@opentiny/genui-sdk-materials-vue-element-plus'
           - '@opentiny/genui-sdk-materials-angular-opentiny-ng'
+          - '@opentiny/genui-sdk-materials-angular-angular-material'
           - '@opentiny/genui-sdk-integration-skill'
           - '@opentiny/genui-sdk-skill-generator'
           - '@opentiny/genui-sdk-materials-react-antd'
@@ -142,6 +143,13 @@ jobs:
               echo "filter=@opentiny/genui-sdk-materials-angular-opentiny-ng" >> "$GITHUB_OUTPUT"
               echo "build_script=build" >> "$GITHUB_OUTPUT"
               echo "publish_dir=packages/materials/angular-opentiny-ng" >> "$GITHUB_OUTPUT"
+              ;;
+            @opentiny/genui-sdk-materials-angular-angular-material)
+              echo "pkg_json=packages/materials/angular-angular-material/package.json" >> "$GITHUB_OUTPUT"
+              echo "sync_pkg_json=packages/materials/angular-angular-material/package.json" >> "$GITHUB_OUTPUT"
+              echo "filter=@opentiny/genui-sdk-materials-angular-angular-material" >> "$GITHUB_OUTPUT"
+              echo "build_script=build" >> "$GITHUB_OUTPUT"
+              echo "publish_dir=packages/materials/angular-angular-material" >> "$GITHUB_OUTPUT"
               ;;
             @opentiny/genui-sdk-integration-skill)
               echo "pkg_json=packages/integrate/skill/genui-integration/package.json" >> "$GITHUB_OUTPUT"
