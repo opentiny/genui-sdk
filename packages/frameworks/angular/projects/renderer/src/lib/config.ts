@@ -1,5 +1,6 @@
 export const requiredCompleteFieldSelectors = [ // TODO: move to core & material package
   'componentName',
+  'directiveName',
   'style',
   '[type=JSFunction]',
   '[type=JSExpression]',
