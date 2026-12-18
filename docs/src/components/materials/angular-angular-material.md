@@ -8,8 +8,8 @@
 
 | 入口 | 导出 |
 |------|------|
-| `.` | `materials`、`plusMaterials`、`maxMaterials`、`proMaterials`、对应 `*MaterialsMeta` |
-| `./materials` | `materials`、`plusMaterials`、`maxMaterials`、`proMaterials` |
+| `.` | `materials`、`plusMaterials`、`maxMaterials`、`proMaterials`、`runtimeFactory`、`MAT_THEME_IDS`、对应 `*MaterialsMeta` |
+| `./materials` | `materials`、`plusMaterials`、`maxMaterials`、`proMaterials`、`runtimeFactory`、`MAT_THEME_IDS` |
 | `./meta` | `materialsMeta`、`plusMaterialsMeta`、`maxMaterialsMeta`、`proMaterialsMeta` |
 
 ## Material Tiers
@@ -35,6 +35,27 @@ import { proMaterialsMeta } from '@opentiny/genui-sdk-materials-angular-angular-
 ```
 
 宿主应用还需提供 Angular Material 运行前置条件（`provideAnimations`、主题 CSS；使用 Datepicker 时还需 `provideNativeDateAdapter`）。
+
+## 主题切换
+
+物料包内置 `runtimeFactory`（实验特性），通过 `GenuiConfigProvider` 的 `theme` 在四套官方 M3 prebuilt 主题间切换：
+
+| theme id | 深浅色 |
+|----------|--------|
+| `azure-blue`（默认） | 亮色 |
+| `rose-red` | 亮色 |
+| `cyan-orange` | 暗色 |
+| `magenta-violet` | 暗色 |
+
+```html
+<genui-config-provider [materials]="proMaterials" theme="cyan-orange">
+  <genui-renderer ... />
+</genui-config-provider>
+```
+
+- 默认主题为 `azure-blue`；传入未声明的主题 id 时回退到默认主题。
+- 与其他物料（如 TinyNG）共存时，主题按深浅色保持一致切换。
+- i18n（`DateAdapter` / `MatPaginatorIntl` 等）尚未接入，语言切换对 Angular Material 组件暂不生效。
 
 ## 组件列表（pro）
 

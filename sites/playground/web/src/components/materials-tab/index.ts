@@ -5,6 +5,7 @@ export {
   MATERIAL_THEME_OPTIONS,
   ANT_THEME_OPTIONS,
   NG_THEME_OPTIONS,
+  MAT_THEME_OPTIONS,
   getThemeOptions,
   resolveSupportedTheme,
   getThemeColorScheme,

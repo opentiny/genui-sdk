@@ -2,6 +2,8 @@ import React, { forwardRef, useImperativeHandle, useRef, useState } from 'react'
 import { GenuiConfigProvider, GenuiRenderer } from '@opentiny/genui-sdk-react';
 import type { SchemaRendererHandle } from '@opentiny/genui-sdk-react';
 import { materials as reactMaterials } from '@opentiny/genui-sdk-materials-react-antd/materials';
+import type { IMaterials } from '@opentiny/genui-sdk-core';
+import { withCoherentThemes } from './coherent-themes';
 import 'antd/dist/reset.css';
 
 import type { ReactHostHandle, ReactHostContentProps } from './ReactHost.types';
@@ -24,7 +26,7 @@ export const ReactHost = forwardRef<
 
     return React.createElement(
       GenuiConfigProvider,
-      { materials: reactMaterials, theme: props.theme, locale: props.locale },
+      { materials: withCoherentThemes(reactMaterials) as IMaterials, theme: props.theme, locale: props.locale },
       React.createElement(GenuiRenderer, {
         ref: (instance: SchemaRendererHandle | null) => {
           rendererRef.current = instance;

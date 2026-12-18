@@ -7,8 +7,11 @@ import {
 import { mergeMaterials, type IMaterials } from '@opentiny/genui-sdk-core';
 import { materials as tinyNgMaterials } from '@opentiny/genui-sdk-materials-angular-opentiny-ng/materials';
 import { proMaterials as angularMaterialMaterials } from '@opentiny/genui-sdk-materials-angular-angular-material/materials';
+import { withCoherentThemes } from './coherent-themes';
 
-const activeMaterials = mergeMaterials(tinyNgMaterials, angularMaterialMaterials) as IMaterials;
+const activeMaterials = withCoherentThemes(
+  mergeMaterials(tinyNgMaterials, angularMaterialMaterials) as IMaterials,
+) as IMaterials;
 
 @Component({
   selector: 'genui-renderer-element-host',

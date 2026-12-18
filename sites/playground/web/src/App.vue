@@ -22,6 +22,7 @@ import {
   resolveSupportedTheme,
   getThemeColorScheme,
   matchThemeByColorScheme,
+  MATERIAL_THEME_OPTIONS,
 } from './components/materials-tab';
 import { useInputMessage } from './hooks/use-input-message';
 import { useIsMobile } from './hooks';
@@ -136,6 +137,7 @@ const setTheme = (value) => {
  * 卡片主题：激活技术栈的卡片直接用激活主题；
  * 非激活技术栈的卡片按激活主题的 colorScheme 反向匹配该栈第一个同深浅色的主题 id，
  * 保证共存卡片明暗一致；目标栈没有同深浅色主题时回退其第一个主题。
+ * 卡片渲染器内共存的多个物料包由框架层 ConfigProvider 按深浅色统一翻译，无需这里区分组件库。
  */
 const cardTheme = (cardFramework) => {
   if (cardFramework === framework.value) {
@@ -145,8 +147,14 @@ const cardTheme = (cardFramework) => {
   return matchThemeByColorScheme(cardFramework, defaultComponentLib[cardFramework], colorScheme);
 };
 
-/** 聊天区跟随激活框架的主题；主题选项已收敛到各栈支持集合，Vue shell 均能识别 */
-const chatAreaTheme = computed(() => theme.value);
+/** 聊天区跟随激活主题的深浅色；Vue shell 只识别 light/dark/lite/auto，
+ * 其他栈的主题 id（如 Angular Material 的 azure-blue）按 colorScheme 映射到 shell 主题 */
+const chatAreaTheme = computed(() => {
+  if (MATERIAL_THEME_OPTIONS.some((item) => item.value === theme.value)) {
+    return theme.value;
+  }
+  return getThemeColorScheme(theme.value, framework.value, componentLib.value) === 'dark' ? 'dark' : 'light';
+});
 
 let latestModelFeaturesRequest = 0;
 

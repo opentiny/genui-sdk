@@ -55,9 +55,20 @@ export const NG_THEME_OPTIONS: ThemeOption[] = [
   { textKey: 'materials.themeDark', value: 'dark', colorScheme: 'dark' },
 ];
 
+/** Angular Material 官方 M3 prebuilt 主题：azure-blue / rose-red 亮色，cyan-orange / magenta-violet 暗色 */
+export const MAT_THEME_OPTIONS: ThemeOption[] = [
+  { textKey: 'materials.themeAzureBlue', value: 'azure-blue', colorScheme: 'light' },
+  { textKey: 'materials.themeRoseRed', value: 'rose-red', colorScheme: 'light' },
+  { textKey: 'materials.themeCyanOrange', value: 'cyan-orange', colorScheme: 'dark' },
+  { textKey: 'materials.themeMagentaViolet', value: 'magenta-violet', colorScheme: 'dark' },
+];
+
 export function getThemeOptions(framework: string, componentLib: string) {
   if (framework === 'Angular' && componentLib === 'TinyNg') {
     return NG_THEME_OPTIONS;
+  }
+  if (framework === 'Angular' && componentLib === 'AngularMaterial') {
+    return MAT_THEME_OPTIONS;
   }
   if (framework === 'React' && componentLib === 'Antd') {
     return ANT_THEME_OPTIONS;

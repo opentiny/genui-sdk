@@ -8,8 +8,8 @@ See [Core - IMaterials](../core/api#imaterials) / [IMaterialsMeta](../core/api#i
 
 | Entry | Exports |
 |------|------|
-| `.` | `materials`, `plusMaterials`, `maxMaterials`, `proMaterials`, matching `*MaterialsMeta` |
-| `./materials` | `materials`, `plusMaterials`, `maxMaterials`, `proMaterials` |
+| `.` | `materials`, `plusMaterials`, `maxMaterials`, `proMaterials`, `runtimeFactory`, `MAT_THEME_IDS`, matching `*MaterialsMeta` |
+| `./materials` | `materials`, `plusMaterials`, `maxMaterials`, `proMaterials`, `runtimeFactory`, `MAT_THEME_IDS` |
 | `./meta` | `materialsMeta`, `plusMaterialsMeta`, `maxMaterialsMeta`, `proMaterialsMeta` |
 
 ## Material Tiers
@@ -35,6 +35,27 @@ import { proMaterialsMeta } from '@opentiny/genui-sdk-materials-angular-angular-
 ```
 
 The host app still needs Angular Material runtime setup (`provideAnimations`, theme CSS; add `provideNativeDateAdapter` when using Datepicker).
+
+## Theme Switching
+
+The package ships a `runtimeFactory` (experimental) that switches between the four official M3 prebuilt themes via the `theme` input of `GenuiConfigProvider`:
+
+| theme id | Color scheme |
+|----------|--------------|
+| `azure-blue` (default) | Light |
+| `rose-red` | Light |
+| `cyan-orange` | Dark |
+| `magenta-violet` | Dark |
+
+```html
+<genui-config-provider [materials]="proMaterials" theme="cyan-orange">
+  <genui-renderer ... />
+</genui-config-provider>
+```
+
+- The default theme is `azure-blue`; an unrecognized theme id falls back to the default.
+- When coexisting with other materials (e.g. TinyNG), themes switch consistently by color scheme.
+- i18n (`DateAdapter` / `MatPaginatorIntl`, etc.) is not wired up yet, so locale switching does not affect Angular Material components for now.
 
 ## Components (pro)
 

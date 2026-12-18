@@ -39,6 +39,10 @@
       "themeDark": "Dark",
       "themeLite": "Lite",
       "themeAuto": "System",
+      "themeAzureBlue": "Azure Blue",
+      "themeRoseRed": "Rose Red",
+      "themeCyanOrange": "Cyan Orange",
+      "themeMagentaViolet": "Magenta Violet",
       "frameworkVue": "Vue",
       "frameworkAngular": "Angular",
       "frameworkReact": "React"

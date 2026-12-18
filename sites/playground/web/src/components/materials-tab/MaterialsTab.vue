@@ -3,7 +3,13 @@ import { TinyRadioGroup, TinyRadio, TinyCheckbox } from '@opentiny/vue';
 import { inject, computed, watch } from 'vue';
 import { t } from '../../i18n';
 import { PlaygroundMode } from '../../constants';
-import { getFrameworkOptions, componentLibOptionsByFramework, getThemeOptions } from './materials-options';
+import {
+  getFrameworkOptions,
+  componentLibOptionsByFramework,
+  getThemeOptions,
+  getThemeColorScheme,
+  matchThemeByColorScheme,
+} from './materials-options';
 import { ThemePreviewCard } from '../theme-preview';
 import vueIcon from '../../assets/images/vue.svg';
 import angularIcon from '../../assets/images/angular.svg';
@@ -32,12 +38,14 @@ const componentLibModel = computed({
   set: (val) => setComponentLib(val),
 });
 
-// 切换框架/组件库后把不被支持的主题收敛到该栈第一个主题；flush: 'post' 确保读到的是新框架的 prop
+// 切换框架/组件库后把不被支持的主题收敛到新栈：按旧主题的深浅色反向匹配，保持明暗一致
+// （如 Vue dark → AngularMaterial 的 cyan-orange）；flush: 'post' 确保读到的是新框架的 prop
 watch(
   () => [framework.value, componentLib.value],
-  () => {
+  ([fw, lib], oldValues) => {
     if (!themeOptions.value.some((item) => item.value === props.theme)) {
-      emit('update:theme', themeOptions.value[0].value);
+      const colorScheme = oldValues?.[0] ? getThemeColorScheme(props.theme, oldValues[0], oldValues[1]) : 'light';
+      emit('update:theme', matchThemeByColorScheme(fw, lib, colorScheme));
     }
   },
   { immediate: true, flush: 'post' },

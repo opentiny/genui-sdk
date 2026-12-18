@@ -15,7 +15,7 @@
 ## materials
 
 - **类型**: `IMaterials`
-- **说明**: OpenTiny NG 组件映射，注入 ConfigProvider。已内置 `runtimeFactory`，`locales` 声明 `zh_CN` / `en_US` / `es_US` / `fr_FR` / `pt_BR`，由 ConfigProvider 的 `locale` 输入驱动，按规范 id 匹配后调用 `TiLocale.setLocale`；`themes` 声明 `light` / `dark`，由 `theme` 输入驱动：`light` 即默认主题，`dark` 是物料包自维护的暗色变量覆盖包（TinyNG 官方未提供暗色），改写到 `genui-renderer-ng-element` 作用域后注入覆盖生效。该运行时的 `apply()` 返回 `theme` / `locale`，不返回 `root`。locale 是 TinyNG 的全局设置。运行时会在切换语言时刷新已挂载组件的文案，不必重建渲染内容；主题是 CSS 变量覆盖，切换即时生效。未传 `locale` 时不会调用 `TiLocale.setLocale`，应用当前语言保持不变。
+- **说明**: OpenTiny NG 组件映射，注入 ConfigProvider。已内置 `runtimeFactory`，`locales` 声明 `zh_CN` / `en_US` / `es_US` / `fr_FR` / `pt_BR`，由 ConfigProvider 的 `locale` 输入驱动，按规范 id 匹配后调用 `TiLocale.setLocale`；`themes` 声明 `light` / `dark`，由 `theme` 输入驱动：`light` 即默认主题，`dark` 是物料包自维护的暗色变量覆盖包（TinyNG 官方未提供暗色），改写到组件作用域后注入覆盖生效。该运行时的 `apply()` 返回 `theme` / `locale`，不返回 `root`。locale 是 TinyNG 的全局设置。运行时会在切换语言时刷新已挂载组件的文案，不必重建渲染内容；主题是 CSS 变量覆盖，切换即时生效。未传 `locale` 时不会调用 `TiLocale.setLocale`，应用当前语言保持不变。
 
 ```typescript
 import { materials } from '@opentiny/genui-sdk-materials-angular-opentiny-ng/materials';
