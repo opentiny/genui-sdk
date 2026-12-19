@@ -18,6 +18,10 @@ const props = defineProps<{
   customComponentsModule?: Record<string, any>;
   customActions?: Record<string, any>;
   requiredCompleteFieldSelectors?: string[];
+  /** Playground / GenUI locale (zh_CN / en_US); TinyNG runtime refreshes mounted text */
+  locale?: string;
+  /** Playground / GenUI theme; TinyNG materials runtime applies it by injecting scoped theme CSS */
+  theme?: string;
 }>();
 
 /**

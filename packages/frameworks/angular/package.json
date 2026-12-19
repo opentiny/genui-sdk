@@ -23,6 +23,7 @@
     "postbuild:element": "tsx ./projects/renderer-element/scripts/postbuild.ts",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
+    "verify:coherent-themes": "tsx ./projects/renderer-element/scripts/verify-coherent-themes.ts",
     "preview:app": "ng serve --configuration production  --project renderer-use",
     "preview": "concurrently \"pnpm start:server\" \"pnpm preview:app\""
   },

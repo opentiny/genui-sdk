@@ -50,7 +50,9 @@
   "scripts": {
     "build:ng": "ng-packagr -p projects/mat-materials/ng-package.json",
     "build": "pnpm build:ng && vite build --config ./build-from-dist/vite.config.lib.ts",
-    "gen:bundle": "node scripts/gen-bundle.mjs"
+    "gen:bundle": "node scripts/gen-bundle.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "dependencies": {
     "@angular/cdk": "^20.2.14",
@@ -62,12 +64,14 @@
     "tslib": "^2.3.0"
   },
   "devDependencies": {
+    "@angular/compiler": "^20.3.0",
     "@angular/compiler-cli": "^20.3.0",
-    "escape-string-regexp": "^1.0.5",
+    "jsdom": "^26.1.0",
     "ng-packagr": "^20.3.0",
     "typescript": "^5.8.2",
     "vite": "^6.0.0",
     "vite-plugin-dts": "^4.0.0",
-    "vite-plugin-static-copy": "^3.1.2"
+    "vite-plugin-static-copy": "^3.1.2",
+    "vitest": "^3.0.0"
   }
 }

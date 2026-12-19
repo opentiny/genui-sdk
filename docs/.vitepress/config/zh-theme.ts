@@ -84,6 +84,7 @@ export const zhThemeConfig: DefaultTheme.Config = {
           { text: 'Vue OpenTiny Vue', link: '/components/materials/vue-opentiny-vue' },
           { text: 'Vue Element Plus', link: '/components/materials/vue-element-plus' },
           { text: 'Angular OpenTiny NG', link: '/components/materials/angular-opentiny-ng' },
+          { text: 'Angular Material', link: '/components/materials/angular-angular-material' },
           { text: 'React Ant Design', link: '/components/materials/react-antd' },
         ],
       },

@@ -5,6 +5,7 @@
   "type": "module",
   "main": "src/index.ts",
   "dependencies": {
+    "@opentiny/genui-sdk-core": "workspace:*",
     "@opentiny/genui-sdk-materials-react-antd": "workspace:*",
     "@opentiny/genui-sdk-react": "workspace:*",
     "antd": "^5.24.0",

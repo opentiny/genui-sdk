@@ -7,15 +7,18 @@ import {
 import { mergeMaterials, type IMaterials } from '@opentiny/genui-sdk-core';
 import { materials as tinyNgMaterials } from '@opentiny/genui-sdk-materials-angular-opentiny-ng/materials';
 import { proMaterials as angularMaterialMaterials } from '@opentiny/genui-sdk-materials-angular-angular-material/materials';
+import { withCoherentThemes } from './coherent-themes';
 
-const activeMaterials = mergeMaterials(tinyNgMaterials, angularMaterialMaterials) as IMaterials;
+const activeMaterials = withCoherentThemes(
+  mergeMaterials(tinyNgMaterials, angularMaterialMaterials) as IMaterials,
+) as IMaterials;
 
 @Component({
   selector: 'genui-renderer-element-host',
   standalone: true,
   imports: [GenuiConfigProvider, GenuiRenderer],
   template: `
-    <genui-config-provider [materials]="activeMaterials">
+    <genui-config-provider [materials]="activeMaterials" [theme]="theme" [locale]="locale">
       <genui-renderer
         [id]="id"
         [state]="state"
@@ -34,6 +37,8 @@ const activeMaterials = mergeMaterials(tinyNgMaterials, angularMaterialMaterials
 })
 export class GenuiRendererElementHost {
   @Input() id?: string;
+  @Input() theme?: string;
+  @Input() locale?: string;
   @Input() state?: Record<string, any>;
   @Input() generating = false;
   @Input() content: string | object = '{}';

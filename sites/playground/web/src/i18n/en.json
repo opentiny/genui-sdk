@@ -39,9 +39,13 @@
       "themeDark": "Dark",
       "themeLite": "Lite",
       "themeAuto": "System",
-      "frameworkVue": "Vue framework",
-      "frameworkAngular": "Angular framework",
-      "frameworkReact": "React framework"
+      "themeAzureBlue": "Azure Blue",
+      "themeRoseRed": "Rose Red",
+      "themeCyanOrange": "Cyan Orange",
+      "themeMagentaViolet": "Magenta Violet",
+      "frameworkVue": "Vue",
+      "frameworkAngular": "Angular",
+      "frameworkReact": "React"
     },
   "model": {
     "select": "Model",
@@ -85,9 +89,9 @@
     "timeBucket": {
       "today": "Today",
       "yesterday": "Yesterday",
-      "twoDaysAgo": "2 days ago",
-      "aWeekAgo": "Past week",
-      "aMonthAgo": "Past month"
+      "pastWeek": "Past week",
+      "pastMonth": "Past month",
+      "earlier": "Earlier"
     }
   },
   "template": {

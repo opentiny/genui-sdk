@@ -1,11 +1,14 @@
 import path from 'path';
 import { defineConfig } from 'vite';
-import escapeStringRegexp from 'escape-string-regexp';
 import dts from 'vite-plugin-dts';
 import packageJson from '../package.json';
 
 export default defineConfig({
   root: path.resolve(__dirname, './'),
+  // @angular/material 的 prebuilt CSS 在 exports 里只声明了 "style" 条件
+  resolve: {
+    conditions: ['style'],
+  },
   plugins: [
     dts({
       rollupTypes: true,
@@ -48,9 +51,16 @@ export default defineConfig({
     emptyOutDir: true,
     sourcemap: true,
     rollupOptions: {
-      external: [
-        ...Object.keys(packageJson.dependencies || {}).map(name => new RegExp(`^${escapeStringRegexp(name)}(/|$)`)),
-      ],
+      // 依赖外部化；但 ?raw 导入（官方 prebuilt 主题 CSS 字符串）必须内联进最终产物，
+      // 否则下游 ng build 等不认识 ?raw 的构建器无法解析
+      external: (id) => {
+        if (id.endsWith('?raw')) {
+          return false;
+        }
+        return Object.keys(packageJson.dependencies || {}).some(
+          (name) => id === name || id.startsWith(`${name}/`),
+        );
+      },
     },
   },
 });
