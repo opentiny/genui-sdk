@@ -34,7 +34,7 @@ import { proMaterialsMeta } from '@opentiny/genui-sdk-materials-angular-angular-
 </genui-config-provider>
 ```
 
-The host app still needs Angular Material runtime setup (`provideAnimations`, theme CSS; add `provideNativeDateAdapter` when using Datepicker).
+The host app also needs `provideAnimations` and theme CSS. For Datepicker or Timepicker, register `provideNativeDateAdapter()` or a custom `DateAdapter`.
 
 ## Theme Switching
 
@@ -55,7 +55,20 @@ The package ships a `runtimeFactory` (experimental) that switches between the fo
 
 - The default theme is `azure-blue`; an unrecognized theme id falls back to the default.
 - When coexisting with other materials (e.g. TinyNG), themes switch consistently by color scheme.
-- i18n (`DateAdapter` / `MatPaginatorIntl`, etc.) is not wired up yet, so locale switching does not affect Angular Material components for now.
+
+## Locale Switching
+
+Bind the `locale` input of `GenuiConfigProvider` to the current locale. Angular Material supports the same five locales as TinyNG, including `zh_CN`, `en_US`, `es_US`, `fr_FR`, and `pt_BR`.
+
+```html
+<genui-config-provider [materials]="proMaterials" [locale]="locale" theme="cyan-orange">
+  <genui-renderer [content]="schema" />
+</genui-config-provider>
+```
+
+Changing the locale updates date and time formats and the built-in labels for the calendar, timepicker toggle, paginator, and stepper in mounted components. Titles, labels, and placeholders supplied in the schema stay unchanged.
+
+Omitting `locale` preserves the host's current language. Unsupported locale IDs fall back to `zh_CN`. Components that share the same `DateAdapter` and `Intl` services switch together.
 
 ## Components (pro)
 

@@ -64,6 +64,7 @@
     "tslib": "^2.3.0"
   },
   "devDependencies": {
+    "@angular/compiler": "^20.3.0",
     "@angular/compiler-cli": "^20.3.0",
     "jsdom": "^26.1.0",
     "ng-packagr": "^20.3.0",

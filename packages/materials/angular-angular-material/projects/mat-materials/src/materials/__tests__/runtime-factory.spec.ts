@@ -1,4 +1,11 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import '@angular/compiler';
+import { Injector, signal } from '@angular/core';
+import { DateAdapter, provideNativeDateAdapter } from '@angular/material/core';
+import { MatDatepickerIntl } from '@angular/material/datepicker';
+import { MatPaginatorIntl } from '@angular/material/paginator';
+import { MatStepperIntl } from '@angular/material/stepper';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { TIMEPICKER_LABEL } from '../locale';
 import { runtimeFactory } from '../runtime-factory';
 
 const THEME_STYLE_ID = 'genui-mat-theme';
@@ -93,5 +100,119 @@ describe('angular-angular-material runtimeFactory', () => {
     expect(style?.textContent).toContain('--mat-sys-primary: #ffabf3');
     expect(style?.textContent).toContain('color-scheme: dark');
     expect(style?.textContent).not.toContain('--mat-sys-primary: #ba005c');
+  });
+});
+
+describe('Angular Material 语言切换', () => {
+  function createHost(withAdapter = true) {
+    const injector = Injector.create({
+      providers: [
+        MatPaginatorIntl,
+        MatDatepickerIntl,
+        MatStepperIntl,
+        { provide: TIMEPICKER_LABEL, useValue: signal<string | undefined>(undefined) },
+        ...(withAdapter ? provideNativeDateAdapter() : []),
+      ],
+    });
+    const runtime = runtimeFactory();
+    function apply(locale?: string, theme = 'azure-blue') {
+      const config = { injector, locale, theme };
+      return runtime.apply(config);
+    }
+    return {
+      apply,
+      injector,
+      paginator: injector.get(MatPaginatorIntl),
+      datepicker: injector.get(MatDatepickerIntl),
+      stepper: injector.get(MatStepperIntl),
+    };
+  }
+
+  it('与 TinyNG 使用相同的语言 id，无 Angular 宿主也能读取和解析配置', () => {
+    const runtime = runtimeFactory();
+    expect(runtime.locales?.map(({ id }) => id)).toEqual(['zh_CN', 'en_US', 'es_US', 'fr_FR', 'pt_BR']);
+    expect(runtime.apply({ theme: 'light', locale: 'fr_FR' }).locale).toEqual({ id: 'fr_FR' });
+  });
+
+  it('未传 locale 保留宿主语言，未知 id 回退中文', () => {
+    const { apply, paginator, injector } = createHost();
+    paginator.nextPageLabel = '宿主自定义';
+    const setLocale = vi.spyOn(injector.get(DateAdapter), 'setLocale');
+    expect(apply().locale).toBeUndefined();
+    expect(paginator.nextPageLabel).toBe('宿主自定义');
+    expect(setLocale).not.toHaveBeenCalled();
+
+    expect(apply('unknown').locale).toEqual({ id: 'zh_CN' });
+    expect(paginator.nextPageLabel).toBe('下一页');
+    expect(setLocale).toHaveBeenCalledWith('zh-CN');
+  });
+
+  it('时间选择按钮的默认提示跟随宿主语言更新', () => {
+    const { apply, injector } = createHost();
+    const label = injector.get(TIMEPICKER_LABEL);
+    apply();
+    expect(label()).toBeUndefined();
+    apply('zh_CN');
+    expect(label()).toBe('打开时间选择器');
+    apply('en_US');
+    expect(label()).toBe('Open timepicker options');
+  });
+
+  it('切换语言刷新已注入的服务，重复应用同一语言或只切主题不重复通知', () => {
+    const { apply, injector, paginator, datepicker, stepper } = createHost();
+    const adapter = injector.get(DateAdapter);
+    const notify = vi.fn();
+    for (const changes of [adapter.localeChanges, paginator.changes, datepicker.changes, stepper.changes]) {
+      changes.subscribe(notify);
+    }
+
+    apply('zh_CN');
+    expect(adapter.getMonthNames('long')[0]).toBe('一月');
+    expect(paginator.getRangeLabel(1, 10, 13)).toBe('11 – 13 / 13');
+    expect(datepicker.openCalendarLabel).toBe('打开日历');
+    expect(stepper.optionalLabel).toBe('可选');
+    expect(notify).toHaveBeenCalledTimes(4);
+
+    apply('zh_CN', 'rose-red');
+    apply(undefined, 'cyan-orange');
+    expect(notify).toHaveBeenCalledTimes(4);
+    expect(paginator.nextPageLabel).toBe('下一页');
+
+    apply('en_US');
+    expect(adapter.getMonthNames('long')[0]).toBe('January');
+    expect(paginator.getRangeLabel(0, 10, 0)).toBe('0 of 0');
+    expect(paginator.getRangeLabel(1, 10, 13)).toBe('11 – 13 of 13');
+    expect(datepicker.formatYearRangeLabel('2000', '2023')).toBe('2000 to 2023');
+    expect(stepper.optionalLabel).toBe('Optional');
+    expect(notify).toHaveBeenCalledTimes(8);
+
+    apply('zh_CN');
+    expect(datepicker.formatYearRangeLabel('2000', '2023')).toBe('2000 至 2023');
+    expect(notify).toHaveBeenCalledTimes(12);
+  });
+
+  it.each([
+    ['es_US', 'es-US', 'Página siguiente', 'Abrir calendario', 'Opcional'],
+    ['fr_FR', 'fr-FR', 'Page suivante', 'Ouvrir le calendrier', 'Facultatif'],
+    ['pt_BR', 'pt-BR', 'Próxima página', 'Abrir calendário', 'Opcional'],
+  ])('将 %s 转为 DateAdapter 的语言标签并更新组件文案', (id, tag, next, open, optional) => {
+    const { apply, injector, paginator, datepicker, stepper } = createHost();
+    const setLocale = vi.spyOn(injector.get(DateAdapter), 'setLocale');
+    expect(apply(id).locale).toEqual({ id });
+    expect(setLocale).toHaveBeenCalledWith(tag);
+    expect(paginator.nextPageLabel).toBe(next);
+    expect(datepicker.openCalendarLabel).toBe(open);
+    expect(stepper.optionalLabel).toBe(optional);
+  });
+
+  it('没有 DateAdapter 时仍可切换，独立宿主的服务互不影响', () => {
+    const first = createHost(false);
+    const second = createHost(false);
+    first.apply('zh_CN');
+    second.apply('zh_CN');
+    expect(second.paginator.nextPageLabel).toBe('下一页');
+    second.apply('en_US');
+    expect(first.paginator.nextPageLabel).toBe('下一页');
+    expect(second.paginator.nextPageLabel).toBe('Next page');
   });
 });

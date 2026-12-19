@@ -1,4 +1,6 @@
+import { inject } from '@angular/core';
 import { MatTimepickerToggle } from '@angular/material/timepicker';
+import { TIMEPICKER_LABEL } from '../../materials/locale';
 
 /**
  * 原因：动态渲染会抛错。
@@ -10,9 +12,19 @@ import { MatTimepickerToggle } from '@angular/material/timepicker';
  * 只改子类实例，不改 MatTimepickerToggle.prototype。
  */
 export class SchemaMatTimepickerToggle extends MatTimepickerToggle<unknown> {
+  private readonly localizedLabel = inject(TIMEPICKER_LABEL);
+
   constructor() {
     super();
     wrapTimepickerSignal(this);
+  }
+
+  override getAriaLabel(): string | null {
+    // schema 显式指定的无障碍名称优先于物料默认文案。
+    if (this.ariaLabelledby() || this.ariaLabel()) {
+      return super.getAriaLabel();
+    }
+    return this.localizedLabel() ?? super.getAriaLabel();
   }
 }
 

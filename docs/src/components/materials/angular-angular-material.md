@@ -34,7 +34,7 @@ import { proMaterialsMeta } from '@opentiny/genui-sdk-materials-angular-angular-
 </genui-config-provider>
 ```
 
-宿主应用还需提供 Angular Material 运行前置条件（`provideAnimations`、主题 CSS；使用 Datepicker 时还需 `provideNativeDateAdapter`）。
+宿主应用还需提供 `provideAnimations` 和主题 CSS。使用 Datepicker 或 Timepicker 时，请注册 `provideNativeDateAdapter()` 或自定义 `DateAdapter`。
 
 ## 主题切换
 
@@ -55,7 +55,20 @@ import { proMaterialsMeta } from '@opentiny/genui-sdk-materials-angular-angular-
 
 - 默认主题为 `azure-blue`；传入未声明的主题 id 时回退到默认主题。
 - 与其他物料（如 TinyNG）共存时，主题按深浅色保持一致切换。
-- i18n（`DateAdapter` / `MatPaginatorIntl` 等）尚未接入，语言切换对 Angular Material 组件暂不生效。
+
+## 语言切换
+
+将 `GenuiConfigProvider` 的 `locale` 绑定到当前语言。支持与 TinyNG 相同的五种语言，包括 `zh_CN`、`en_US`、`es_US`、`fr_FR` 和 `pt_BR`。
+
+```html
+<genui-config-provider [materials]="proMaterials" [locale]="locale" theme="cyan-orange">
+  <genui-renderer [content]="schema" />
+</genui-config-provider>
+```
+
+切换语言时，已挂载组件会更新日期和时间格式，以及日历、时间选择按钮、分页器和步骤条的内置文案。Schema 中自行设置的标题、标签和占位符保持原样。
+
+未传 `locale` 时保留宿主当前语言。传入不支持的语言标识时回退到 `zh_CN`。共用同一组 `DateAdapter` 和 `Intl` 服务的组件会一起切换语言。
 
 ## 组件列表（pro）
 

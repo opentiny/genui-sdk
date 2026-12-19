@@ -1,6 +1,8 @@
 import {
   Component,
   Inject,
+  inject,
+  Injector,
   Input,
   OnChanges,
   OnDestroy,
@@ -70,6 +72,7 @@ export class GenuiConfigProvider implements OnChanges, OnInit, OnDestroy {
   readonly materials: IMaterials = {};
   readonly rendererSettings: IRendererSettings = {};
 
+  private readonly injector = inject(Injector);
   private readonly runtimeInstances = new Map<MaterialsRuntimeFactory, IMaterialsRuntime>();
   private initialApplyDone = false;
   private mediaQuery?: MediaQueryList;
@@ -168,6 +171,8 @@ export class GenuiConfigProvider implements OnChanges, OnInit, OnDestroy {
     const config = {
       theme: this.theme ?? 'light',
       locale: this.locale,
+      // 物料按需获取当前宿主的服务，避免跨 Angular 应用共享 Injector。
+      injector: this.injector,
     };
 
     for (const factory of factories) {
