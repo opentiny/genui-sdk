@@ -179,7 +179,7 @@ const { videoSrc: flowVideoSrc } = useLazyVideo(flowVideoRef, searchTicketVideo)
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background-color: var(--bg-color);
+  background-color: #fff;
   overflow-x: hidden;
 
   .btn-link {
