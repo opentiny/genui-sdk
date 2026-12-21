@@ -780,6 +780,7 @@ onUnmounted(() => {
 .extend-button-group {
   width: fit-content;
   height: 56px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   padding: 8px 12px;
