@@ -146,8 +146,8 @@ const handleCopyPrompt = async () => {
             </div>
           </div>
           <pre
-            class="guide-code lang-js"
-          ><code ref="codeRef" class="code-area">{{ guideCodeMap[`step${activeCard + 1}`] }}</code></pre>
+            class="guide-code language-js line-numbers"
+          ><code ref="codeRef" class="language-js code-area">{{ guideCodeMap[`step${activeCard + 1}`] }}</code></pre>
         </div>
       </div>
     </div>
@@ -541,21 +541,7 @@ const handleCopyPrompt = async () => {
 
   // TODO: 临时解决部署后代码阴影问题，后续更换更优雅方案
   code[class*='language-'] {
-    position: static;
-    padding: 0;
-    color: inherit;
-    background: transparent;
     text-shadow: none;
-    font-family: monospace;
-    font-size: inherit;
-    line-height: inherit;
-    text-align: inherit;
-    white-space: inherit;
-    word-spacing: inherit;
-    word-break: inherit;
-    word-wrap: inherit;
-    tab-size: inherit;
-    hyphens: inherit;
   }
 
   code.hljs {
