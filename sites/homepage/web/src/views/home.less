@@ -1,4 +1,19 @@
 .genui-sdk-container {
+  // 首页组件独立于宿主页面的基础样式，避免被宿主全局 reset 影响
+  --bg-color: #fff;
+
+  box-sizing: border-box;
+  color: #191919;
+  font-family: 'PingFang SC', 'PingFang SC-Regular';
+  font-size: 16px;
+  line-height: normal;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
   // 字体大小变量定义
   --font-size-title-xl: 56px;
   --font-size-title-lg: 50px;
