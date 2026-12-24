@@ -3,5 +3,7 @@ export {
   plusMaterials,
   maxMaterials,
   proMaterials,
+  runtimeFactory,
+  MAT_THEME_IDS,
 } from '../dist-ng';
-export type { AutoApplyDirectivePattern, IMatMaterials } from '../dist-ng';
+export type { AutoApplyDirectivePattern, IMatMaterials, MatThemeId } from '../dist-ng';

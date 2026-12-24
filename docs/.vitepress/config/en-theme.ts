@@ -88,6 +88,7 @@ export const enThemeConfig: DefaultTheme.Config = {
           { text: 'Vue OpenTiny Vue', link: '/en/components/materials/vue-opentiny-vue' },
           { text: 'Vue Element Plus', link: '/en/components/materials/vue-element-plus' },
           { text: 'Angular OpenTiny NG', link: '/en/components/materials/angular-opentiny-ng' },
+          { text: 'Angular Material', link: '/en/components/materials/angular-angular-material' },
           { text: 'React Ant Design', link: '/en/components/materials/react-antd' },
         ],
       },

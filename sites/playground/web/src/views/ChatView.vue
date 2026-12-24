@@ -5,13 +5,14 @@ import { IconAi } from '@opentiny/tiny-robot-svgs';
 import { materials as tinyMaterials } from '@opentiny/genui-sdk-materials-vue-opentiny-vue/materials';
 import { materials as epMaterials } from '@opentiny/genui-sdk-materials-vue-element-plus/materials';
 import { mergeMaterials } from '@opentiny/genui-sdk-core';
+import { withCoherentThemes } from '../utils/coherent-themes';
 import SchemaExportHeader from '../components/SchemaExportHeader.vue';
 import { locale, t } from '../i18n';
 import PlaygroundViewShell from './PlaygroundViewShell.vue';
 import { usePlaygroundViewContext } from './usePlaygroundViewContext';
 
 const {
-  theme,
+  chatAreaTheme,
   llmConfig,
   chatConfig,
   url,
@@ -23,7 +24,8 @@ const {
   chat
 } = usePlaygroundViewContext();
 
-const materials = mergeMaterials(tinyMaterials, epMaterials)
+// 合并后包一层 apply：外来主题 id 按联合主题表反查深浅色，共存物料一起切换（不依赖恰好共享 light/dark）
+const materials = withCoherentThemes(mergeMaterials(tinyMaterials, epMaterials))
 
 const setChatRef = (el) => {
   if (el) chat.value = el;
@@ -36,7 +38,8 @@ const rendererSlots = {
 
 <template>
   <PlaygroundViewShell>
-    <GenuiConfigProvider :theme="theme" :locale="locale" :materials="materials" style="height: 100%">
+    <!-- 聊天区跟随当前激活技术栈的主题（与外壳一致）；React / Angular 卡片由各自渲染器跟随激活主题的深浅色（跨栈按 colorScheme 反向匹配） -->
+    <GenuiConfigProvider :theme="chatAreaTheme" :locale="locale" :materials="materials" style="height: 100%">
       <GenuiChat
         :url="url"
         :ref="setChatRef"
