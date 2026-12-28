@@ -20,7 +20,9 @@
           "npm": {
             "package": "@angular/material",
             "exportName": "MatButton",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "MatButtonModule",
+            "moduleDestructuring": false
           },
           "group": "基础组件",
           "category": "angular-material",
@@ -271,7 +273,9 @@
           "npm": {
             "package": "@angular/material",
             "exportName": "MatIconButton",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "MatButtonModule",
+            "moduleDestructuring": false
           },
           "group": "基础组件",
           "category": "angular-material",
@@ -476,7 +480,9 @@
           "npm": {
             "package": "@angular/material",
             "exportName": "MatFabButton",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "MatButtonModule",
+            "moduleDestructuring": false
           },
           "group": "基础组件",
           "category": "angular-material",
@@ -681,7 +687,9 @@
           "npm": {
             "package": "@angular/material",
             "exportName": "MatMiniFabButton",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "MatButtonModule",
+            "moduleDestructuring": false
           },
           "group": "基础组件",
           "category": "angular-material",
@@ -865,7 +873,9 @@
           "npm": {
             "package": "@angular/material",
             "exportName": "MatIcon",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "MatIconModule",
+            "moduleDestructuring": false
           },
           "group": "基础组件",
           "category": "angular-material",
@@ -1016,7 +1026,9 @@
           "npm": {
             "package": "@angular/material",
             "exportName": "MatDivider",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "MatDividerModule",
+            "moduleDestructuring": false
           },
           "group": "基础组件",
           "category": "angular-material",
@@ -1131,7 +1143,9 @@
           "npm": {
             "package": "@angular/material",
             "exportName": "MatFormField",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "MatFormFieldModule",
+            "moduleDestructuring": false
           },
           "group": "表单组件",
           "category": "angular-material",
@@ -1358,7 +1372,9 @@
           "npm": {
             "package": "@angular/material",
             "exportName": "MatLabel",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "MatFormFieldModule",
+            "moduleDestructuring": false
           },
           "group": "表单组件",
           "category": "angular-material",
@@ -1428,7 +1444,9 @@
           "npm": {
             "package": "@angular/material",
             "exportName": "MatHint",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "MatFormFieldModule",
+            "moduleDestructuring": false
           },
           "group": "表单组件",
           "category": "angular-material",
@@ -1542,7 +1560,9 @@
           "npm": {
             "package": "@angular/material",
             "exportName": "MatError",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "MatFormFieldModule",
+            "moduleDestructuring": false
           },
           "group": "表单组件",
           "category": "angular-material",
@@ -1612,7 +1632,9 @@
           "npm": {
             "package": "@angular/material",
             "exportName": "MatCheckbox",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "MatCheckboxModule",
+            "moduleDestructuring": false
           },
           "group": "表单组件",
           "category": "angular-material",
@@ -1851,7 +1873,9 @@
           "npm": {
             "package": "@angular/material",
             "exportName": "MatSlideToggle",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "MatSlideToggleModule",
+            "moduleDestructuring": false
           },
           "group": "表单组件",
           "category": "angular-material",
@@ -2069,7 +2093,9 @@
           "npm": {
             "package": "@angular/material",
             "exportName": "MatSlider",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "MatSliderModule",
+            "moduleDestructuring": false
           },
           "group": "表单组件",
           "category": "angular-material",
@@ -2280,7 +2306,9 @@
           "npm": {
             "package": "@angular/material",
             "exportName": "MatSelect",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "MatSelectModule",
+            "moduleDestructuring": false
           },
           "group": "表单组件",
           "category": "angular-material",
@@ -2512,7 +2540,9 @@
           "npm": {
             "package": "@angular/material",
             "exportName": "MatOption",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "MatSelectModule",
+            "moduleDestructuring": false
           },
           "group": "表单组件",
           "category": "angular-material",
@@ -2636,7 +2666,9 @@
           "npm": {
             "package": "@angular/material",
             "exportName": "MatRadioGroup",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "MatRadioModule",
+            "moduleDestructuring": false
           },
           "group": "表单组件",
           "category": "angular-material",
@@ -2874,7 +2906,9 @@
           "npm": {
             "package": "@angular/material",
             "exportName": "MatRadioButton",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "MatRadioModule",
+            "moduleDestructuring": false
           },
           "group": "表单组件",
           "category": "angular-material",
@@ -3035,7 +3069,9 @@
           "npm": {
             "package": "@angular/material",
             "exportName": "MatButtonToggleGroup",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "MatButtonToggleModule",
+            "moduleDestructuring": false
           },
           "group": "表单组件",
           "category": "angular-material",
@@ -3258,7 +3294,9 @@
           "npm": {
             "package": "@angular/material",
             "exportName": "MatButtonToggle",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "MatButtonToggleModule",
+            "moduleDestructuring": false
           },
           "group": "表单组件",
           "category": "angular-material",
@@ -3403,7 +3441,9 @@
           "npm": {
             "package": "@angular/material",
             "exportName": "MatCard",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "MatCardModule",
+            "moduleDestructuring": false
           },
           "group": "布局组件",
           "category": "angular-material",
@@ -3526,7 +3566,9 @@
           "npm": {
             "package": "@angular/material",
             "exportName": "MatCardHeader",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "MatCardModule",
+            "moduleDestructuring": false
           },
           "group": "布局组件",
           "category": "angular-material",
@@ -3596,7 +3638,9 @@
           "npm": {
             "package": "@angular/material",
             "exportName": "MatCardTitle",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "MatCardModule",
+            "moduleDestructuring": false
           },
           "group": "布局组件",
           "category": "angular-material",
@@ -3666,7 +3710,9 @@
           "npm": {
             "package": "@angular/material",
             "exportName": "MatCardSubtitle",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "MatCardModule",
+            "moduleDestructuring": false
           },
           "group": "布局组件",
           "category": "angular-material",
@@ -3736,7 +3782,9 @@
           "npm": {
             "package": "@angular/material",
             "exportName": "MatCardContent",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "MatCardModule",
+            "moduleDestructuring": false
           },
           "group": "布局组件",
           "category": "angular-material",
@@ -3806,7 +3854,9 @@
           "npm": {
             "package": "@angular/material",
             "exportName": "MatCardActions",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "MatCardModule",
+            "moduleDestructuring": false
           },
           "group": "布局组件",
           "category": "angular-material",
@@ -3876,7 +3926,9 @@
           "npm": {
             "package": "@angular/material",
             "exportName": "MatCardFooter",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "MatCardModule",
+            "moduleDestructuring": false
           },
           "group": "布局组件",
           "category": "angular-material",
@@ -3946,7 +3998,9 @@
           "npm": {
             "package": "@angular/material",
             "exportName": "MatCardTitleGroup",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "MatCardModule",
+            "moduleDestructuring": false
           },
           "group": "布局组件",
           "category": "angular-material",
@@ -4016,7 +4070,9 @@
           "npm": {
             "package": "@angular/material",
             "exportName": "MatTable",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "MatTableModule",
+            "moduleDestructuring": false
           },
           "group": "数据展示",
           "category": "angular-material",
@@ -4119,7 +4175,9 @@
           "npm": {
             "package": "@angular/material",
             "exportName": "MatTextColumn",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "MatTableModule",
+            "moduleDestructuring": false
           },
           "group": "数据展示",
           "category": "angular-material",
@@ -4255,7 +4313,9 @@
           "npm": {
             "package": "@angular/material",
             "exportName": "MatHeaderRow",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "MatTableModule",
+            "moduleDestructuring": false
           },
           "group": "数据展示",
           "category": "angular-material",
@@ -4316,7 +4376,9 @@
           "npm": {
             "package": "@angular/material",
             "exportName": "MatRow",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "MatTableModule",
+            "moduleDestructuring": false
           },
           "group": "数据展示",
           "category": "angular-material",
@@ -4377,7 +4439,9 @@
           "npm": {
             "package": "@angular/material",
             "exportName": "MatFooterRow",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "MatTableModule",
+            "moduleDestructuring": false
           },
           "group": "数据展示",
           "category": "angular-material",
@@ -4438,7 +4502,9 @@
           "npm": {
             "package": "@angular/material",
             "exportName": "MatHeaderCell",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "MatTableModule",
+            "moduleDestructuring": false
           },
           "group": "数据展示",
           "category": "angular-material",
@@ -4508,7 +4574,9 @@
           "npm": {
             "package": "@angular/material",
             "exportName": "MatCell",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "MatTableModule",
+            "moduleDestructuring": false
           },
           "group": "数据展示",
           "category": "angular-material",
@@ -4578,7 +4646,9 @@
           "npm": {
             "package": "@angular/material",
             "exportName": "MatFooterCell",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "MatTableModule",
+            "moduleDestructuring": false
           },
           "group": "数据展示",
           "category": "angular-material",
@@ -4629,6 +4699,1162 @@
                 }
               }
             }
+          }
+        }
+      ],
+      "directives": [
+        {
+          "id": 1,
+          "version": "20.2.14",
+          "name": {
+            "zh_CN": "表单输入"
+          },
+          "directive": "matInput",
+          "description": "让原生 input 或 textarea 作为 MatFormField 的控件。props.matInput 为 true 时自动挂载。disabled、placeholder、type、required 仍写在宿主 props 上。",
+          "doc_url": "https://material.angular.dev/components/input/overview",
+          "keywords": "input,输入,表单",
+          "tags": "input,表单,指令",
+          "npm": {
+            "package": "@angular/material/input",
+            "exportName": "MatInput",
+            "destructuring": true,
+            "moduleExportName": "MatInputModule",
+            "moduleDestructuring": true
+          },
+          "group": "表单组件",
+          "category": "angular-material",
+          "hosts": [
+            "input",
+            "textarea"
+          ],
+          "angular": {
+            "kind": "attribute",
+            "selector": "input[matInput], textarea[matInput]",
+            "exportAs": "matInput",
+            "autoApply": true
+          },
+          "schema": {
+            "properties": [
+              {
+                "name": "0",
+                "label": {
+                  "zh_CN": "基础属性"
+                },
+                "content": [
+                  {
+                    "property": "matInput",
+                    "label": {
+                      "text": {
+                        "zh_CN": "表单控件"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "为 true 时把宿主挂成 MatFormField 控件"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "boolean",
+                    "widget": {
+                      "component": "CheckBoxConfigurator",
+                      "props": {}
+                    }
+                  }
+                ],
+                "description": {
+                  "zh_CN": ""
+                }
+              }
+            ],
+            "events": {}
+          }
+        },
+        {
+          "id": 2,
+          "version": "20.2.14",
+          "name": {
+            "zh_CN": "表单前缀"
+          },
+          "directive": "matPrefix",
+          "description": "MatFormField 前缀。props.matPrefix、matIconPrefix、matTextPrefix 任一为 true 时自动挂载。",
+          "doc_url": "https://material.angular.dev/components/form-field/overview",
+          "keywords": "prefix,前缀,表单",
+          "tags": "prefix,表单,指令",
+          "npm": {
+            "package": "@angular/material/form-field",
+            "exportName": "MatPrefix",
+            "destructuring": true,
+            "moduleExportName": "MatFormFieldModule",
+            "moduleDestructuring": true
+          },
+          "group": "表单组件",
+          "category": "angular-material",
+          "hosts": "*",
+          "angular": {
+            "kind": "attribute",
+            "selector": "[matPrefix], [matIconPrefix], [matTextPrefix]",
+            "autoApply": true
+          },
+          "schema": {
+            "properties": [
+              {
+                "name": "0",
+                "label": {
+                  "zh_CN": "基础属性"
+                },
+                "content": [
+                  {
+                    "property": "matPrefix",
+                    "label": {
+                      "text": {
+                        "zh_CN": "前缀"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "普通前缀"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "boolean",
+                    "widget": {
+                      "component": "CheckBoxConfigurator",
+                      "props": {}
+                    }
+                  },
+                  {
+                    "property": "matIconPrefix",
+                    "label": {
+                      "text": {
+                        "zh_CN": "图标前缀"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "图标前缀"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "boolean",
+                    "widget": {
+                      "component": "CheckBoxConfigurator",
+                      "props": {}
+                    }
+                  },
+                  {
+                    "property": "matTextPrefix",
+                    "label": {
+                      "text": {
+                        "zh_CN": "文本前缀"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "文本前缀，同时是指令输入"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "boolean",
+                    "widget": {
+                      "component": "CheckBoxConfigurator",
+                      "props": {}
+                    }
+                  }
+                ],
+                "description": {
+                  "zh_CN": ""
+                }
+              }
+            ],
+            "events": {}
+          }
+        },
+        {
+          "id": 3,
+          "version": "20.2.14",
+          "name": {
+            "zh_CN": "表单后缀"
+          },
+          "directive": "matSuffix",
+          "description": "MatFormField 后缀。props.matSuffix、matIconSuffix、matTextSuffix 任一为 true 时自动挂载。",
+          "doc_url": "https://material.angular.dev/components/form-field/overview",
+          "keywords": "suffix,后缀,表单",
+          "tags": "suffix,表单,指令",
+          "npm": {
+            "package": "@angular/material/form-field",
+            "exportName": "MatSuffix",
+            "destructuring": true,
+            "moduleExportName": "MatFormFieldModule",
+            "moduleDestructuring": true
+          },
+          "group": "表单组件",
+          "category": "angular-material",
+          "hosts": "*",
+          "angular": {
+            "kind": "attribute",
+            "selector": "[matSuffix], [matIconSuffix], [matTextSuffix]",
+            "autoApply": true
+          },
+          "schema": {
+            "properties": [
+              {
+                "name": "0",
+                "label": {
+                  "zh_CN": "基础属性"
+                },
+                "content": [
+                  {
+                    "property": "matSuffix",
+                    "label": {
+                      "text": {
+                        "zh_CN": "后缀"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "普通后缀"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "boolean",
+                    "widget": {
+                      "component": "CheckBoxConfigurator",
+                      "props": {}
+                    }
+                  },
+                  {
+                    "property": "matIconSuffix",
+                    "label": {
+                      "text": {
+                        "zh_CN": "图标后缀"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "图标后缀"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "boolean",
+                    "widget": {
+                      "component": "CheckBoxConfigurator",
+                      "props": {}
+                    }
+                  },
+                  {
+                    "property": "matTextSuffix",
+                    "label": {
+                      "text": {
+                        "zh_CN": "文本后缀"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "文本后缀，同时是指令输入"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "boolean",
+                    "widget": {
+                      "component": "CheckBoxConfigurator",
+                      "props": {}
+                    }
+                  }
+                ],
+                "description": {
+                  "zh_CN": ""
+                }
+              }
+            ],
+            "events": {}
+          }
+        },
+        {
+          "id": 4,
+          "version": "20.2.14",
+          "name": {
+            "zh_CN": "文字提示"
+          },
+          "directive": "matTooltip",
+          "description": "在宿主上显示悬浮提示。文案写在 props.matTooltip，有值且不为 false 时自动挂载。",
+          "doc_url": "https://material.angular.dev/components/tooltip/overview",
+          "keywords": "tooltip,提示",
+          "tags": "tooltip,提示,指令",
+          "npm": {
+            "package": "@angular/material/tooltip",
+            "exportName": "MatTooltip",
+            "destructuring": true,
+            "moduleExportName": "MatTooltipModule",
+            "moduleDestructuring": true
+          },
+          "group": "反馈组件",
+          "category": "angular-material",
+          "hosts": "*",
+          "angular": {
+            "kind": "attribute",
+            "selector": "[matTooltip]",
+            "exportAs": "matTooltip",
+            "autoApply": true
+          },
+          "schema": {
+            "properties": [
+              {
+                "name": "0",
+                "label": {
+                  "zh_CN": "基础属性"
+                },
+                "content": [
+                  {
+                    "property": "matTooltip",
+                    "label": {
+                      "text": {
+                        "zh_CN": "提示文案"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "非空且不为 false 时挂载"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "string",
+                    "widget": {
+                      "component": "InputConfigurator",
+                      "props": {}
+                    }
+                  },
+                  {
+                    "property": "matTooltipPosition",
+                    "label": {
+                      "text": {
+                        "zh_CN": "位置"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "相对宿主的位置"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "string",
+                    "widget": {
+                      "component": "SelectConfigurator",
+                      "props": {
+                        "options": [
+                          {
+                            "label": "left",
+                            "value": "left"
+                          },
+                          {
+                            "label": "right",
+                            "value": "right"
+                          },
+                          {
+                            "label": "above",
+                            "value": "above"
+                          },
+                          {
+                            "label": "below",
+                            "value": "below"
+                          },
+                          {
+                            "label": "before",
+                            "value": "before"
+                          },
+                          {
+                            "label": "after",
+                            "value": "after"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "property": "matTooltipDisabled",
+                    "label": {
+                      "text": {
+                        "zh_CN": "禁用"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "是否禁用提示"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "boolean",
+                    "widget": {
+                      "component": "CheckBoxConfigurator",
+                      "props": {}
+                    }
+                  },
+                  {
+                    "property": "matTooltipShowDelay",
+                    "label": {
+                      "text": {
+                        "zh_CN": "显示延迟"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "显示前延迟，单位毫秒"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "number",
+                    "widget": {
+                      "component": "NumberConfigurator",
+                      "props": {}
+                    }
+                  },
+                  {
+                    "property": "matTooltipHideDelay",
+                    "label": {
+                      "text": {
+                        "zh_CN": "隐藏延迟"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "隐藏前延迟，单位毫秒"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "number",
+                    "widget": {
+                      "component": "NumberConfigurator",
+                      "props": {}
+                    }
+                  },
+                  {
+                    "property": "matTooltipPositionAtOrigin",
+                    "label": {
+                      "text": {
+                        "zh_CN": "跟随指针"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "相对点击或触摸起点定位"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "boolean",
+                    "widget": {
+                      "component": "CheckBoxConfigurator",
+                      "props": {}
+                    }
+                  },
+                  {
+                    "property": "matTooltipTouchGestures",
+                    "label": {
+                      "text": {
+                        "zh_CN": "触摸手势"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "触摸设备上的显示方式"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "string",
+                    "widget": {
+                      "component": "SelectConfigurator",
+                      "props": {
+                        "options": [
+                          {
+                            "label": "auto",
+                            "value": "auto"
+                          },
+                          {
+                            "label": "on",
+                            "value": "on"
+                          },
+                          {
+                            "label": "off",
+                            "value": "off"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "property": "matTooltipClass",
+                    "label": {
+                      "text": {
+                        "zh_CN": "样式类"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "传给提示面板的类名，语法同 ngClass"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "string",
+                    "widget": {
+                      "component": "InputConfigurator",
+                      "props": {}
+                    }
+                  }
+                ],
+                "description": {
+                  "zh_CN": ""
+                }
+              }
+            ],
+            "events": {}
+          }
+        },
+        {
+          "id": 5,
+          "version": "20.2.14",
+          "name": {
+            "zh_CN": "徽标"
+          },
+          "directive": "matBadge",
+          "description": "在宿主上显示徽标。内容写在 props.matBadge，有值且不为 false 时自动挂载。",
+          "doc_url": "https://material.angular.dev/components/badge/overview",
+          "keywords": "badge,徽标",
+          "tags": "badge,徽标,指令",
+          "npm": {
+            "package": "@angular/material/badge",
+            "exportName": "MatBadge",
+            "destructuring": true,
+            "moduleExportName": "MatBadgeModule",
+            "moduleDestructuring": true
+          },
+          "group": "反馈组件",
+          "category": "angular-material",
+          "hosts": "*",
+          "angular": {
+            "kind": "attribute",
+            "selector": "[matBadge]",
+            "autoApply": true
+          },
+          "schema": {
+            "properties": [
+              {
+                "name": "0",
+                "label": {
+                  "zh_CN": "基础属性"
+                },
+                "content": [
+                  {
+                    "property": "matBadge",
+                    "label": {
+                      "text": {
+                        "zh_CN": "徽标内容"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "非空且不为 false 时挂载"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "string",
+                    "widget": {
+                      "component": "InputConfigurator",
+                      "props": {}
+                    }
+                  },
+                  {
+                    "property": "matBadgeColor",
+                    "label": {
+                      "text": {
+                        "zh_CN": "颜色"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "M2 主题色。M3 主题下该属性无效果"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "string",
+                    "widget": {
+                      "component": "SelectConfigurator",
+                      "props": {
+                        "options": [
+                          {
+                            "label": "primary",
+                            "value": "primary"
+                          },
+                          {
+                            "label": "accent",
+                            "value": "accent"
+                          },
+                          {
+                            "label": "warn",
+                            "value": "warn"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "property": "matBadgeSize",
+                    "label": {
+                      "text": {
+                        "zh_CN": "尺寸"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "徽标尺寸"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "string",
+                    "widget": {
+                      "component": "SelectConfigurator",
+                      "props": {
+                        "options": [
+                          {
+                            "label": "small",
+                            "value": "small"
+                          },
+                          {
+                            "label": "medium",
+                            "value": "medium"
+                          },
+                          {
+                            "label": "large",
+                            "value": "large"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "property": "matBadgePosition",
+                    "label": {
+                      "text": {
+                        "zh_CN": "位置"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "相对宿主的位置"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "string",
+                    "widget": {
+                      "component": "SelectConfigurator",
+                      "props": {
+                        "options": [
+                          {
+                            "label": "above after",
+                            "value": "above after"
+                          },
+                          {
+                            "label": "above before",
+                            "value": "above before"
+                          },
+                          {
+                            "label": "below before",
+                            "value": "below before"
+                          },
+                          {
+                            "label": "below after",
+                            "value": "below after"
+                          },
+                          {
+                            "label": "before",
+                            "value": "before"
+                          },
+                          {
+                            "label": "after",
+                            "value": "after"
+                          },
+                          {
+                            "label": "above",
+                            "value": "above"
+                          },
+                          {
+                            "label": "below",
+                            "value": "below"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "property": "matBadgeOverlap",
+                    "label": {
+                      "text": {
+                        "zh_CN": "重叠"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "是否与宿主重叠"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "boolean",
+                    "widget": {
+                      "component": "CheckBoxConfigurator",
+                      "props": {}
+                    }
+                  },
+                  {
+                    "property": "matBadgeHidden",
+                    "label": {
+                      "text": {
+                        "zh_CN": "隐藏"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "是否隐藏徽标"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "boolean",
+                    "widget": {
+                      "component": "CheckBoxConfigurator",
+                      "props": {}
+                    }
+                  },
+                  {
+                    "property": "matBadgeDisabled",
+                    "label": {
+                      "text": {
+                        "zh_CN": "禁用"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "是否禁用徽标"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "boolean",
+                    "widget": {
+                      "component": "CheckBoxConfigurator",
+                      "props": {}
+                    }
+                  },
+                  {
+                    "property": "matBadgeDescription",
+                    "label": {
+                      "text": {
+                        "zh_CN": "描述"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "提供给屏幕阅读器的描述"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "string",
+                    "widget": {
+                      "component": "InputConfigurator",
+                      "props": {}
+                    }
+                  }
+                ],
+                "description": {
+                  "zh_CN": ""
+                }
+              }
+            ],
+            "events": {}
+          }
+        },
+        {
+          "id": 6,
+          "version": "20.2.14",
+          "name": {
+            "zh_CN": "列定义"
+          },
+          "directive": "matColumnDef",
+          "description": "表格列定义。写在 ng-container 或 NgTemplate 上，并在节点 directives 中显式声明 directiveName。",
+          "doc_url": "https://material.angular.dev/components/table/overview",
+          "keywords": "column,列,表格",
+          "tags": "table,列,指令",
+          "npm": {
+            "package": "@angular/material/table",
+            "exportName": "MatColumnDef",
+            "destructuring": true,
+            "moduleExportName": "MatTableModule",
+            "moduleDestructuring": true
+          },
+          "group": "数据展示",
+          "category": "angular-material",
+          "hosts": [
+            "ng-container",
+            "NgTemplate"
+          ],
+          "angular": {
+            "kind": "structural",
+            "selector": "[matColumnDef]"
+          },
+          "schema": {
+            "properties": [
+              {
+                "name": "0",
+                "label": {
+                  "zh_CN": "基础属性"
+                },
+                "content": [
+                  {
+                    "property": "matColumnDef",
+                    "label": {
+                      "text": {
+                        "zh_CN": "列名"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "列的唯一名称"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "string",
+                    "widget": {
+                      "component": "InputConfigurator",
+                      "props": {}
+                    }
+                  },
+                  {
+                    "property": "sticky",
+                    "label": {
+                      "text": {
+                        "zh_CN": "左侧固定"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "列是否固定在左侧"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "boolean",
+                    "widget": {
+                      "component": "CheckBoxConfigurator",
+                      "props": {}
+                    }
+                  },
+                  {
+                    "property": "stickyEnd",
+                    "label": {
+                      "text": {
+                        "zh_CN": "右侧固定"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "列是否固定在右侧"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "boolean",
+                    "widget": {
+                      "component": "CheckBoxConfigurator",
+                      "props": {}
+                    }
+                  }
+                ],
+                "description": {
+                  "zh_CN": ""
+                }
+              }
+            ],
+            "events": {}
+          }
+        },
+        {
+          "id": 7,
+          "version": "20.2.14",
+          "name": {
+            "zh_CN": "表头单元格模板"
+          },
+          "directive": "matHeaderCellDef",
+          "description": "标记列的表头单元格模板。没有输入，挂在 NgTemplate 上，并显式声明 directiveName。",
+          "doc_url": "https://material.angular.dev/components/table/overview",
+          "keywords": "header,表头,表格",
+          "tags": "table,表头,指令",
+          "npm": {
+            "package": "@angular/material/table",
+            "exportName": "MatHeaderCellDef",
+            "destructuring": true,
+            "moduleExportName": "MatTableModule",
+            "moduleDestructuring": true
+          },
+          "group": "数据展示",
+          "category": "angular-material",
+          "hosts": [
+            "NgTemplate"
+          ],
+          "angular": {
+            "kind": "structural",
+            "selector": "[matHeaderCellDef]"
+          },
+          "schema": {
+            "properties": [],
+            "events": {}
+          }
+        },
+        {
+          "id": 8,
+          "version": "20.2.14",
+          "name": {
+            "zh_CN": "数据单元格模板"
+          },
+          "directive": "matCellDef",
+          "description": "标记列的数据单元格模板。没有输入，挂在 NgTemplate 上，并显式声明 directiveName。行上下文写在宿主 props.let。",
+          "doc_url": "https://material.angular.dev/components/table/overview",
+          "keywords": "cell,单元格,表格",
+          "tags": "table,单元格,指令",
+          "npm": {
+            "package": "@angular/material/table",
+            "exportName": "MatCellDef",
+            "destructuring": true,
+            "moduleExportName": "MatTableModule",
+            "moduleDestructuring": true
+          },
+          "group": "数据展示",
+          "category": "angular-material",
+          "hosts": [
+            "NgTemplate"
+          ],
+          "angular": {
+            "kind": "structural",
+            "selector": "[matCellDef]"
+          },
+          "schema": {
+            "properties": [],
+            "events": {}
+          }
+        },
+        {
+          "id": 9,
+          "version": "20.2.14",
+          "name": {
+            "zh_CN": "表头行定义"
+          },
+          "directive": "matHeaderRowDef",
+          "description": "表头行要渲染的列。挂在 NgTemplate 上，并显式声明 directiveName。",
+          "doc_url": "https://material.angular.dev/components/table/overview",
+          "keywords": "header-row,表头行,表格",
+          "tags": "table,表头行,指令",
+          "npm": {
+            "package": "@angular/material/table",
+            "exportName": "MatHeaderRowDef",
+            "destructuring": true,
+            "moduleExportName": "MatTableModule",
+            "moduleDestructuring": true
+          },
+          "group": "数据展示",
+          "category": "angular-material",
+          "hosts": [
+            "NgTemplate"
+          ],
+          "angular": {
+            "kind": "structural",
+            "selector": "[matHeaderRowDef]"
+          },
+          "schema": {
+            "properties": [
+              {
+                "name": "0",
+                "label": {
+                  "zh_CN": "基础属性"
+                },
+                "content": [
+                  {
+                    "property": "matHeaderRowDef",
+                    "label": {
+                      "text": {
+                        "zh_CN": "列名列表"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "表头行要显示的列名"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "array",
+                    "widget": {
+                      "component": "ArrayConfigurator",
+                      "props": {}
+                    }
+                  },
+                  {
+                    "property": "matHeaderRowDefSticky",
+                    "label": {
+                      "text": {
+                        "zh_CN": "固定表头"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "表头行是否固定"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "boolean",
+                    "widget": {
+                      "component": "CheckBoxConfigurator",
+                      "props": {}
+                    }
+                  }
+                ],
+                "description": {
+                  "zh_CN": ""
+                }
+              }
+            ],
+            "events": {}
+          }
+        },
+        {
+          "id": 10,
+          "version": "20.2.14",
+          "name": {
+            "zh_CN": "数据行定义"
+          },
+          "directive": "matRowDef",
+          "description": "数据行要渲染的列。挂在 NgTemplate 上，并显式声明 directiveName。",
+          "doc_url": "https://material.angular.dev/components/table/overview",
+          "keywords": "row,数据行,表格",
+          "tags": "table,数据行,指令",
+          "npm": {
+            "package": "@angular/material/table",
+            "exportName": "MatRowDef",
+            "destructuring": true,
+            "moduleExportName": "MatTableModule",
+            "moduleDestructuring": true
+          },
+          "group": "数据展示",
+          "category": "angular-material",
+          "hosts": [
+            "NgTemplate"
+          ],
+          "angular": {
+            "kind": "structural",
+            "selector": "[matRowDef]"
+          },
+          "schema": {
+            "properties": [
+              {
+                "name": "0",
+                "label": {
+                  "zh_CN": "基础属性"
+                },
+                "content": [
+                  {
+                    "property": "matRowDefColumns",
+                    "label": {
+                      "text": {
+                        "zh_CN": "列名列表"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "数据行要显示的列名"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "array",
+                    "widget": {
+                      "component": "ArrayConfigurator",
+                      "props": {}
+                    }
+                  },
+                  {
+                    "property": "matRowDefWhen",
+                    "label": {
+                      "text": {
+                        "zh_CN": "行匹配函数"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "JSFunction，签名 (index, row) => boolean，决定何时使用这一行模板"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "string",
+                    "widget": {
+                      "component": "InputConfigurator",
+                      "props": {}
+                    }
+                  }
+                ],
+                "description": {
+                  "zh_CN": ""
+                }
+              }
+            ],
+            "events": {}
           }
         }
       ],
