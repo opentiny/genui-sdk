@@ -1,0 +1,624 @@
+{
+  "data": {
+    "framework": "Angular",
+    "materials": {
+      "directives": [
+        {
+          "id": 1,
+          "name": { "zh_CN": "双向绑定" },
+          "directive": "ngModel",
+          "description": "表单双向绑定。绑定值写在宿主 props.ngModel。由渲染器内置 pattern 自动挂载；同一节点上的值访问器也由该 pattern 按标签和 type 选择。",
+          "doc_url": "https://angular.dev/api/forms/NgModel",
+          "keywords": "ngModel,双向绑定,表单",
+          "tags": "ngModel,表单,指令",
+          "npm": { "package": "@angular/forms", "exportName": "NgModel", "destructuring": true, "moduleExportName": "FormsModule", "moduleDestructuring": true },
+          "group": "表单",
+          "category": "angular",
+          "hosts": "*",
+          "builtin": true,
+          "angular": {
+            "kind": "attribute",
+            "selector": "[ngModel]:not([formControlName]):not([formControl])",
+            "autoApply": true
+          },
+          "schema": {
+            "properties": [
+              {
+                "name": "0",
+                "label": { "zh_CN": "基础属性" },
+                "content": [
+                  {
+                    "property": "ngModel",
+                    "label": { "text": { "zh_CN": "模型值" } },
+                    "description": { "zh_CN": "双向绑定的值，可为布尔、字符串、数字或 JSExpression" },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "any",
+                    "widget": { "component": "InputConfigurator", "props": {} }
+                  },
+                  {
+                    "property": "name",
+                    "label": { "text": { "zh_CN": "控件名" } },
+                    "description": { "zh_CN": "注册到父级 NgForm 时使用的名称" },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "string",
+                    "widget": { "component": "InputConfigurator", "props": {} }
+                  }
+                ],
+                "description": { "zh_CN": "" }
+              }
+            ],
+            "events": {
+              "onNgModelChange": {
+                "label": { "zh_CN": "值改变事件" },
+                "description": { "zh_CN": "值改变时触发" },
+                "type": "event",
+                "functionInfo": {
+                  "params": [
+                    {
+                      "name": "value",
+                      "type": "any",
+                      "defaultValue": "",
+                      "description": { "zh_CN": "当前的值" }
+                    }
+                  ],
+                  "returns": {}
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 2,
+          "name": { "zh_CN": "表单分组" },
+          "directive": "ngModelGroup",
+          "description": "把一组 ngModel 控件收成一个子组。组名写在 props.ngModelGroup。",
+          "doc_url": "https://angular.dev/api/forms/NgModelGroup",
+          "keywords": "ngModelGroup,表单,分组",
+          "tags": "ngModelGroup,表单,指令",
+          "npm": { "package": "@angular/forms", "exportName": "NgModelGroup", "destructuring": true, "moduleExportName": "FormsModule", "moduleDestructuring": true },
+          "group": "表单",
+          "category": "angular",
+          "hosts": "*",
+          "builtin": true,
+          "angular": {
+            "kind": "attribute",
+            "selector": "[ngModelGroup]",
+            "autoApply": true
+          },
+          "schema": {
+            "properties": [
+              {
+                "name": "0",
+                "label": { "zh_CN": "基础属性" },
+                "content": [
+                  {
+                    "property": "ngModelGroup",
+                    "label": { "text": { "zh_CN": "组名" } },
+                    "description": { "zh_CN": "子组名称" },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "string",
+                    "widget": { "component": "InputConfigurator", "props": {} }
+                  }
+                ],
+                "description": { "zh_CN": "" }
+              }
+            ],
+            "events": {}
+          }
+        },
+        {
+          "id": 3,
+          "name": { "zh_CN": "模板驱动表单" },
+          "directive": "ngForm",
+          "description": "挂在 form 上的模板驱动表单。没有 formGroup 时由渲染器自动挂载。",
+          "doc_url": "https://angular.dev/api/forms/NgForm",
+          "keywords": "ngForm,表单",
+          "tags": "ngForm,表单,指令",
+          "npm": { "package": "@angular/forms", "exportName": "NgForm", "destructuring": true, "moduleExportName": "FormsModule", "moduleDestructuring": true },
+          "group": "表单",
+          "category": "angular",
+          "hosts": ["form"],
+          "builtin": true,
+          "angular": {
+            "kind": "attribute",
+            "selector": "form:not([ngNoForm]):not([formGroup]):not([ngNativeValidate])",
+            "exportAs": "ngForm",
+            "autoApply": true
+          },
+          "schema": {
+            "properties": [],
+            "events": {
+              "onNgSubmit": {
+                "label": { "zh_CN": "提交事件" },
+                "description": { "zh_CN": "表单提交时触发" },
+                "type": "event",
+                "functionInfo": { "params": [], "returns": {} }
+              }
+            }
+          }
+        },
+        {
+          "id": 4,
+          "name": { "zh_CN": "响应式表单组" },
+          "directive": "formGroup",
+          "description": "把 FormGroup 实例绑到宿主。实例写在 props.formGroup。",
+          "doc_url": "https://angular.dev/api/forms/FormGroupDirective",
+          "keywords": "formGroup,响应式表单",
+          "tags": "formGroup,表单,指令",
+          "npm": { "package": "@angular/forms", "exportName": "FormGroupDirective", "destructuring": true, "moduleExportName": "ReactiveFormsModule", "moduleDestructuring": true },
+          "group": "表单",
+          "category": "angular",
+          "hosts": "*",
+          "builtin": true,
+          "angular": {
+            "kind": "attribute",
+            "selector": "[formGroup]",
+            "exportAs": "ngForm",
+            "autoApply": true
+          },
+          "schema": {
+            "properties": [
+              {
+                "name": "0",
+                "label": { "zh_CN": "基础属性" },
+                "content": [
+                  {
+                    "property": "formGroup",
+                    "label": { "text": { "zh_CN": "表单组" } },
+                    "description": { "zh_CN": "FormGroup 实例，通常是 JSExpression" },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "object",
+                    "widget": { "component": "ObjectConfigurator", "props": {} }
+                  }
+                ],
+                "description": { "zh_CN": "" }
+              }
+            ],
+            "events": {
+              "onNgSubmit": {
+                "label": { "zh_CN": "提交事件" },
+                "description": { "zh_CN": "表单提交时触发" },
+                "type": "event",
+                "functionInfo": { "params": [], "returns": {} }
+              }
+            }
+          }
+        },
+        {
+          "id": 5,
+          "name": { "zh_CN": "响应式表单控件" },
+          "directive": "formControl",
+          "description": "把 FormControl 实例绑到宿主。实例写在 props.formControl。",
+          "doc_url": "https://angular.dev/api/forms/FormControlDirective",
+          "keywords": "formControl,响应式表单",
+          "tags": "formControl,表单,指令",
+          "npm": { "package": "@angular/forms", "exportName": "FormControlDirective", "destructuring": true, "moduleExportName": "ReactiveFormsModule", "moduleDestructuring": true },
+          "group": "表单",
+          "category": "angular",
+          "hosts": "*",
+          "builtin": true,
+          "angular": {
+            "kind": "attribute",
+            "selector": "[formControl]",
+            "autoApply": true
+          },
+          "schema": {
+            "properties": [
+              {
+                "name": "0",
+                "label": { "zh_CN": "基础属性" },
+                "content": [
+                  {
+                    "property": "formControl",
+                    "label": { "text": { "zh_CN": "表单控件" } },
+                    "description": { "zh_CN": "FormControl 实例，通常是 JSExpression" },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "object",
+                    "widget": { "component": "ObjectConfigurator", "props": {} }
+                  }
+                ],
+                "description": { "zh_CN": "" }
+              }
+            ],
+            "events": {}
+          }
+        },
+        {
+          "id": 6,
+          "name": { "zh_CN": "表单控件名" },
+          "directive": "formControlName",
+          "description": "在父级 formGroup 里按名称绑定控件。名称写在 props.formControlName。",
+          "doc_url": "https://angular.dev/api/forms/FormControlName",
+          "keywords": "formControlName,响应式表单",
+          "tags": "formControlName,表单,指令",
+          "npm": { "package": "@angular/forms", "exportName": "FormControlName", "destructuring": true, "moduleExportName": "ReactiveFormsModule", "moduleDestructuring": true },
+          "group": "表单",
+          "category": "angular",
+          "hosts": "*",
+          "builtin": true,
+          "angular": {
+            "kind": "attribute",
+            "selector": "[formControlName]",
+            "autoApply": true
+          },
+          "schema": {
+            "properties": [
+              {
+                "name": "0",
+                "label": { "zh_CN": "基础属性" },
+                "content": [
+                  {
+                    "property": "formControlName",
+                    "label": { "text": { "zh_CN": "控件名" } },
+                    "description": { "zh_CN": "父级 FormGroup 中的控件名" },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "string",
+                    "widget": { "component": "InputConfigurator", "props": {} }
+                  }
+                ],
+                "description": { "zh_CN": "" }
+              }
+            ],
+            "events": {}
+          }
+        },
+        {
+          "id": 7,
+          "name": { "zh_CN": "嵌套表单组名" },
+          "directive": "formGroupName",
+          "description": "在父级 formGroup 里按名称绑定嵌套组。名称写在 props.formGroupName。",
+          "doc_url": "https://angular.dev/api/forms/FormGroupName",
+          "keywords": "formGroupName,响应式表单",
+          "tags": "formGroupName,表单,指令",
+          "npm": { "package": "@angular/forms", "exportName": "FormGroupName", "destructuring": true, "moduleExportName": "ReactiveFormsModule", "moduleDestructuring": true },
+          "group": "表单",
+          "category": "angular",
+          "hosts": "*",
+          "builtin": true,
+          "angular": {
+            "kind": "attribute",
+            "selector": "[formGroupName]",
+            "autoApply": true
+          },
+          "schema": {
+            "properties": [
+              {
+                "name": "0",
+                "label": { "zh_CN": "基础属性" },
+                "content": [
+                  {
+                    "property": "formGroupName",
+                    "label": { "text": { "zh_CN": "组名" } },
+                    "description": { "zh_CN": "父级 FormGroup 中的嵌套组名" },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "string",
+                    "widget": { "component": "InputConfigurator", "props": {} }
+                  }
+                ],
+                "description": { "zh_CN": "" }
+              }
+            ],
+            "events": {}
+          }
+        },
+        {
+          "id": 8,
+          "name": { "zh_CN": "表单数组名" },
+          "directive": "formArrayName",
+          "description": "在父级 formGroup 里按名称绑定 FormArray。名称写在 props.formArrayName。",
+          "doc_url": "https://angular.dev/api/forms/FormArrayName",
+          "keywords": "formArrayName,响应式表单",
+          "tags": "formArrayName,表单,指令",
+          "npm": { "package": "@angular/forms", "exportName": "FormArrayName", "destructuring": true, "moduleExportName": "ReactiveFormsModule", "moduleDestructuring": true },
+          "group": "表单",
+          "category": "angular",
+          "hosts": "*",
+          "builtin": true,
+          "angular": {
+            "kind": "attribute",
+            "selector": "[formArrayName]",
+            "autoApply": true
+          },
+          "schema": {
+            "properties": [
+              {
+                "name": "0",
+                "label": { "zh_CN": "基础属性" },
+                "content": [
+                  {
+                    "property": "formArrayName",
+                    "label": { "text": { "zh_CN": "数组名" } },
+                    "description": { "zh_CN": "父级 FormGroup 中的 FormArray 名" },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "string",
+                    "widget": { "component": "InputConfigurator", "props": {} }
+                  }
+                ],
+                "description": { "zh_CN": "" }
+              }
+            ],
+            "events": {}
+          }
+        },
+        {
+          "id": 9,
+          "name": { "zh_CN": "必填校验" },
+          "directive": "required",
+          "description": "表单控件的必填校验。props.required 有值且宿主已有表单绑定时自动挂载。",
+          "doc_url": "https://angular.dev/api/forms/RequiredValidator",
+          "keywords": "required,校验,表单",
+          "tags": "required,表单,指令",
+          "npm": { "package": "@angular/forms", "exportName": "RequiredValidator", "destructuring": true, "moduleExportName": "FormsModule", "moduleDestructuring": true },
+          "group": "表单",
+          "category": "angular",
+          "hosts": "*",
+          "builtin": true,
+          "angular": {
+            "kind": "attribute",
+            "selector": ":not([type=checkbox])[required][formControlName],:not([type=checkbox])[required][formControl],:not([type=checkbox])[required][ngModel]",
+            "autoApply": true
+          },
+          "schema": {
+            "properties": [
+              {
+                "name": "0",
+                "label": { "zh_CN": "基础属性" },
+                "content": [
+                  {
+                    "property": "required",
+                    "label": { "text": { "zh_CN": "必填" } },
+                    "description": { "zh_CN": "是否必填" },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "boolean",
+                    "widget": { "component": "CheckBoxConfigurator", "props": {} }
+                  }
+                ],
+                "description": { "zh_CN": "" }
+              }
+            ],
+            "events": {}
+          }
+        },
+        {
+          "id": 10,
+          "name": { "zh_CN": "邮箱校验" },
+          "directive": "email",
+          "description": "表单控件的邮箱格式校验。props.email 有值且宿主已有表单绑定时自动挂载。",
+          "doc_url": "https://angular.dev/api/forms/EmailValidator",
+          "keywords": "email,校验,表单",
+          "tags": "email,表单,指令",
+          "npm": { "package": "@angular/forms", "exportName": "EmailValidator", "destructuring": true, "moduleExportName": "FormsModule", "moduleDestructuring": true },
+          "group": "表单",
+          "category": "angular",
+          "hosts": "*",
+          "builtin": true,
+          "angular": {
+            "kind": "attribute",
+            "selector": "[email][formControlName],[email][formControl],[email][ngModel]",
+            "autoApply": true
+          },
+          "schema": {
+            "properties": [
+              {
+                "name": "0",
+                "label": { "zh_CN": "基础属性" },
+                "content": [
+                  {
+                    "property": "email",
+                    "label": { "text": { "zh_CN": "邮箱校验" } },
+                    "description": { "zh_CN": "是否校验邮箱格式" },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "boolean",
+                    "widget": { "component": "CheckBoxConfigurator", "props": {} }
+                  }
+                ],
+                "description": { "zh_CN": "" }
+              }
+            ],
+            "events": {}
+          }
+        },
+        {
+          "id": 11,
+          "name": { "zh_CN": "模板出口" },
+          "directive": "ngTemplateOutlet",
+          "description": "把 TemplateRef 渲染到当前宿主。模板写在 props.ngTemplateOutlet，上下文写在 props.ngTemplateOutletContext。需要在节点 directives 中显式声明。",
+          "doc_url": "https://angular.dev/api/common/NgTemplateOutlet",
+          "keywords": "ngTemplateOutlet,模板",
+          "tags": "ngTemplateOutlet,模板,指令",
+          "npm": { "package": "@angular/common", "exportName": "NgTemplateOutlet", "destructuring": true, "moduleExportName": "CommonModule", "moduleDestructuring": true },
+          "group": "模板",
+          "category": "angular",
+          "hosts": ["ng-container", "NgTemplate"],
+          "builtin": true,
+          "angular": {
+            "kind": "attribute",
+            "selector": "[ngTemplateOutlet]"
+          },
+          "schema": {
+            "properties": [
+              {
+                "name": "0",
+                "label": { "zh_CN": "基础属性" },
+                "content": [
+                  {
+                    "property": "ngTemplateOutlet",
+                    "label": { "text": { "zh_CN": "模板" } },
+                    "description": { "zh_CN": "要渲染的 TemplateRef" },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "object",
+                    "widget": { "component": "ObjectConfigurator", "props": {} }
+                  },
+                  {
+                    "property": "ngTemplateOutletContext",
+                    "label": { "text": { "zh_CN": "模板上下文" } },
+                    "description": { "zh_CN": "传给模板的上下文对象" },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "object",
+                    "widget": { "component": "ObjectConfigurator", "props": {} }
+                  }
+                ],
+                "description": { "zh_CN": "" }
+              }
+            ],
+            "events": {}
+          }
+        },
+        {
+          "id": 12,
+          "name": { "zh_CN": "分支切换" },
+          "directive": "ngSwitch",
+          "description": "按 props.ngSwitch 的值选择子节点上的 ngSwitchCase。需要在节点 directives 中显式声明。",
+          "doc_url": "https://angular.dev/api/common/NgSwitch",
+          "keywords": "ngSwitch,分支",
+          "tags": "ngSwitch,模板,指令",
+          "npm": { "package": "@angular/common", "exportName": "NgSwitch", "destructuring": true, "moduleExportName": "CommonModule", "moduleDestructuring": true },
+          "group": "模板",
+          "category": "angular",
+          "hosts": "*",
+          "builtin": true,
+          "angular": {
+            "kind": "attribute",
+            "selector": "[ngSwitch]"
+          },
+          "schema": {
+            "properties": [
+              {
+                "name": "0",
+                "label": { "zh_CN": "基础属性" },
+                "content": [
+                  {
+                    "property": "ngSwitch",
+                    "label": { "text": { "zh_CN": "匹配值" } },
+                    "description": { "zh_CN": "用来匹配 ngSwitchCase 的值" },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "any",
+                    "widget": { "component": "InputConfigurator", "props": {} }
+                  }
+                ],
+                "description": { "zh_CN": "" }
+              }
+            ],
+            "events": {}
+          }
+        },
+        {
+          "id": 13,
+          "name": { "zh_CN": "分支条件" },
+          "directive": "ngSwitchCase",
+          "description": "ngSwitch 的一个分支。匹配值写在 props.ngSwitchCase。挂在 NgTemplate 上，并显式声明 directiveName。",
+          "doc_url": "https://angular.dev/api/common/NgSwitchCase",
+          "keywords": "ngSwitchCase,分支",
+          "tags": "ngSwitchCase,模板,指令",
+          "npm": { "package": "@angular/common", "exportName": "NgSwitchCase", "destructuring": true, "moduleExportName": "CommonModule", "moduleDestructuring": true },
+          "group": "模板",
+          "category": "angular",
+          "hosts": ["NgTemplate"],
+          "builtin": true,
+          "angular": {
+            "kind": "structural",
+            "selector": "[ngSwitchCase]"
+          },
+          "schema": {
+            "properties": [
+              {
+                "name": "0",
+                "label": { "zh_CN": "基础属性" },
+                "content": [
+                  {
+                    "property": "ngSwitchCase",
+                    "label": { "text": { "zh_CN": "分支值" } },
+                    "description": { "zh_CN": "与 ngSwitch 相等时渲染该模板" },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "any",
+                    "widget": { "component": "InputConfigurator", "props": {} }
+                  }
+                ],
+                "description": { "zh_CN": "" }
+              }
+            ],
+            "events": {}
+          }
+        },
+        {
+          "id": 14,
+          "name": { "zh_CN": "默认分支" },
+          "directive": "ngSwitchDefault",
+          "description": "ngSwitch 没有命中任何 case 时渲染的模板。挂在 NgTemplate 上，并显式声明 directiveName。",
+          "doc_url": "https://angular.dev/api/common/NgSwitchDefault",
+          "keywords": "ngSwitchDefault,分支",
+          "tags": "ngSwitchDefault,模板,指令",
+          "npm": { "package": "@angular/common", "exportName": "NgSwitchDefault", "destructuring": true, "moduleExportName": "CommonModule", "moduleDestructuring": true },
+          "group": "模板",
+          "category": "angular",
+          "hosts": ["NgTemplate"],
+          "builtin": true,
+          "angular": {
+            "kind": "structural",
+            "selector": "[ngSwitchDefault]"
+          },
+          "schema": {
+            "properties": [],
+            "events": {}
+          }
+        }
+      ]
+    }
+  }
+}
