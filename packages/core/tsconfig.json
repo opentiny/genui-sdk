@@ -14,6 +14,12 @@
     "forceConsistentCasingInFileNames": true,
     "moduleResolution": "node",
     "resolveJsonModule": true,
+    "baseUrl": ".",
+    "paths": {
+      "@opentiny/tiny-schema-renderer-ng/builtin.json": [
+        "./node_modules/@opentiny/tiny-schema-renderer-ng/projects/renderer/src/builtin.json"
+      ]
+    },
     "typeRoots": [
       "./node_modules/@types"
     ]
@@ -21,6 +27,7 @@
   "include": [
     "./src",
     "./src/*.d.ts",
-    "./deprecated/extract-schema-json.ts"
+    "./deprecated/extract-schema-json.ts",
+    "./node_modules/@opentiny/tiny-schema-renderer-ng/projects/renderer/src/builtin.json"
   ]
 }
