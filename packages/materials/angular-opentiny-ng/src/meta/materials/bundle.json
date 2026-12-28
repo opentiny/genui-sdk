@@ -20,7 +20,9 @@
           "npm": {
             "package": "@opentiny/ng",
             "exportName": "TiButtonComponent",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "TiButtonModule",
+            "moduleDestructuring": false
           },
           "group": "基础组件",
           "category": "opentiny-ng",
@@ -289,7 +291,9 @@
           "npm": {
             "package": "@opentiny/ng",
             "exportName": "TiIconComponent",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "TiIconModule",
+            "moduleDestructuring": false
           },
           "group": "基础组件",
           "category": "opentiny-ng",
@@ -390,7 +394,9 @@
           "npm": {
             "package": "@opentiny/ng",
             "exportName": "TiTextComponent",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "TiTextModule",
+            "moduleDestructuring": false
           },
           "group": "表单组件",
           "category": "opentiny-ng",
@@ -683,7 +689,9 @@
           "npm": {
             "package": "@opentiny/ng",
             "exportName": "TiTableComponent",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "TiTableModule",
+            "moduleDestructuring": false
           },
           "relatedComponents": [
             "TiCellIconsComponent",
@@ -970,7 +978,9 @@
           "npm": {
             "package": "@opentiny/ng",
             "exportName": "TiModalComponent",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "TiModalModule",
+            "moduleDestructuring": false
           },
           "group": "反馈组件",
           "category": "opentiny-ng",
@@ -1207,7 +1217,9 @@
           "npm": {
             "package": "@opentiny/ng",
             "exportName": "TiSelectComponent",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "TiSelectModule",
+            "moduleDestructuring": false
           },
           "group": "表单组件",
           "category": "opentiny-ng",
@@ -1464,7 +1476,9 @@
           "npm": {
             "package": "@opentiny/ng",
             "exportName": "TiDateComponent",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "TiDateModule",
+            "moduleDestructuring": false
           },
           "group": "表单组件",
           "category": "opentiny-ng",
@@ -1677,7 +1691,9 @@
           "npm": {
             "package": "@opentiny/ng",
             "exportName": "TiPaginationComponent",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "TiPaginationModule",
+            "moduleDestructuring": false
           },
           "group": "数据展示",
           "category": "opentiny-ng",
@@ -1912,7 +1928,9 @@
           "npm": {
             "package": "@opentiny/ng",
             "exportName": "TiTabsComponent",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "TiTabModule",
+            "moduleDestructuring": false
           },
           "group": "导航组件",
           "category": "opentiny-ng",
@@ -2093,7 +2111,9 @@
           "npm": {
             "package": "@opentiny/ng",
             "exportName": "TiTabComponent",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "TiTabModule",
+            "moduleDestructuring": false
           },
           "group": "导航组件",
           "category": "opentiny-ng",
@@ -2306,7 +2326,9 @@
           "npm": {
             "package": "@opentiny/ng",
             "exportName": "TiCheckboxComponent",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "TiCheckboxModule",
+            "moduleDestructuring": false
           },
           "group": "表单组件",
           "category": "opentiny-ng",
@@ -2518,7 +2540,9 @@
           "npm": {
             "package": "@opentiny/ng",
             "exportName": "TiCheckboxGroupComponent",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "TiCheckboxModule",
+            "moduleDestructuring": false
           },
           "group": "表单组件",
           "category": "opentiny-ng",
@@ -2687,7 +2711,9 @@
           "npm": {
             "package": "@opentiny/ng",
             "exportName": "TiRadioComponent",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "TiRadioModule",
+            "moduleDestructuring": false
           },
           "group": "表单组件",
           "category": "opentiny-ng",
@@ -2904,7 +2930,9 @@
           "npm": {
             "package": "@opentiny/ng",
             "exportName": "TiRadioGroupComponent",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "TiRadioModule",
+            "moduleDestructuring": false
           },
           "group": "表单组件",
           "category": "opentiny-ng",
@@ -3072,7 +3100,9 @@
           "npm": {
             "package": "@opentiny/ng",
             "exportName": "TiSwitchComponent",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "TiSwitchModule",
+            "moduleDestructuring": false
           },
           "group": "表单组件",
           "category": "opentiny-ng",
@@ -3262,7 +3292,9 @@
           "npm": {
             "package": "@opentiny/ng",
             "exportName": "TiMessageService",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "TiMessageModule",
+            "moduleDestructuring": false
           },
           "group": "反馈组件",
           "category": "opentiny-ng",
@@ -3426,7 +3458,9 @@
           "npm": {
             "package": "@opentiny/ng",
             "exportName": "TiTipDirective",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "TiTipModule",
+            "moduleDestructuring": false
           },
           "group": "反馈组件",
           "category": "opentiny-ng",
@@ -3640,7 +3674,9 @@
           "npm": {
             "package": "@opentiny/ng",
             "exportName": "TiCardComponent",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "TiCardModule",
+            "moduleDestructuring": false
           },
           "group": "数据展示",
           "category": "opentiny-ng",
@@ -3825,7 +3861,9 @@
           "npm": {
             "package": "@opentiny/ng",
             "exportName": "TiUploadComponent",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "TiUploadModule",
+            "moduleDestructuring": false
           },
           "group": "表单组件",
           "category": "opentiny-ng",
@@ -4052,7 +4090,9 @@
           "npm": {
             "package": "@opentiny/ng",
             "exportName": "TiFormfieldComponent",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "TiFormfieldModule",
+            "moduleDestructuring": false
           },
           "group": "表单组件",
           "category": "opentiny-ng",
@@ -4221,7 +4261,9 @@
           "npm": {
             "package": "@opentiny/ng",
             "exportName": "TiItemComponent",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "TiFormfieldModule",
+            "moduleDestructuring": false
           },
           "group": "表单组件",
           "category": "opentiny-ng",
@@ -4376,7 +4418,9 @@
           "npm": {
             "package": "@opentiny/ng",
             "exportName": "TiCardHeaderComponent",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "TiCardModule",
+            "moduleDestructuring": false
           },
           "group": "数据展示",
           "category": "opentiny-ng",
@@ -4486,7 +4530,9 @@
           "npm": {
             "package": "@opentiny/ng",
             "exportName": "TiDateRangeComponent",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "TiDateRangeModule",
+            "moduleDestructuring": false
           },
           "group": "表单组件",
           "category": "opentiny-ng",
@@ -4677,7 +4723,9 @@
           "npm": {
             "package": "@opentiny/ng",
             "exportName": "TiSliderComponent",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "TiSliderModule",
+            "moduleDestructuring": false
           },
           "group": "表单组件",
           "category": "opentiny-ng",
@@ -4891,7 +4939,9 @@
           "npm": {
             "package": "@opentiny/ng",
             "exportName": "TiRateComponent",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "TiRateModule",
+            "moduleDestructuring": false
           },
           "group": "表单组件",
           "category": "opentiny-ng",
@@ -5060,7 +5110,9 @@
           "npm": {
             "package": "@opentiny/ng",
             "exportName": "TiTextareaComponent",
-            "destructuring": false
+            "destructuring": false,
+            "moduleExportName": "TiTextareaModule",
+            "moduleDestructuring": false
           },
           "group": "表单组件",
           "category": "opentiny-ng",
@@ -5319,6 +5371,202 @@
               }
             },
             "slots": {
+            }
+          }
+        }
+      ],
+      "directives": [
+        {
+          "id": 1,
+          "version": "3.8.0",
+          "name": {
+            "zh_CN": "工具提示"
+          },
+          "directive": "TiTip",
+          "description": "在宿主上显示提示。文案写在 props.tiTip，并在节点 directives 中显式声明 directiveName 为 TiTip。当前运行时不会按 props 自动挂载。",
+          "doc_url": "https://www.opentiny.design/tiny-ng/components/tip",
+          "keywords": "tip,提示",
+          "tags": "tip,提示,指令",
+          "npm": {
+            "package": "@opentiny/ng",
+            "exportName": "TiTipDirective",
+            "destructuring": true,
+            "moduleExportName": "TiTipModule",
+            "moduleDestructuring": true
+          },
+          "group": "反馈组件",
+          "category": "opentiny-ng",
+          "hosts": "*",
+          "angular": {
+            "kind": "attribute",
+            "selector": "[tiTip]",
+            "exportAs": "tiTip"
+          },
+          "schema": {
+            "properties": [
+              {
+                "name": "0",
+                "label": {
+                  "zh_CN": "基础属性"
+                },
+                "content": [
+                  {
+                    "property": "tiTip",
+                    "label": {
+                      "text": {
+                        "zh_CN": "提示内容"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "提示内容，支持字符串或模板"
+                    },
+                    "required": true,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "string",
+                    "widget": {
+                      "component": "I18nConfigurator",
+                      "props": {
+                      }
+                    }
+                  },
+                  {
+                    "property": "tiTipPosition",
+                    "label": {
+                      "text": {
+                        "zh_CN": "出现位置"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "提示框出现的位置"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "string",
+                    "widget": {
+                      "component": "SelectConfigurator",
+                      "props": {
+                        "options": [
+                          { "label": "top", "value": "top" },
+                          { "label": "top-left", "value": "top-left" },
+                          { "label": "top-right", "value": "top-right" },
+                          { "label": "bottom", "value": "bottom" },
+                          { "label": "bottom-left", "value": "bottom-left" },
+                          { "label": "bottom-right", "value": "bottom-right" },
+                          { "label": "left", "value": "left" },
+                          { "label": "left-top", "value": "left-top" },
+                          { "label": "left-bottom", "value": "left-bottom" },
+                          { "label": "right", "value": "right" },
+                          { "label": "right-top", "value": "right-top" },
+                          { "label": "right-bottom", "value": "right-bottom" }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "property": "tiTipTrigger",
+                    "label": {
+                      "text": {
+                        "zh_CN": "触发方式"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "mouse 为移入显示，manual 为调用 show / hide"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "string",
+                    "widget": {
+                      "component": "SelectConfigurator",
+                      "props": {
+                        "options": [
+                          { "label": "mouse", "value": "mouse" },
+                          { "label": "manual", "value": "manual" }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "property": "tiTipMaxWidth",
+                    "label": {
+                      "text": {
+                        "zh_CN": "最大宽度"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "提示框最大宽度"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "string",
+                    "widget": {
+                      "component": "InputConfigurator",
+                      "props": {
+                      }
+                    }
+                  },
+                  {
+                    "property": "tiTipHasArrow",
+                    "label": {
+                      "text": {
+                        "zh_CN": "显示箭头"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "是否显示箭头"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "boolean",
+                    "widget": {
+                      "component": "CheckBoxConfigurator",
+                      "props": {
+                      }
+                    }
+                  },
+                  {
+                    "property": "tiTipZIndex",
+                    "label": {
+                      "text": {
+                        "zh_CN": "层叠顺序"
+                      }
+                    },
+                    "description": {
+                      "zh_CN": "提示框的 z-index"
+                    },
+                    "required": false,
+                    "readOnly": false,
+                    "disabled": false,
+                    "cols": 12,
+                    "labelPosition": "left",
+                    "type": "number",
+                    "widget": {
+                      "component": "NumberConfigurator",
+                      "props": {
+                      }
+                    }
+                  }
+                ],
+                "description": {
+                  "zh_CN": ""
+                }
+              }
+            ],
+            "events": {
             }
           }
         }

@@ -1,7 +1,9 @@
 import type { IMaterialsMeta } from '../material/materials-meta';
 import { genCustomActionsPrompt, type IGenPromptAction } from './action';
 import { aboutThis } from './about-this';
+import { withAngularBuiltinMaterials } from './angular-builtin';
 import { genComponentsPrompt, type IGenPromptComponent } from './component';
+import { genDirectivesPrompt } from './directive';
 import { genExamplesPrompt, type IGenPromptExample } from './examples';
 import { getFrameworkConfig, type IGenPromptFrameworkConfig, type IGenPromptFramework } from './framework-config';
 import { genJsonSchema, genJsonSchemaPrompt } from './json-schema';
@@ -41,12 +43,24 @@ function getExtendWhiteList(whiteList: string[], customComponents: IGenPromptCom
   return [...new Set([...whiteList, ...newWhiteList])];
 }
 
+function resolvePromptFramework(
+  framework: IGenPromptFramework | IGenPromptFrameworkConfig,
+  materials: IMaterialsMeta['materials'],
+) {
+  if (typeof framework === 'string') {
+    return framework;
+  }
+  return materials[0]?.data.framework;
+}
+
 function buildPromptSections(
   materialsMeta: IMaterialsMeta,
   tgCustomConfig: IGenPromptCustomConfig | undefined,
-  options?: IGenPromptOptions,
+  options: IGenPromptOptions | undefined,
+  framework?: string,
 ) {
-  const { materials, examples, whiteList, wrapperComponent, rules: materialRules } = materialsMeta;
+  const { examples, whiteList, wrapperComponent, rules: materialRules } = materialsMeta;
+  const materials = withAngularBuiltinMaterials(materialsMeta.materials, framework);
   const { customComponents, customSnippets, customExamples, customActions } = tgCustomConfig || {};
   const includeJsonSchema = options?.includeJsonSchema ?? true;
   const includeSnippets = options?.includeSnippets ?? true;
@@ -59,6 +73,7 @@ function buildPromptSections(
   return [
     options?.isSkill ? skillPromptPrefix : promptPrefix,
     genComponentsPrompt(materials, extendWhiteList, customComponents || []),
+    genDirectivesPrompt(materials, framework),
     includeJsonSchema ? genJsonSchemaPrompt(genJsonSchema(extendWhiteList)) : null,
     includeExamples ? genExamplesPrompt(examples.concat(customExamples || []), wrapperComponent) : null,
     includeSnippets ? genSnippetsPrompt(materials, extendWhiteList, customSnippets || []) : null,
@@ -79,6 +94,11 @@ export function genPrompt(
     ...options,
     rules: [...(frameworkConfig.rules ?? []), ...(options?.rules ?? [])],
   };
-  const sections = buildPromptSections(materialsMeta, tgCustomConfig, mergedOptions);
+  const sections = buildPromptSections(
+    materialsMeta,
+    tgCustomConfig,
+    mergedOptions,
+    resolvePromptFramework(framework, materialsMeta.materials),
+  );
   return sections.join('\n\n');
 }

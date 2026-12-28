@@ -14,6 +14,8 @@ export default defineConfig(({ mode }) => {
     plugins: [
       dts({
         rollupTypes: true,
+        bundledPackages: ['@opentiny/tiny-schema-renderer-ng'],
+        include: ['src'],
       }),
       mode === 'analyze'
         ? visualizer({
@@ -30,7 +32,14 @@ export default defineConfig(({ mode }) => {
       outDir: path.resolve(__dirname, './dist'),
       sourcemap: true,
       rollupOptions: {
-        external: [...Object.keys(packageJson.dependencies || {}).map(name => new RegExp(`^${escapeStringRegexp(name)}(/|$)`))],
+        external: (id) => {
+          if (id === '@opentiny/tiny-schema-renderer-ng/builtin.json' || id.includes('tiny-schema-renderer-ng')) {
+            return false;
+          }
+          return Object.keys(packageJson.dependencies || {}).some((name) =>
+            new RegExp(`^${escapeStringRegexp(name)}(/|$)`).test(id),
+          );
+        },
       },
     },
   }

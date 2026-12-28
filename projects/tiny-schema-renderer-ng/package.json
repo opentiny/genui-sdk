@@ -9,10 +9,12 @@
       "types": "./dist/renderer/index.d.ts",
       "import": "./dist/renderer/fesm2022/renderer.mjs",
       "default": "./dist/renderer/fesm2022/renderer.mjs"
-    }
+    },
+    "./builtin.json": "./projects/renderer/src/builtin.json"
   },
   "files": [
-    "dist"
+    "dist",
+    "projects/renderer/src/builtin.json"
   ],
   "scripts": {
     "ng": "ng",

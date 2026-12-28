@@ -173,6 +173,9 @@ importers:
         specifier: ^3.24.6
         version: 3.25.1(zod@3.25.76)
     devDependencies:
+      '@opentiny/tiny-schema-renderer-ng':
+        specifier: workspace:*
+        version: link:../../projects/tiny-schema-renderer-ng
       ai:
         specifier: 6.0.116
         version: 6.0.116(patch_hash=391ef8a5ea058148f60a34f00c8049ce6f4bcd4c0d14d4952bef7e5d9f0136d5)(zod@3.25.76)

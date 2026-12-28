@@ -51,6 +51,7 @@
     "zod-to-json-schema": "^3.24.6"
   },
   "devDependencies": {
+    "@opentiny/tiny-schema-renderer-ng": "workspace:*",
     "ai": "6.0.116",
     "vite-plugin-dts": "^4.0.0",
     "typescript": "^5.9.3",

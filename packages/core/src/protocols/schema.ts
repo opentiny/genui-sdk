@@ -190,6 +190,8 @@ npm.package	npm 包名
 npm.exportName	需要从 npm 包中 import 的 名称	
 npm.version	package 的版本	
 npm.destructuring	是否以结构方式 import	
+npm.moduleExportName	Angular NgModule 导出名，仅 Angular 物料使用	
+npm.moduleDestructuring	Angular NgModule 是否以结构方式 import，仅 Angular 物料使用	
 npm.script	ESModule格式的JS文件CDN地址	String
 npm.css	样式文件CDN地址	String
 group	组件分组	String
@@ -218,6 +220,8 @@ export const materialSchema = z
         exportName: z.string().describe('从包中 import 的导出名'),
         version: z.string().describe('包版本'),
         destructuring: z.boolean().describe('是否解构 import'),
+        moduleExportName: z.string().optional().describe('Angular NgModule 导出名，仅 Angular 物料使用'),
+        moduleDestructuring: z.boolean().optional().describe('Angular NgModule 是否解构 import，仅 Angular 物料使用'),
         script: z.string().describe('ESM JS 文件 CDN 地址'),
         css: z.string().describe('样式文件 CDN 地址'),
       })
