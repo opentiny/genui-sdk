@@ -20,6 +20,10 @@ export interface INpmConfig {
   package: string;
   exportName: string;
   destructuring: boolean;
+  /** Angular NgModule 导出名。Vue / React 物料不写。 */
+  moduleExportName?: string;
+  /** Angular NgModule 是否解构 import。Vue / React 物料不写。 */
+  moduleDestructuring?: boolean;
 }
 
 export interface INestingRule {
@@ -142,6 +146,47 @@ export interface IComponent {
   schema?: IComponentSchema;
 }
 
+/** Angular 属性指令挂在宿主元素上；结构指令挂在 NgTemplate / ng-container 上。 */
+export type DirectiveKind = 'attribute' | 'structural';
+
+/**
+ * Angular 物料的可选扩展。Vue 指令不写这些字段。
+ * autoApply 只表示存在同名挂载 pattern，判断逻辑留在渲染器里。
+ */
+export interface IAngularDirectiveMeta {
+  kind?: DirectiveKind;
+  /** Angular selector，供人阅读；渲染仍按 directiveName 查找 */
+  selector?: string;
+  exportAs?: string;
+  autoApply?: boolean;
+}
+
+/**
+ * 指令是挂在宿主组件或元素上的补充能力，不能单独作为 componentName。
+ * 节点用 directives[].directiveName 声明要挂的指令，名称与 directive 一致。
+ * 绑定落点由各框架渲染器约定；Vue 没有自动挂载。
+ */
+export interface IDirective {
+  id?: number;
+  version?: string;
+  name?: II18nText;
+  directive: string;
+  description?: string;
+  doc_url?: string;
+  screenshot?: string;
+  tags?: string;
+  keywords?: string;
+  npm?: INpmConfig;
+  group?: string;
+  category?: string;
+  /** "*" 或可挂载的 componentName / 原生标签 */
+  hosts?: '*' | string[];
+  /** 渲染器内置指令，物料包不必提供实现 */
+  builtin?: boolean;
+  schema?: IComponentSchema;
+  angular?: IAngularDirectiveMeta;
+}
+
 // 包配置
 export interface IPackage {
   name: string;
@@ -186,6 +231,7 @@ export interface IMaterialsProtocol {
     framework: IMaterialsProtocolFramework;
     materials: {
       components?: IComponent[];
+      directives?: IDirective[];
       packages?: IPackage[];
       snippets?: Array<ISnippetGroup | ISnippet>;
       blocks?: IBlock[];
